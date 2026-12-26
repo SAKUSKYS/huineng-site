@@ -8,6 +8,14 @@
 
 独立运行所需的是带内置 SQLite 的 Node.js 24 或更新版本。已在 Node.js 24 和 26 上测试。无需 npm 安装、编译、Python、监控平台或外部数据库。首页、产品中心、解决方案、关于我们、联系我们均包含在项目内。
 
+## 园区能源之旅
+
+首页的「走进数字园区」打开 [园区能源之旅](public/tour.html)。启动官网后访问 `/tour.html`，沿页面向下滚动，可从园区进入配电房、查看柜内仪表、切换回路、回放曲线和浏览移动端。支持键盘翻页与减少动态效果，无 WebGL 2 时使用同一批模型的静态视图。
+
+体验页只读。配电和储能使用仿真网关的历史快照，光伏使用网关模型回放。时间、单位与取样口径见 `public/assets/tour/record.js` 和 `energy.js`。页面不读取客户站数据，也不下发指令。
+
+运行官网无需编译。更新模型时，把 `huineng-site`、`huineng-platform`、`huineng-models` 放在同一父目录，在平台仓执行 `npm ci`，回到官网仓执行 `node tools/build-tour.mjs`，再运行 `npm test` 和 `node tools/check-tour.mjs`。后者默认使用本机 Edge。联调环境可将已装依赖的完整平台根目录作为两个工具的首个参数。
+
 ## Android 下载
 
 官网导航中的「App 下载」指向 [下载页](public/download.html)。所有客户共用安装包，站点码由管理员单独提供。未配置下载时显示「联系试用」。

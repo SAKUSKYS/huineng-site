@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>园区能源之旅 · 汇能智能</title>
+<meta name="description" content="走进汇能智能三维园区，查看光伏、储能和配电设备，沿一次接线图追踪用电回路，回放负荷变化。">
+<link rel="icon" href="assets/img/favicon-32.png">
+<link rel="stylesheet" href="assets/tour/tour.css">
+<link rel="preload" as="image" href="assets/tour/campus.webp">
+<script type="module" src="assets/tour/tour.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 8V3L3 8l5 5V8c8.5-.8 14 .8 14 4s-5 5-10 5-9-1.5-10-4M12 4v3m0 8v5"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></symbol>
+  <symbol id="battery" viewBox="0 0 24 24"><rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4M6 10v4m4-4v4m4-4v4"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  <symbol id="playIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+</svg>
+<main id="journey">
+  <div class="stage" id="stage" data-current="0">
+    <div class="blueprint"></div>
+    <div class="night"></div>
+    <div class="lightwell"></div>
+    <div class="dusk"></div>
+    <header><div class="progress"></div>
+      <a href="index.html" class="logo"><img width="155" src="assets/img/logo.png" alt="汇能智能首页"></a>
+      <nav aria-label="官网" id="links">
+        <a href="tour.html" aria-current="page">平台体验</a><a href="products.html">产品中心</a><a href="solutions.html">解决方案</a><a href="about.html">关于我们</a><a href="download.html">App 下载</a>
+      </nav>
+      <a href="contact.html" class="contact">联系我们 <svg><use href="#external"/></svg></a>
+      <button class="menu" aria-expanded="false" aria-label="官网菜单" aria-controls="links"><span></span></button>
+    </header>
+
+    <div class="world" id="world">
+      <div class="plinth"></div>
+      <div id="models">
+        <img id="poster" src="assets/tour/campus.webp" alt="光伏屋顶、配电房与储能区的三维园区" fetchpriority="high">
+        <canvas id="twin" aria-label="三维场景，可横向拖动旋转或使用左右方向键" tabindex="0" hidden></canvas>
+        <div class="pins" id="areas">
+          <button data-zone="solar"><span><svg><use href="#sun"/></svg>屋顶光伏</span></button>
+          <button data-zone="power"><span><svg><use href="#bolt"/></svg>配电房</span></button>
+          <button data-zone="storage"><span><svg><use href="#battery"/></svg>储能区</span></button>
+        </div>
+        <div class="pins" id="cabinets" hidden></div>
+      </div>
+      <div class="orbit-tools" hidden>
+        <button id="rotate" aria-label="旋转模型" title="旋转模型"><svg><use href="#orbit"/></svg>旋转</button>
+        <button id="resetView" aria-label="复位视角" title="复位视角"><svg><use href="#reset"/></svg></button>
+      </div>
+    </div>
+
+    <div class="viewport">
+    <section class="scene hero" data-index="0" aria-label="园区总览">
+      <div class="copy">
+        <div class="overline"><i></i> 综合能源监测平台</div>
+        <h1>看见园区的<br><em>每一度电。</em></h1>
+        <p>配电、光伏与储能，汇聚于一座数字园区。</p>
+        <button class="scroll-cue" data-go="1"><svg><use href="#down"/></svg>向下探索</button>
+      </div>
+    </section>
+    <section class="scene visit" data-index="1" aria-label="三维巡检" inert>
+      <div class="copy">
+        <div class="overline"><i></i> 三维巡检</div>
+        <h2 id="zoneTitle">配电房</h2>
+        <div class="segments" id="zones" role="group" aria-label="切换区域">
+          <button data-zone="power">配电</button><button data-zone="solar">光伏</button><button data-zone="storage">储能</button>
+        </div>
+        <div id="zoneInfo"></div>
+        <button class="text-link" id="visitNext">查看一次接线图 <svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section class="scene detail" data-index="2" aria-label="仪表特写" inert>
+      <div class="copy">
+        <div class="overline" id="detailName"></div>
+        <h2>三相电流，<span>一目了然。</span></h2>
+        <div id="phaseBars"></div>
+        <div class="source"></div>
+      </div>
+    </section>
+    <section class="scene system" data-index="3" aria-label="配电回路" inert>
+      <div class="desk">
+        <div class="cap">
+          <div><div class="overline"><i></i> 配电监测</div><h2>电从哪里来，<br>又流向哪里？</h2></div>
+          <div class="source"></div>
+        </div>
+        <div class="console">
+          <div class="diagram">
+            <div class="bar"><b>1号配电房</b><span>10 kV &nbsp; / &nbsp; 0.4 kV</span><span class="legend"><i></i>合闸<i></i>分闸</span></div>
+            <div id="wiring">
+              <svg class="wire" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+                <path stroke="#f7b35a" d="M300 0V44"/>
+                <path d="M300 43V168H100V209M300 168V209M300 168H500V209"/>
+                <path stroke-width="4" d="M56 168H544"/>
+                <path id="pulse" d="M300 46V168M300 168V209M300 168H500V209"/>
+              </svg>
+              <div class="trafo"><i></i><i></i><span>T1</span></div>
+              <small>0.4 kV</small>
+              <div id="breakers"></div>
+            </div>
+          </div>
+          <div class="measure">
+            <div class="bar"><b id="selectedName"></b><span id="position"></span></div>
+            <div id="meter"></div>
+            <div id="readModes" class="segments" aria-label="切换测点组" role="group"><button>运行参数</button><button>三相测量</button><button>电能质量</button></div>
+            <div id="readings"></div>
+            <button class="text-link" data-go="4">查看负荷曲线 <svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene timeline" data-index="4" aria-label="负荷分析" inert>
+      <div class="desk">
+        <div class="cap"><div><div class="overline"><i></i> 负荷分析</div><h2>一个小时的用电起伏。</h2></div><div class="source"></div></div>
+        <div class="analysis">
+          <div class="bar">
+            <div class="segments" id="series" role="group" aria-label="曲线回路"></div>
+            <select id="energySeries" aria-label="选择分析对象"><option value="power">配电</option><option value="solar">光伏</option><option value="storage">储能</option></select><span id="when"></span>
+          </div>
+          <div class="stats"><div><small>有功功率 · kW</small><b id="kw"></b></div><button id="high">峰值 ↑<b></b></button><button id="low">谷值 ↓<b></b></button><div>平均值<b id="mean"></b></div></div>
+          <div id="graph"><div id="plot"></div><div id="cursor"><span></span></div><input id="minute" type="range" min="0" max="60" value="60" aria-label="按分钟浏览历史功率"></div>
+          <div class="transport">
+            <button id="play"><svg><use href="#playIcon"/></svg><span>播放</span></button>
+            <input type="range" min="0" max="60" value="60" id="scrub" aria-label="回放进度">
+            <span id="clock"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="scene mobile" data-index="5" aria-label="移动端" inert>
+      <div class="copy">
+        <div class="overline"><i></i> 汇能智能 App</div>
+        <h2>把配电房<br>带在身边。</h2>
+        <p>同一个站点，手机随时查测点，<br>平板横屏查看三维设备。</p>
+        <div class="actions"><a href="download.html" class="cta">获取 App <svg><use href="#arrow"/></svg></a><a href="contact.html?subject=software-demo" class="text-link">预约体验 <svg><use href="#external"/></svg></a></div>
+      </div>
+      <div class="phone">
+        <div class="phone-head"><strong>1号配电房</strong><small>历史快照</small></div>
+        <div id="phoneScreen"></div>
+        <div class="phone-nav" role="group" aria-label="移动端页面"><button>概览</button><button>设备</button><button>测点</button></div>
+      </div>
+      <footer><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026111753号-2</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=33038202005207" target="_blank" rel="noopener noreferrer"><img src="assets/img/gongan.png" width="14" height="14" alt="">浙公网安备33038202005207号</a></footer>
+    </section>
+    </div>
+    <nav class="chapters" aria-label="体验章节">
+      <div class="track">
+        <button data-go="0" aria-label="园区总览" aria-current="step"></button>
+        <button data-go="1" aria-label="三维巡检"></button>
+        <button data-go="2" aria-label="仪表特写"></button>
+        <button data-go="3" aria-label="配电回路"></button>
+        <button data-go="4" aria-label="负荷分析"></button>
+        <button data-go="5" aria-label="移动端"></button>
+      </div>
+    </nav>
+    <noscript><a href="index.html">启用 JavaScript 体验三维巡检，或返回官网</a></noscript>
+  </div>
+</main>
+</body>
+</html>

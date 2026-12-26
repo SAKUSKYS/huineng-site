@@ -214,12 +214,13 @@ article p{text-wrap:pretty}
 
 /* 首屏大屏轮播 */
 .hero__carousel{position:relative;min-width:0;width:100%;max-width:100%;margin-left:auto}
-.screen__demo{
+.screen__tour,.screen__demo{
   position:absolute;inset-block-start:100%;inset-inline-end:0;margin-top:7px;
   display:inline-flex;align-items:center;gap:8px;min-height:36px;
   color:var(--brand-deep);font-size:13px;font-weight:650;
 }
-.screen__demo:hover{text-decoration:underline;text-underline-offset:4px}
+.screen__tour{inset-inline:0 auto}
+.screen__tour:hover,.screen__demo:hover{text-decoration:underline;text-underline-offset:4px}
 .hero__screen{
   position:relative;display:grid;border-radius:15px;overflow:hidden;background:#08131f;
   box-shadow:
