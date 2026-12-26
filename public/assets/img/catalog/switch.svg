@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">HN-JH 交换机</title><desc id="desc">站内组网示意，采集网关和监控主机通过 HN-JH 交换机互联</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f0f7ff"/><stop offset="1" stop-color="#f3fafb"/></linearGradient>
+  <linearGradient id="case" x2=".3" y2="1"><stop stop-color="#e3eff9"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="front" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e4f0fa"/></linearGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#dceaf5" stroke-width="1"/></pattern>
+</defs>
+<rect width="640" height="420" fill="url(#bg)"/><rect width="640" height="420" fill="url(#grid)"/>
+<g stroke="#4b789d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" font-family="Microsoft YaHei, sans-serif">
+<ellipse cx="320" cy="238" rx="249" ry="15" stroke="none" fill="#c4dded" opacity=".5"/>
+<path d="M75 139 155 76H565L485 139z" fill="url(#case)"/>
+<path d="M485 139 565 76v94l-80 63z" fill="#c1d9ee"/>
+<path d="M75 139h410v94H75z" fill="url(#front)"/>
+<path d="M76 145h408M76 226h408" stroke="#adcadf" stroke-width="1.2"/>
+<path d="M114 122h118l36-29H150z" stroke="#b9d1e6" stroke-width="1.1"/>
+<path d="M145 113h78m-68-8h37M498 156l52-41m-52 50 52-41m-52 50 52-41m-52 50 52-41" stroke="#789fbc"/>
+<path d="M350 117l27-21" stroke="#a3bfd9" stroke-width="3"/>
+<path d="M362 117l27-21" stroke="#a3bfd9" stroke-width="3"/>
+<path d="M374 117l27-21" stroke="#a3bfd9" stroke-width="3"/>
+<path d="M386 117l27-21" stroke="#a3bfd9" stroke-width="3"/>
+<path d="M398 117l27-21" stroke="#a3bfd9" stroke-width="3"/>
+<path d="M410 117l27-21" stroke="#a3bfd9" stroke-width="3"/>
+<g fill="#f9fcff"><circle cx="86" cy="155" r="2.4"/><circle cx="86" cy="216" r="2.4"/><circle cx="473" cy="155" r="2.4"/><circle cx="473" cy="216" r="2.4"/></g>
+<rect x="102" y="158" width="54" height="54" rx="4" fill="#e4f2fb"/>
+<path d="M112 177h32m-32 15h32m-23-20-9 5 9 5m14 5 9 5-9 5" stroke="#008f95" stroke-width="2.6"/>
+<g transform="translate(174 174)"><rect width="34" height="30" rx="2" fill="#b8d1e4"/><path d="M4 5h26v16h-6v5H10v-5H4z" fill="#335776"/><path d="M9 7v6m4-6v6m4-6v6m4-6v6m4-6v6" stroke="#d0e9f4" stroke-width="2"/></g><circle cx="180" cy="165" r="3" fill="#13b5a7" stroke="none"/>
+<g transform="translate(214 174)"><rect width="34" height="30" rx="2" fill="#b8d1e4"/><path d="M4 5h26v16h-6v5H10v-5H4z" fill="#335776"/><path d="M9 7v6m4-6v6m4-6v6m4-6v6m4-6v6" stroke="#d0e9f4" stroke-width="2"/></g><circle cx="220" cy="165" r="3" fill="#13b5a7" stroke="none"/>
+<g transform="translate(254 174)"><rect width="34" height="30" rx="2" fill="#b8d1e4"/><path d="M4 5h26v16h-6v5H10v-5H4z" fill="#335776"/><path d="M9 7v6m4-6v6m4-6v6m4-6v6m4-6v6" stroke="#d0e9f4" stroke-width="2"/></g><circle cx="260" cy="165" r="3" fill="#afc8de" stroke="none"/>
+<g transform="translate(294 174)"><rect width="34" height="30" rx="2" fill="#b8d1e4"/><path d="M4 5h26v16h-6v5H10v-5H4z" fill="#335776"/><path d="M9 7v6m4-6v6m4-6v6m4-6v6m4-6v6" stroke="#d0e9f4" stroke-width="2"/></g><circle cx="300" cy="165" r="3" fill="#13b5a7" stroke="none"/>
+<g transform="translate(334 174)"><rect width="34" height="30" rx="2" fill="#b8d1e4"/><path d="M4 5h26v16h-6v5H10v-5H4z" fill="#335776"/><path d="M9 7v6m4-6v6m4-6v6m4-6v6m4-6v6" stroke="#d0e9f4" stroke-width="2"/></g><circle cx="340" cy="165" r="3" fill="#13b5a7" stroke="none"/>
+<g transform="translate(374 174)"><rect width="34" height="30" rx="2" fill="#b8d1e4"/><path d="M4 5h26v16h-6v5H10v-5H4z" fill="#335776"/><path d="M9 7v6m4-6v6m4-6v6m4-6v6m4-6v6" stroke="#d0e9f4" stroke-width="2"/></g><circle cx="380" cy="165" r="3" fill="#13b5a7" stroke="none"/>
+<path d="M418 156v60" stroke="#abc7dc"/>
+<rect x="428" y="165" width="32" height="40" fill="#e5f3fa" rx="2"/><path d="M433 170h22v12h-22zm0 18h22v12h-22z" fill="#5c839f"/>
+<path d="M134 318h162m48 0h162" stroke="#8cb2cf" stroke-dasharray="5 6"/>
+<path d="M278 312l8 6-8 6m210-12 8 6-8 6" stroke="#368baf"/>
+<g transform="translate(110 318)"><circle r="24" fill="#fff" stroke="#adcadf"/><g stroke="#336d9b" stroke-width="2"><path d="M-13-8h26V8h-26zM-8-3h16M-8 2h2m4 0h2m4 0h2"/></g><text y="55" fill="#315979" stroke="none" font-size="18" font-weight="600" text-anchor="middle">采集网关</text></g>
+<g transform="translate(320 318)"><circle r="24" fill="#fff" stroke="#adcadf"/><g stroke="#009b96" stroke-width="2"><path d="M-12-5h23l-5-5m6 15h-23l5 5"/></g><text y="55" fill="#315979" stroke="none" font-size="18" font-weight="600" text-anchor="middle">站内交换</text></g>
+<g transform="translate(530 318)"><circle r="24" fill="#fff" stroke="#adcadf"/><g stroke="#336d9b" stroke-width="2"><path d="M-12-9h24V6h-24zM0 6v4m-6 0h12m-19-10 4-3 4 2 6-5"/></g><text y="55" fill="#315979" stroke="none" font-size="18" font-weight="600" text-anchor="middle">监控主机</text></g>
+</g></svg>

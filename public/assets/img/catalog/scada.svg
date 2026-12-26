@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">HN-SCADA 电气监控后台</title>
+  <desc id="desc">监控显示器呈现配电站综合监控界面，包含一次系统图、告警和设备状态。画面为系统示意。</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f2f8ff"/><stop offset=".58" stop-color="#f9fcfe"/><stop offset="1" stop-color="#edf6f8"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e5eff8"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#edf5fc"/><stop offset="1" stop-color="#b8d2e6"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e5f5f7"/><stop offset="1" stop-color="#c6e4eb"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#769ab9" stop-opacity=".31"/><stop offset="1" stop-color="#769ab9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gridMaskFill" cx=".52" cy=".46" r=".66">
+      <stop offset=".18" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridMask"><rect width="640" height="420" fill="url(#gridMaskFill)"/></mask>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0v25" fill="none" stroke="#c7dcee" stroke-width=".72"/>
+    </pattern>
+    <pattern id="vents" width="7" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3.2" cy="2.8" r="1.36" fill="#829db4"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="420" fill="url(#surface)"/>
+  <rect width="640" height="420" fill="url(#grid)" opacity=".83" mask="url(#gridMask)"/>
+  <path d="M28 46v-18h18m548 0h18v18m0 328v18h-18m-548 0H28v-18" stroke="#b9ccdf" stroke-width="1" fill="none"/>
+  <g font-family="Microsoft YaHei UI, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="322" cy="384" rx="237" ry="27" fill="url(#shadow)"/><path d="M285 325h70v45h-70z" fill="url(#panel)" stroke="#779bb8" stroke-width="1.35" /><path d="M302 332h34v35h-34z" fill="url(#ceramic)" stroke="#9db8d0" stroke-width="1.05" /><path d="M245 372l44-8h62l44 8v5H245z" fill="url(#ceramic)" stroke="#779bb8" stroke-width="1.35" /><rect x="115" y="62" width="410" height="303" rx="10" fill="url(#ceramic)" stroke="#779bb8" stroke-width="1.5"/><rect x="132" y="70" width="376" height="288" rx="4" fill="#08131f" stroke="#5e84a5" stroke-width="1.25"/><svg x="125" y="72" width="390" height="287" viewBox="0 0 760 600" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="scBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#08131f"/><stop offset=".55" stop-color="#0a1a28"/><stop offset="1" stop-color="#0e2436"/>
+                </linearGradient>
+                <linearGradient id="scArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#3ddcff" stop-opacity=".30"/><stop offset="1" stop-color="#3ddcff" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="scLine" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#2fe3a4"/><stop offset=".5" stop-color="#3ddcff"/><stop offset="1" stop-color="#8fb3ff"/>
+                </linearGradient>
+                <radialGradient id="scGlow" cx=".86" cy="-.06" r=".92">
+                  <stop offset="0" stop-color="#3ddcff" stop-opacity=".16"/><stop offset="1" stop-color="#3ddcff" stop-opacity="0"/>
+                </radialGradient>
+                <pattern id="scGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M24 0H0v24" fill="none" stroke="#122f45" stroke-width=".6"/>
+                </pattern>
+              </defs>
+
+              <!-- 面板底 -->
+              <rect x="0" y="0" width="760" height="600" rx="14" fill="url(#scBg)"/>
+              <rect x="0" y="0" width="760" height="600" rx="14" fill="url(#scGrid)" opacity=".5"/>
+              <rect x="0" y="0" width="760" height="600" rx="14" fill="url(#scGlow)"/>
+              <rect x=".5" y=".5" width="759" height="599" rx="14" fill="none" stroke="#1b425c"/>
+
+              <!-- ============ 标题栏 ============ -->
+              <path d="M0 48h760" stroke="#153a52"/>
+              <circle cx="24" cy="24" r="4.2" fill="#274a63"/>
+              <circle cx="40" cy="24" r="4.2" fill="#274a63"/>
+              <circle cx="56" cy="24" r="4.2" fill="#274a63"/>
+
+              <rect x="88" y="12" width="86" height="24" rx="12" fill="#0e3247" stroke="#3ddcff" stroke-opacity=".38"/>
+              <text x="131" y="28" text-anchor="middle" font-size="10" fill="#bfeaff">一次系统图</text>
+              <text x="190" y="28" font-size="10" fill="#5d7f99">实时曲线</text>
+              <text x="246" y="28" font-size="10" fill="#5d7f99">事件记录</text>
+              <text x="302" y="28" font-size="10" fill="#5d7f99">报表</text>
+
+              <rect x="396" y="12" width="80" height="24" rx="12" fill="#0a2c26" stroke="#2fe3a4" stroke-opacity=".34"/>
+              <circle cx="410" cy="24" r="3.4" fill="#2fe3a4"/>
+              <circle cx="410" cy="24" r="6.4" fill="#2fe3a4" opacity=".16"/>
+              <text x="419" y="28" font-size="9.5" fill="#7fe8c6">通信在线</text>
+
+              <text x="608" y="28" text-anchor="end" font-size="10.5" fill="#bfeaff">HN-SCADA · 1# 配电房</text>
+              <text x="744" y="28" text-anchor="end" font-size="11" fill="#8fb4cd" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">2026-12-15 14:08:32</text>
+
+              <!-- ============ 主区小标题 ============ -->
+              <text x="26" y="70" font-size="11" fill="#8fd4ef">10kV 配电系统 · 一次接线图</text>
+              <text x="744" y="70" text-anchor="end" font-size="9" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">刷新 1.0s · 点位 1,284 · 通讯 42/42</text>
+
+              <!-- ============ 一次系统图 ============ -->
+              <!-- 10kV 母线 -->
+              <path d="M112 140H716" stroke="#3ddcff" stroke-opacity=".16" stroke-width="9" stroke-linecap="round"/>
+              <path d="M112 140H716" stroke="#3ddcff" stroke-width="3" stroke-linecap="round"/>
+              <text x="118" y="126" font-size="9.5" fill="#7fe8c6">10kV Ⅰ 段母线 · 带电</text>
+
+              <!-- 进线柜 -->
+              <text x="18" y="108" font-size="8.5" fill="#5d7f99">10kV 电源侧</text>
+              <rect x="18" y="116" width="72" height="48" rx="5" fill="#0b2131" stroke="#1d4a68"/>
+              <text x="54" y="136" text-anchor="middle" font-size="10" fill="#cfe6f5">进线柜</text>
+              <text x="54" y="152" text-anchor="middle" font-size="8" fill="#7fe8c6" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">QF-100</text>
+              <path d="M90 140h22" stroke="#3ddcff" stroke-width="2"/>
+
+              <!-- 1# 主变 -->
+              <path d="M214 140v26" stroke="#3ddcff" stroke-width="2"/>
+              <rect x="200" y="166" width="28" height="20" rx="2" fill="#0b2131" stroke="#3ddcff" stroke-width="1.1"/>
+              <text x="214" y="180" text-anchor="middle" font-size="7.6" fill="#bfeaff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">401</text>
+              <path d="M214 186v19" stroke="#3ddcff" stroke-width="2"/>
+              <circle cx="214" cy="218" r="13" fill="none" stroke="#3ddcff" stroke-width="1.5"/>
+              <circle cx="214" cy="238" r="13" fill="none" stroke="#3ddcff" stroke-width="1.5"/>
+              <path d="M214 251v25" stroke="#3ddcff" stroke-width="2"/>
+              <path d="M150 276h142" stroke="#2fe3a4" stroke-opacity=".18" stroke-width="7" stroke-linecap="round"/>
+              <path d="M150 276h142" stroke="#2fe3a4" stroke-width="1.8" stroke-linecap="round"/>
+              <text x="150" y="292" font-size="8" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">0.4kV 母线</text>
+              <text x="196" y="212" text-anchor="end" font-size="10" fill="#cfe6f5">1# 主变</text>
+              <text x="196" y="226" text-anchor="end" font-size="9" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">1250 kVA</text>
+              <text x="196" y="239" text-anchor="end" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">10 / 0.4 kV</text>
+              <text x="196" y="251" text-anchor="end" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Dyn11 · uk 6%</text>
+
+              <!-- 馈线 QF-101 -->
+              <path d="M344 140v26" stroke="#3ddcff" stroke-width="2"/>
+              <rect x="322" y="166" width="44" height="20" rx="2.5" fill="#0b2131" stroke="#3ddcff" stroke-width="1.1"/>
+              <text x="344" y="180" text-anchor="middle" font-size="8" fill="#bfeaff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">QF-101</text>
+              <path d="M344 186v26" stroke="#3ddcff" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <circle cx="344" cy="218" r="3" fill="#3ddcff"/>
+              <text x="304" y="244" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ia</text>
+              <text x="384" y="244" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">412.6 A</text>
+              <text x="304" y="262" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ib</text>
+              <text x="384" y="262" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">408.1 A</text>
+              <text x="304" y="280" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ic</text>
+              <text x="384" y="280" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">419.4 A</text>
+              <text x="304" y="300" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">P</text>
+              <text x="384" y="300" text-anchor="end" font-size="9.5" fill="#cfe6f5" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">742.8 kW</text>
+              <text x="344" y="322" text-anchor="middle" font-size="8.5" fill="#5d7f99">→ 1# 车间配电</text>
+
+              <!-- 馈线 QF-102 -->
+              <path d="M444 140v26" stroke="#3ddcff" stroke-width="2"/>
+              <rect x="422" y="166" width="44" height="20" rx="2.5" fill="#0b2131" stroke="#3ddcff" stroke-width="1.1"/>
+              <text x="444" y="180" text-anchor="middle" font-size="8" fill="#bfeaff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">QF-102</text>
+              <path d="M444 186v26" stroke="#3ddcff" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <circle cx="444" cy="218" r="3" fill="#3ddcff"/>
+              <text x="404" y="244" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ia</text>
+              <text x="484" y="244" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">361.2 A</text>
+              <text x="404" y="262" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ib</text>
+              <text x="484" y="262" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">358.7 A</text>
+              <text x="404" y="280" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ic</text>
+              <text x="484" y="280" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">366.9 A</text>
+              <text x="404" y="300" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">P</text>
+              <text x="484" y="300" text-anchor="end" font-size="9.5" fill="#cfe6f5" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">651.4 kW</text>
+              <text x="444" y="322" text-anchor="middle" font-size="8.5" fill="#5d7f99">→ 2# 车间配电</text>
+
+              <!-- 馈线 QF-103 -->
+              <path d="M544 140v26" stroke="#3ddcff" stroke-width="2"/>
+              <rect x="522" y="166" width="44" height="20" rx="2.5" fill="#0b2131" stroke="#3ddcff" stroke-width="1.1"/>
+              <text x="544" y="180" text-anchor="middle" font-size="8" fill="#bfeaff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">QF-103</text>
+              <path d="M544 186v26" stroke="#3ddcff" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <circle cx="544" cy="218" r="3" fill="#3ddcff"/>
+              <text x="504" y="244" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ia</text>
+              <text x="584" y="244" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">214.8 A</text>
+              <text x="504" y="262" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ib</text>
+              <text x="584" y="262" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">209.6 A</text>
+              <text x="504" y="280" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ic</text>
+              <text x="584" y="280" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">218.3 A</text>
+              <text x="504" y="300" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">P</text>
+              <text x="584" y="300" text-anchor="end" font-size="9.5" fill="#cfe6f5" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">386.2 kW</text>
+              <text x="544" y="322" text-anchor="middle" font-size="8.5" fill="#5d7f99">→ 空压站</text>
+
+              <!-- 馈线 QF-104（告警：Ia 越限） -->
+              <path d="M644 140v26" stroke="#3ddcff" stroke-width="2"/>
+              <rect x="622" y="166" width="44" height="20" rx="2.5" fill="#22150c" stroke="#ff9a3c" stroke-width="1.1"/>
+              <text x="644" y="180" text-anchor="middle" font-size="8" fill="#ffc48a" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">QF-104</text>
+              <path d="M644 186v26" stroke="#ff9a3c" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <circle cx="644" cy="218" r="3" fill="#ff9a3c"/>
+              <rect x="600" y="231" width="90" height="17" rx="3" fill="#ff9a3c" fill-opacity=".10" stroke="#ff9a3c" stroke-opacity=".34"/>
+              <text x="604" y="244" font-size="8.5" fill="#b98a5e" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ia</text>
+              <text x="684" y="244" text-anchor="end" font-size="9.5" fill="#ff9a3c" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">486.2 A</text>
+              <path d="M688 245l4.6-8 4.6 8z" fill="#ff9a3c"/>
+              <text x="604" y="262" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ib</text>
+              <text x="684" y="262" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">471.5 A</text>
+              <text x="604" y="280" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ic</text>
+              <text x="684" y="280" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">479.8 A</text>
+              <text x="604" y="300" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">P</text>
+              <text x="684" y="300" text-anchor="end" font-size="9.5" fill="#cfe6f5" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">812.6 kW</text>
+              <text x="644" y="322" text-anchor="middle" font-size="8.5" fill="#5d7f99">→ 充电桩群</text>
+
+              <!-- ============ 24H 负荷曲线 ============ -->
+              <rect x="26" y="336" width="708" height="156" rx="6" fill="#0a1f2e" stroke="#16394f"/>
+              <text x="38" y="356" font-size="10" fill="#8fd4ef">24H 有功负荷曲线 · kW</text>
+              <text x="700" y="356" text-anchor="end" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">峰值 892.0 · 平均 612.8 · 需量 860</text>
+              <g stroke="#14374d" stroke-width=".8">
+                <path d="M74 386h630"/><path d="M74 414h630"/><path d="M74 442h630"/>
+              </g>
+              <path d="M74 470h630" stroke="#1d4a68" stroke-width="1"/>
+              <g font-size="8" fill="#4f7189" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" text-anchor="end">
+                <text x="66" y="389">750</text><text x="66" y="417">600</text>
+                <text x="66" y="445">450</text><text x="66" y="473">300</text>
+              </g>
+              <path d="M74.0 452.8 C87.7 452.8 87.7 457.3 101.4 457.3 C115.1 457.3 115.1 460.3 128.8 460.3 C142.5 460.3 142.5 461.8 156.2 461.8 C169.9 461.8 169.9 458.4 183.6 458.4 C197.3 458.4 197.3 449.5 211.0 449.5 C224.7 449.5 224.7 428.9 238.3 428.9 C252.0 428.9 252.0 406.5 265.7 406.5 C279.4 406.5 279.4 393.1 293.1 393.1 C306.8 393.1 306.8 386.4 320.5 386.4 C334.2 386.4 334.2 383.8 347.9 383.8 C361.6 383.8 361.6 388.2 375.3 388.2 C389.0 388.2 389.0 397.2 402.7 397.2 C416.4 397.2 416.4 390.9 430.1 390.9 C443.8 390.9 443.8 382.6 457.5 382.6 C471.2 382.6 471.2 387.5 484.9 387.5 C498.6 387.5 498.6 394.2 512.3 394.2 C526.0 394.2 526.0 374.4 539.7 374.4 C553.3 374.4 553.3 362.5 567.0 362.5 C580.7 362.5 580.7 359.5 594.4 359.5 C608.1 359.5 608.1 365.1 621.8 365.1 C635.5 365.1 635.5 387.5 649.2 387.5 C662.9 387.5 662.9 411 676.6 411 C690.3 411 690.3 434.9 704.0 434.9 L704 470 L74 470 Z" fill="url(#scArea)"/>
+              <path d="M74.0 452.8 C87.7 452.8 87.7 457.3 101.4 457.3 C115.1 457.3 115.1 460.3 128.8 460.3 C142.5 460.3 142.5 461.8 156.2 461.8 C169.9 461.8 169.9 458.4 183.6 458.4 C197.3 458.4 197.3 449.5 211.0 449.5 C224.7 449.5 224.7 428.9 238.3 428.9 C252.0 428.9 252.0 406.5 265.7 406.5 C279.4 406.5 279.4 393.1 293.1 393.1 C306.8 393.1 306.8 386.4 320.5 386.4 C334.2 386.4 334.2 383.8 347.9 383.8 C361.6 383.8 361.6 388.2 375.3 388.2 C389.0 388.2 389.0 397.2 402.7 397.2 C416.4 397.2 416.4 390.9 430.1 390.9 C443.8 390.9 443.8 382.6 457.5 382.6 C471.2 382.6 471.2 387.5 484.9 387.5 C498.6 387.5 498.6 394.2 512.3 394.2 C526.0 394.2 526.0 374.4 539.7 374.4 C553.3 374.4 553.3 362.5 567.0 362.5 C580.7 362.5 580.7 359.5 594.4 359.5 C608.1 359.5 608.1 365.1 621.8 365.1 C635.5 365.1 635.5 387.5 649.2 387.5 C662.9 387.5 662.9 411 676.6 411 C690.3 411 690.3 434.9 704.0 434.9" fill="none" stroke="url(#scLine)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M74 365.5h630" stroke="#ff9a3c" stroke-opacity=".55" stroke-width="1" stroke-dasharray="5 5"/>
+              <text x="80" y="378" font-size="8" fill="#c98a4e" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">需量阈值 860 kW</text>
+              <circle cx="594.4" cy="359.5" r="3" fill="#ff9a3c"/>
+              <circle cx="594.4" cy="359.5" r="6.5" fill="#ff9a3c" opacity=".18"/>
+              <g font-size="8.5" fill="#4f7189" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">
+                <text x="74" y="486">00:00</text><text x="231" y="486">06:00</text><text x="388" y="486">12:00</text>
+                <text x="546" y="486">18:00</text><text x="704" y="486" text-anchor="end">24:00</text>
+              </g>
+
+              <!-- ============ 底部：告警 + KPI ============ -->
+              <path d="M0 500h760" stroke="#153a52"/>
+
+              <circle cx="30" cy="530" r="7" fill="#ff5d5d" opacity=".14"/>
+              <circle cx="30" cy="530" r="3.6" fill="#ff5d5d"/>
+              <text x="44" y="534" font-size="10" fill="#ff9b9b" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">14:07:42  SOE  QF-104 过流 II 段动作 · 跳闸</text>
+              <rect x="274" y="521" width="48" height="18" rx="4" fill="#ff5d5d" fill-opacity=".10" stroke="#ff5d5d" stroke-opacity=".38"/>
+              <text x="298" y="534" text-anchor="middle" font-size="8.5" fill="#ffb4b4">待确认</text>
+              <text x="44" y="558" font-size="8.5" fill="#4f7189">共 2 条待确认 · 自动滚动 · 最近 3 条已复归 · 告警推送 企业微信</text>
+
+              <g>
+                <rect x="408" y="512" width="104" height="58" rx="5" fill="#0b2131" stroke="#1a4258"/>
+                <rect x="408" y="512" width="3" height="58" rx="1.5" fill="#2fe3a4" opacity=".55"/>
+                <text x="422" y="534" font-size="8.5" fill="#6b90aa">今日电量</text>
+                <text x="422" y="558" font-size="13" fill="#e8f6ff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">8,642.7<tspan font-size="8.5" fill="#6b90aa"> kWh</tspan></text>
+              </g>
+              <g>
+                <rect x="524" y="512" width="104" height="58" rx="5" fill="#0b2131" stroke="#1a4258"/>
+                <rect x="524" y="512" width="3" height="58" rx="1.5" fill="#3ddcff" opacity=".55"/>
+                <text x="538" y="534" font-size="8.5" fill="#6b90aa">主变负载率</text>
+                <text x="538" y="558" font-size="13" fill="#e8f6ff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">62.4<tspan font-size="8.5" fill="#2fe3a4"> %</tspan></text>
+              </g>
+              <g>
+                <rect x="640" y="512" width="104" height="58" rx="5" fill="#0b2131" stroke="#1a4258"/>
+                <rect x="640" y="512" width="3" height="58" rx="1.5" fill="#2fe3a4" opacity=".55"/>
+                <text x="654" y="534" font-size="8.5" fill="#6b90aa">功率因数</text>
+                <text x="654" y="558" font-size="13" fill="#e8f6ff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">0.96</text>
+              </g>
+
+              <!-- 图例 -->
+              <circle cx="30" cy="580" r="3.6" fill="#2fe3a4"/>
+              <text x="40" y="584" font-size="9.5" fill="#8fb4cd">正常</text>
+              <path d="M100 578l4.6-8 4.6 8z" fill="#ff9a3c"/>
+              <text x="114" y="584" font-size="9.5" fill="#8fb4cd">告警</text>
+              <path d="M167 574l6 6M173 574l-6 6" stroke="#ff5d5d" stroke-width="1.6" stroke-linecap="round"/>
+              <text x="182" y="584" font-size="9.5" fill="#8fb4cd">故障</text>
+              <circle cx="240" cy="578" r="3.8" fill="none" stroke="#6b90aa" stroke-width="1.4"/>
+              <text x="252" y="584" font-size="9.5" fill="#8fb4cd">离线</text>
+              <text x="744" y="584" text-anchor="end" font-size="8.5" fill="#3f637d" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">汇能智能 · HN-SCADA V3.6 · 温州 1# 配电房</text>
+            </svg><path d="M125 358h389" fill="none" stroke="#9db8d0" stroke-width="1.1" /><circle cx="501" cy="360.5" r="1.8" fill="#228f93" stroke="none" stroke-width="1"/><path d="M130 187H94l-20-21H64" fill="none" stroke="#417bad" stroke-width="1.04" /><text x="65" y="143" font-size="14" font-weight="600" text-anchor="start" fill="#375671">设备状态</text><path d="M509 285h30l31 32h26" fill="none" stroke="#417bad" stroke-width="1.04" /><text x="595" y="346" font-size="14" font-weight="600" text-anchor="end" fill="#375671">告警与遥测</text>
+  </g>
+</svg>

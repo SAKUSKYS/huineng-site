@@ -1,0 +1,109 @@
+# 汇能智能独立官网
+
+独立运行所需的是带内置 SQLite 的 Node.js 24 或更新版本。已在 Node.js 24 和 26 上测试。无需 npm 安装、编译、Python、监控平台或外部数据库。首页、产品中心、解决方案、关于我们、联系我们均包含在项目内。
+
+## 先试运行
+
+解压后，在包含 `package.json` 的目录执行以下命令。
+
+```sh
+node -v
+node -e "require('node:sqlite')"
+npm test
+npm start
+```
+
+也可直接运行 `node server.mjs`。本机访问 [首页](http://127.0.0.1:3000/) 和 [健康检查](http://127.0.0.1:3000/api/health)。按 Ctrl+C 停止试运行，再用面板或 systemd 托管，二者选一。
+
+页面和图片在启动时读入内存，修改 `public/` 后重启进程即可。旧项目的官网和留言库不会受到影响。包内没有测试留言和旧站数据。独立官网不显示开发电脑上的综合站链接。
+
+## 用服务器面板部署
+
+| 面板项 | 填写内容 |
+|---|---|
+| 项目目录 | 解压后含 `package.json` 的目录 |
+| Node.js 版本 | 24 或 26，须含 `node:sqlite` |
+| 入口文件 | `server.mjs` |
+| 启动命令 | `npm start` 或 `node server.mjs` |
+| 构建命令 | 留空 |
+| 进程数量 | 1 |
+| 域名 | `www.huinengkj.com` |
+| 同机反向代理 | `http://127.0.0.1:3000`，保留 Host，代理所有路径及查询参数 |
+| 公开地址 | `https://www.huinengkj.com` |
+
+在面板为网站设置证书和反向代理。整站都要转发，包括 `/api/inquiries`。不要将整个项目目录设为静态网站根目录。这样能避免数据库、配置或私有脚本被直接下载。已用面板托管时，无需再安装下面的 systemd 服务。
+
+| 环境变量 | 默认值 | 用途 |
+|---|---|---|
+| `HOST` | `127.0.0.1` | 供同主机反向代理访问。若面板将应用放在隔离容器内，设置为 `0.0.0.0` 并仅向代理网络提供端口 |
+| `PORT` | `3000` | 修改后同步修改代理端口 |
+| `DATA_DIR` | 项目下的 `data` | 正式服务器建议使用项目目录以外的绝对路径，容器需挂持久卷。运行用户须有写权限 |
+| `PUBLIC_ORIGIN` | 按请求 Host 验证 | 正式环境建议填 `https://www.huinengkj.com`。启用后须用该地址提交表单，本地地址仅供预览 |
+
+## Linux 使用 systemd
+
+以下示例适合以 systemd 托管的 Linux。以管理员权限将项目放到 `/opt/huineng-website`，确认该路径直接包含 `server.mjs`。配置中的 Node 路径须与服务器实际安装位置一致，并可供服务用户运行。
+
+```sh
+cd /opt/huineng-website
+command -v node
+node -v
+# 首次部署且尚无专用用户时执行
+sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin huineng-web
+sudo install -m 0644 deploy/huineng-website.service /etc/systemd/system/huineng-website.service
+# 若上面显示的 Node 路径不同，先在服务文件中改 ExecStart
+sudo systemctl daemon-reload
+sudo systemctl enable --now huineng-website
+sudo systemctl status huineng-website --no-pager
+curl -fsS http://127.0.0.1:3000/api/health
+```
+
+服务文件使用独立目录 `/var/lib/huineng-website`，由 systemd 创建并授权。上线后替换程序文件，保留该目录，再执行 `sudo systemctl restart huineng-website`。排错使用 `sudo journalctl -u huineng-website -n 80 --no-pager`。
+
+[反向代理配置](deploy/nginx.conf)适用于同一主机。先修改证书路径，再放进 Nginx 配置。验证 `sudo nginx -t` 成功后执行 `sudo systemctl reload nginx`。HTTPS 源站须安装匹配 www 域名的有效证书，使用 Cloudflare 代理时可按 [Full (strict) 要求](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/) 配置。若域名下另有服务，切换全区模式前也要核对其证书。
+
+## Cloudflare 根域名跳转
+
+1. 在 DNS 中先确保 `www` 独立指向可用的官网源站，例如 A 记录指向服务器公网 IPv4。先确认 `https://www.huinengkj.com` 能正常打开。若 `www` 是指向根域名的 CNAME，请保留根记录的真实源站地址，或先让 `www` 独立解析。
+2. 根域名 `@` 必须有橙云代理记录。已有正常网站记录时保留其目标。如果根域名只用于跳转、没有现有记录且没有其他服务依赖其地址，可用 A 记录 `@` 指向 `192.0.2.1` 并开启代理。保留已有的邮件和域名验证记录。
+3. 在 `huinengkj.com` 的「规则 → 概述 → 创建规则 → 重定向规则」选择通配符模式，按下表填写并部署。检查旧规则或源站没有从 www 跳回根域名。
+
+| 配置项 | 值 |
+|---|---|
+| 请求 URL | `http*://huinengkj.com/*` |
+| 目标 URL | `https://www.huinengkj.com/${2}` |
+| 保留查询字符串 | 开启 |
+| 状态码 | 先用 302 验证，再改 301 |
+
+第一个星号匹配协议差异，路径使用第二个占位符。可用两条命令检查 `Location` 是否均为 `https://www.huinengkj.com/contact.html?subject=software-demo`。
+
+```sh
+curl -I 'http://huinengkj.com/contact.html?subject=software-demo'
+curl -I 'https://huinengkj.com/contact.html?subject=software-demo'
+```
+
+参考 [Cloudflare 根域名转 WWW 示例](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-root-to-www/) 和 [跳转专用 DNS 记录](https://developers.cloudflare.com/fundamentals/manage-domains/redirect-domain/)。
+
+## 查看官网留言
+
+表单向本站 `POST /api/inquiries` 提交，保存到 `DATA_DIR/inquiries.sqlite3`。同内容 5 分钟内返回同一编号，同一电话或微信号 10 分钟内最多 5 条不同留言。只在服务器本机管理，公网没有读取留言的接口。不会自动发送邮件或同步至旧平台。
+
+普通运行时，在相同目录和相同环境变量下执行以下命令。将「留言编号」替换为列表中的实际编号。
+
+```sh
+node inbox.mjs list --pending
+node inbox.mjs list --search 光伏
+node inbox.mjs show 留言编号
+node inbox.mjs done 留言编号
+node inbox.mjs reopen 留言编号
+```
+
+按随包的 systemd 配置运行时，按下例指定相同账号和数据库目录。
+
+```sh
+sudo -u huineng-web env DATA_DIR=/var/lib/huineng-website /usr/bin/node /opt/huineng-website/inbox.mjs list --pending
+```
+
+更新前请备份留言库。可在停止写入后备份整个数据目录，保存在网站目录以外。首次上线后用实际域名提交一条测试留言，再按回执编号核对入库。页面沿用原站公开的邮箱 `inifo@huinengkj.com`，请在正式对外发布前核实。
+
+五个页面的页脚均包含 [浙ICP备2026111753号-2](https://beian.miit.gov.cn/) 和 [浙公网安备33038202005207号](https://beian.mps.gov.cn/#/query/webSearch?code=33038202005207)。公安备案图标随站点部署，来源为[中国政府网](https://www.gov.cn/images/2018guohui03.png)。

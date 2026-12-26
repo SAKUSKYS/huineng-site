@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">HN-GZ 规约转换装置</title><desc id="desc">规约转换示意，现场设备的数据经点表映射后接入后台</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f0f7ff"/><stop offset="1" stop-color="#f3fafb"/></linearGradient>
+  <linearGradient id="case" x2=".3" y2="1"><stop stop-color="#e3eff9"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="front" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e4f0fa"/></linearGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#dceaf5" stroke-width="1"/></pattern>
+</defs>
+<rect width="640" height="420" fill="url(#bg)"/><rect width="640" height="420" fill="url(#grid)"/>
+<g stroke="#4b789d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" font-family="Microsoft YaHei, sans-serif">
+<ellipse cx="320" cy="250" rx="190" ry="15" stroke="none" fill="#c4dded" opacity=".5"/>
+<path d="M151 91 212 42h277l-61 49z" fill="url(#case)"/><path d="M428 91l61-49v155l-61 49z" fill="#bfd8ee"/>
+<rect x="151" y="91" width="277" height="155" rx="3" fill="url(#front)"/>
+<path d="M270 78l27-22" stroke="#a6c3d9" stroke-width="3"/>
+<path d="M283 78l27-22" stroke="#a6c3d9" stroke-width="3"/>
+<path d="M296 78l27-22" stroke="#a6c3d9" stroke-width="3"/>
+<path d="M309 78l27-22" stroke="#a6c3d9" stroke-width="3"/>
+<path d="M322 78l27-22" stroke="#a6c3d9" stroke-width="3"/>
+<path d="M335 78l27-22" stroke="#a6c3d9" stroke-width="3"/>
+<path d="M348 78l27-22" stroke="#a6c3d9" stroke-width="3"/>
+<path d="M361 78l27-22" stroke="#a6c3d9" stroke-width="3"/>
+<path d="M374 78l27-22" stroke="#a6c3d9" stroke-width="3"/>
+<path d="M441 111l35-28m-35 38 35-28m-35 38 35-28m-35 38 35-28" stroke="#7096b8"/>
+<path d="M165 106h249v65H165z" fill="#e5f2fb" stroke="#99bad6"/>
+<path d="M181 126h40m-40 12h25m-25 12h32" stroke="#6991b0" stroke-width="3"/>
+<path d="M256 128h61l-10-9m10 30h-61l10 9" stroke="#008e96" stroke-width="3"/>
+<circle cx="356" cy="129" r="4" stroke="none" fill="#13b5a7"/>
+<circle cx="375" cy="129" r="4" stroke="none" fill="#13b5a7"/>
+<circle cx="394" cy="129" r="4" stroke="none" fill="#aac5da"/>
+<path d="M352 148h44" stroke="#92b3cf"/>
+<rect x="166" y="190" width="142" height="39" rx="3" fill="#b9ece2" stroke="#29988f"/>
+<g transform="translate(176 201)" stroke="#287f80" stroke-width="1.5"><circle r="5.4" fill="#f7fffe"/><path d="m-3 3 6-6M-5 12H5v10H-5z" fill="#55b4aa"/></g>
+<g transform="translate(193 201)" stroke="#287f80" stroke-width="1.5"><circle r="5.4" fill="#f7fffe"/><path d="m-3 3 6-6M-5 12H5v10H-5z" fill="#55b4aa"/></g>
+<g transform="translate(210 201)" stroke="#287f80" stroke-width="1.5"><circle r="5.4" fill="#f7fffe"/><path d="m-3 3 6-6M-5 12H5v10H-5z" fill="#55b4aa"/></g>
+<g transform="translate(227 201)" stroke="#287f80" stroke-width="1.5"><circle r="5.4" fill="#f7fffe"/><path d="m-3 3 6-6M-5 12H5v10H-5z" fill="#55b4aa"/></g>
+<g transform="translate(244 201)" stroke="#287f80" stroke-width="1.5"><circle r="5.4" fill="#f7fffe"/><path d="m-3 3 6-6M-5 12H5v10H-5z" fill="#55b4aa"/></g>
+<g transform="translate(261 201)" stroke="#287f80" stroke-width="1.5"><circle r="5.4" fill="#f7fffe"/><path d="m-3 3 6-6M-5 12H5v10H-5z" fill="#55b4aa"/></g>
+<g transform="translate(278 201)" stroke="#287f80" stroke-width="1.5"><circle r="5.4" fill="#f7fffe"/><path d="m-3 3 6-6M-5 12H5v10H-5z" fill="#55b4aa"/></g>
+<g transform="translate(295 201)" stroke="#287f80" stroke-width="1.5"><circle r="5.4" fill="#f7fffe"/><path d="m-3 3 6-6M-5 12H5v10H-5z" fill="#55b4aa"/></g>
+<g transform="translate(327 194)"><rect width="34" height="30" rx="2" fill="#b8d1e4"/><path d="M4 5h26v16h-6v5H10v-5H4z" fill="#335776"/><path d="M9 7v6m4-6v6m4-6v6m4-6v6m4-6v6" stroke="#d0e9f4" stroke-width="2"/></g><g transform="translate(374 194)"><rect width="34" height="30" rx="2" fill="#b8d1e4"/><path d="M4 5h26v16h-6v5H10v-5H4z" fill="#335776"/><path d="M9 7v6m4-6v6m4-6v6m4-6v6m4-6v6" stroke="#d0e9f4" stroke-width="2"/></g>
+<path d="M127 152H67m14-13-14 13 14 13m432-13h60m-14-13 14 13-14 13" stroke="#54a9ba" stroke-width="3"/>
+<path d="M134 318h162m48 0h162" stroke="#8cb2cf" stroke-dasharray="5 6"/>
+<path d="M278 312l8 6-8 6m210-12 8 6-8 6" stroke="#368baf"/>
+<g transform="translate(110 318)"><circle r="24" fill="#fff" stroke="#adcadf"/><g stroke="#336d9b" stroke-width="2"><path d="M-10 9h20v-19h-20zM-5-4h10v4H-5zM-5 5h1m4 0h1m4 0h1"/></g><text y="55" fill="#315979" stroke="none" font-size="18" font-weight="600" text-anchor="middle">现场设备</text></g>
+<g transform="translate(320 318)"><circle r="24" fill="#fff" stroke="#adcadf"/><g stroke="#009b96" stroke-width="2"><path d="M-12-5h23l-5-5m6 15h-23l5 5"/></g><text y="55" fill="#315979" stroke="none" font-size="18" font-weight="600" text-anchor="middle">点表映射</text></g>
+<g transform="translate(530 318)"><circle r="24" fill="#fff" stroke="#adcadf"/><g stroke="#336d9b" stroke-width="2"><path d="M-12-9h24V6h-24zM0 6v4m-6 0h12m-19-10 4-3 4 2 6-5"/></g><text y="55" fill="#315979" stroke="none" font-size="18" font-weight="600" text-anchor="middle">监控后台</text></g>
+</g></svg>

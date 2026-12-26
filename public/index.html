@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汇能智能（温州）有限公司 — 电气监控后台开发 · 工业电力数字化</title>
+<meta name="description" content="汇能智能（温州）有限公司专注电气监控后台系统开发，提供 SCADA 组态监控、电力数据采集网关、能源管理与工业物联网平台，以及从方案设计到运维的全周期服务。">
+<meta name="keywords" content="汇能智能,温州,电气监控后台,电力监控系统,SCADA,组态软件,能耗管理,配电监控,数据采集网关">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/mark-64.png">
+<link rel="apple-touch-icon" href="assets/img/mark-180.png">
+</head>
+<body>
+
+<!-- ============ 页头 ============ -->
+<header class="site-header site-header--home" id="header">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html" aria-label="汇能智能（温州）有限公司 首页">
+        <img class="brand__logo" src="assets/img/logo.png" alt="汇能智能（温州）有限公司" width="180" height="40" decoding="async">
+      </a>
+      <div class="nav__links" id="navLinks">
+        <a href="index.html" class="is-active">首页</a>
+        <a href="products.html">产品中心</a>
+        <a href="solutions.html">解决方案</a>
+        <a href="about.html">关于我们</a>
+        <a href="contact.html">联系我们</a>
+        <!-- 移动面板内的 CTA（桌面隐藏） -->
+        <!-- customer-login -->
+        <a class="nav__cta nav__cta--panel" href="contact.html">需求沟通</a>
+      </div>
+      <!-- 桌面顶栏 CTA（移动端隐藏） -->
+      <a class="nav__cta nav__cta--bar" href="contact.html">需求沟通
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ 首屏 ============ -->
+<section class="hero">
+  <div class="hero__grid-lines" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero__inner">
+      <div>
+        <div class="hero__badge"><b>温州</b>专注电气监控后台开发 · 工业软件与集成</div>
+        <h1>让每一台设备<br>都有<em>可被看见</em>的运行状态</h1>
+        <p class="hero__lead">
+          汇能智能（温州）有限公司面向配电、工矿、园区与新能源场景，交付电气监控后台系统、
+          数据采集网关与能源管理平台。从一次接线图建模到告警联动、报表与远程运维，
+          把现场电气数据变成可运营的业务资产。
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="products.html">
+            查看产品中心
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="contact.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13H4z"/><path d="m4 7 8 6 8-6"/></svg>
+            获取方案与报价
+          </a>
+        </div>
+        <div class="hero__metrics">
+          <div><b>1<small>年+</small></b><span>行业积累</span></div>
+          <div><b>30<small>+</small></b><span>场站接入与交付</span></div>
+          <div><b>5<small>套</small></b><span>自研软件平台</span></div>
+          <div><b>7×24<small>h</small></b><span>远程值守响应</span></div>
+        </div>
+      </div>
+
+      <div class="hero__carousel" id="software-demo" role="region" aria-roledescription="轮播" aria-label="电力监控大屏" data-screen-carousel>
+        <div class="hero__screen">
+          <div class="screen__panel is-active" id="screen-panel-distribution" role="tabpanel" aria-labelledby="screen-tab-distribution" aria-hidden="false">
+            <svg class="hero__svg" viewBox="0 0 760 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="汇能 HN-SCADA 配电站综合监控示意">
+              <defs>
+                <linearGradient id="scBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#08131f"/><stop offset=".55" stop-color="#0a1a28"/><stop offset="1" stop-color="#0e2436"/>
+                </linearGradient>
+                <linearGradient id="scArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#3ddcff" stop-opacity=".30"/><stop offset="1" stop-color="#3ddcff" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="scLine" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#2fe3a4"/><stop offset=".5" stop-color="#3ddcff"/><stop offset="1" stop-color="#8fb3ff"/>
+                </linearGradient>
+                <radialGradient id="scGlow" cx=".86" cy="-.06" r=".92">
+                  <stop offset="0" stop-color="#3ddcff" stop-opacity=".16"/><stop offset="1" stop-color="#3ddcff" stop-opacity="0"/>
+                </radialGradient>
+                <pattern id="scGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M24 0H0v24" fill="none" stroke="#122f45" stroke-width=".6"/>
+                </pattern>
+              </defs>
+
+              <!-- 面板底 -->
+              <rect x="0" y="0" width="760" height="600" rx="14" fill="url(#scBg)"/>
+              <rect x="0" y="0" width="760" height="600" rx="14" fill="url(#scGrid)" opacity=".5"/>
+              <rect x="0" y="0" width="760" height="600" rx="14" fill="url(#scGlow)"/>
+              <rect x=".5" y=".5" width="759" height="599" rx="14" fill="none" stroke="#1b425c"/>
+
+              <!-- ============ 标题栏 ============ -->
+              <path d="M0 48h760" stroke="#153a52"/>
+              <circle cx="24" cy="24" r="4.2" fill="#274a63"/>
+              <circle cx="40" cy="24" r="4.2" fill="#274a63"/>
+              <circle cx="56" cy="24" r="4.2" fill="#274a63"/>
+
+              <rect x="88" y="12" width="86" height="24" rx="12" fill="#0e3247" stroke="#3ddcff" stroke-opacity=".38"/>
+              <text x="131" y="28" text-anchor="middle" font-size="10" fill="#bfeaff">一次系统图</text>
+              <text x="190" y="28" font-size="10" fill="#5d7f99">实时曲线</text>
+              <text x="246" y="28" font-size="10" fill="#5d7f99">事件记录</text>
+              <text x="302" y="28" font-size="10" fill="#5d7f99">报表</text>
+
+              <rect x="396" y="12" width="80" height="24" rx="12" fill="#0a2c26" stroke="#2fe3a4" stroke-opacity=".34"/>
+              <circle cx="410" cy="24" r="3.4" fill="#2fe3a4"/>
+              <circle cx="410" cy="24" r="6.4" fill="#2fe3a4" opacity=".16"/>
+              <text x="419" y="28" font-size="9.5" fill="#7fe8c6">通信在线</text>
+
+              <text x="608" y="28" text-anchor="end" font-size="10.5" fill="#bfeaff">HN-SCADA · 1# 配电房</text>
+              <text x="744" y="28" text-anchor="end" font-size="11" fill="#8fb4cd" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">2026-12-15 14:08:32</text>
+
+              <!-- ============ 主区小标题 ============ -->
+              <text x="26" y="70" font-size="11" fill="#8fd4ef">10kV 配电系统 · 一次接线图</text>
+              <text x="744" y="70" text-anchor="end" font-size="9" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">刷新 1.0s · 点位 1,284 · 通讯 42/42</text>
+
+              <!-- ============ 一次系统图 ============ -->
+              <!-- 10kV 母线 -->
+              <path d="M112 140H716" stroke="#3ddcff" stroke-opacity=".16" stroke-width="9" stroke-linecap="round"/>
+              <path d="M112 140H716" stroke="#3ddcff" stroke-width="3" stroke-linecap="round"/>
+              <text x="118" y="126" font-size="9.5" fill="#7fe8c6">10kV Ⅰ 段母线 · 带电</text>
+
+              <!-- 进线柜 -->
+              <text x="18" y="108" font-size="8.5" fill="#5d7f99">10kV 电源侧</text>
+              <rect x="18" y="116" width="72" height="48" rx="5" fill="#0b2131" stroke="#1d4a68"/>
+              <text x="54" y="136" text-anchor="middle" font-size="10" fill="#cfe6f5">进线柜</text>
+              <text x="54" y="152" text-anchor="middle" font-size="8" fill="#7fe8c6" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">QF-100</text>
+              <path d="M90 140h22" stroke="#3ddcff" stroke-width="2"/>
+
+              <!-- 1# 主变 -->
+              <path d="M214 140v26" stroke="#3ddcff" stroke-width="2"/>
+              <rect x="200" y="166" width="28" height="20" rx="2" fill="#0b2131" stroke="#3ddcff" stroke-width="1.1"/>
+              <text x="214" y="180" text-anchor="middle" font-size="7.6" fill="#bfeaff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">401</text>
+              <path d="M214 186v19" stroke="#3ddcff" stroke-width="2"/>
+              <circle cx="214" cy="218" r="13" fill="none" stroke="#3ddcff" stroke-width="1.5"/>
+              <circle cx="214" cy="238" r="13" fill="none" stroke="#3ddcff" stroke-width="1.5"/>
+              <path d="M214 251v25" stroke="#3ddcff" stroke-width="2"/>
+              <path d="M150 276h142" stroke="#2fe3a4" stroke-opacity=".18" stroke-width="7" stroke-linecap="round"/>
+              <path d="M150 276h142" stroke="#2fe3a4" stroke-width="1.8" stroke-linecap="round"/>
+              <text x="150" y="292" font-size="8" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">0.4kV 母线</text>
+              <text x="196" y="212" text-anchor="end" font-size="10" fill="#cfe6f5">1# 主变</text>
+              <text x="196" y="226" text-anchor="end" font-size="9" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">1250 kVA</text>
+              <text x="196" y="239" text-anchor="end" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">10 / 0.4 kV</text>
+              <text x="196" y="251" text-anchor="end" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Dyn11 · uk 6%</text>
+
+              <!-- 馈线 QF-101 -->
+              <path d="M344 140v26" stroke="#3ddcff" stroke-width="2"/>
+              <rect x="322" y="166" width="44" height="20" rx="2.5" fill="#0b2131" stroke="#3ddcff" stroke-width="1.1"/>
+              <text x="344" y="180" text-anchor="middle" font-size="8" fill="#bfeaff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">QF-101</text>
+              <path d="M344 186v26" stroke="#3ddcff" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <circle cx="344" cy="218" r="3" fill="#3ddcff"/>
+              <text x="304" y="244" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ia</text>
+              <text x="384" y="244" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">412.6 A</text>
+              <text x="304" y="262" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ib</text>
+              <text x="384" y="262" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">408.1 A</text>
+              <text x="304" y="280" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ic</text>
+              <text x="384" y="280" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">419.4 A</text>
+              <text x="304" y="300" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">P</text>
+              <text x="384" y="300" text-anchor="end" font-size="9.5" fill="#cfe6f5" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">742.8 kW</text>
+              <text x="344" y="322" text-anchor="middle" font-size="8.5" fill="#5d7f99">→ 1# 车间配电</text>
+
+              <!-- 馈线 QF-102 -->
+              <path d="M444 140v26" stroke="#3ddcff" stroke-width="2"/>
+              <rect x="422" y="166" width="44" height="20" rx="2.5" fill="#0b2131" stroke="#3ddcff" stroke-width="1.1"/>
+              <text x="444" y="180" text-anchor="middle" font-size="8" fill="#bfeaff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">QF-102</text>
+              <path d="M444 186v26" stroke="#3ddcff" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <circle cx="444" cy="218" r="3" fill="#3ddcff"/>
+              <text x="404" y="244" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ia</text>
+              <text x="484" y="244" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">361.2 A</text>
+              <text x="404" y="262" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ib</text>
+              <text x="484" y="262" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">358.7 A</text>
+              <text x="404" y="280" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ic</text>
+              <text x="484" y="280" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">366.9 A</text>
+              <text x="404" y="300" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">P</text>
+              <text x="484" y="300" text-anchor="end" font-size="9.5" fill="#cfe6f5" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">651.4 kW</text>
+              <text x="444" y="322" text-anchor="middle" font-size="8.5" fill="#5d7f99">→ 2# 车间配电</text>
+
+              <!-- 馈线 QF-103 -->
+              <path d="M544 140v26" stroke="#3ddcff" stroke-width="2"/>
+              <rect x="522" y="166" width="44" height="20" rx="2.5" fill="#0b2131" stroke="#3ddcff" stroke-width="1.1"/>
+              <text x="544" y="180" text-anchor="middle" font-size="8" fill="#bfeaff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">QF-103</text>
+              <path d="M544 186v26" stroke="#3ddcff" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <circle cx="544" cy="218" r="3" fill="#3ddcff"/>
+              <text x="504" y="244" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ia</text>
+              <text x="584" y="244" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">214.8 A</text>
+              <text x="504" y="262" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ib</text>
+              <text x="584" y="262" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">209.6 A</text>
+              <text x="504" y="280" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ic</text>
+              <text x="584" y="280" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">218.3 A</text>
+              <text x="504" y="300" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">P</text>
+              <text x="584" y="300" text-anchor="end" font-size="9.5" fill="#cfe6f5" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">386.2 kW</text>
+              <text x="544" y="322" text-anchor="middle" font-size="8.5" fill="#5d7f99">→ 空压站</text>
+
+              <!-- 馈线 QF-104（告警：Ia 越限） -->
+              <path d="M644 140v26" stroke="#3ddcff" stroke-width="2"/>
+              <rect x="622" y="166" width="44" height="20" rx="2.5" fill="#22150c" stroke="#ff9a3c" stroke-width="1.1"/>
+              <text x="644" y="180" text-anchor="middle" font-size="8" fill="#ffc48a" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">QF-104</text>
+              <path d="M644 186v26" stroke="#ff9a3c" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <circle cx="644" cy="218" r="3" fill="#ff9a3c"/>
+              <rect x="600" y="231" width="90" height="17" rx="3" fill="#ff9a3c" fill-opacity=".10" stroke="#ff9a3c" stroke-opacity=".34"/>
+              <text x="604" y="244" font-size="8.5" fill="#b98a5e" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ia</text>
+              <text x="684" y="244" text-anchor="end" font-size="9.5" fill="#ff9a3c" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">486.2 A</text>
+              <path d="M688 245l4.6-8 4.6 8z" fill="#ff9a3c"/>
+              <text x="604" y="262" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ib</text>
+              <text x="684" y="262" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">471.5 A</text>
+              <text x="604" y="280" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">Ic</text>
+              <text x="684" y="280" text-anchor="end" font-size="9.5" fill="#2fe3a4" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">479.8 A</text>
+              <text x="604" y="300" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">P</text>
+              <text x="684" y="300" text-anchor="end" font-size="9.5" fill="#cfe6f5" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">812.6 kW</text>
+              <text x="644" y="322" text-anchor="middle" font-size="8.5" fill="#5d7f99">→ 充电桩群</text>
+
+              <!-- ============ 24H 负荷曲线 ============ -->
+              <rect x="26" y="336" width="708" height="156" rx="6" fill="#0a1f2e" stroke="#16394f"/>
+              <text x="38" y="356" font-size="10" fill="#8fd4ef">24H 有功负荷曲线 · kW</text>
+              <text x="700" y="356" text-anchor="end" font-size="8.5" fill="#5d7f99" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">峰值 892.0 · 平均 612.8 · 需量 860</text>
+              <g stroke="#14374d" stroke-width=".8">
+                <path d="M74 386h630"/><path d="M74 414h630"/><path d="M74 442h630"/>
+              </g>
+              <path d="M74 470h630" stroke="#1d4a68" stroke-width="1"/>
+              <g font-size="8" fill="#4f7189" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace" text-anchor="end">
+                <text x="66" y="389">750</text><text x="66" y="417">600</text>
+                <text x="66" y="445">450</text><text x="66" y="473">300</text>
+              </g>
+              <path d="M74.0 452.8 C87.7 452.8 87.7 457.3 101.4 457.3 C115.1 457.3 115.1 460.3 128.8 460.3 C142.5 460.3 142.5 461.8 156.2 461.8 C169.9 461.8 169.9 458.4 183.6 458.4 C197.3 458.4 197.3 449.5 211.0 449.5 C224.7 449.5 224.7 428.9 238.3 428.9 C252.0 428.9 252.0 406.5 265.7 406.5 C279.4 406.5 279.4 393.1 293.1 393.1 C306.8 393.1 306.8 386.4 320.5 386.4 C334.2 386.4 334.2 383.8 347.9 383.8 C361.6 383.8 361.6 388.2 375.3 388.2 C389.0 388.2 389.0 397.2 402.7 397.2 C416.4 397.2 416.4 390.9 430.1 390.9 C443.8 390.9 443.8 382.6 457.5 382.6 C471.2 382.6 471.2 387.5 484.9 387.5 C498.6 387.5 498.6 394.2 512.3 394.2 C526.0 394.2 526.0 374.4 539.7 374.4 C553.3 374.4 553.3 362.5 567.0 362.5 C580.7 362.5 580.7 359.5 594.4 359.5 C608.1 359.5 608.1 365.1 621.8 365.1 C635.5 365.1 635.5 387.5 649.2 387.5 C662.9 387.5 662.9 411 676.6 411 C690.3 411 690.3 434.9 704.0 434.9 L704 470 L74 470 Z" fill="url(#scArea)"/>
+              <path d="M74.0 452.8 C87.7 452.8 87.7 457.3 101.4 457.3 C115.1 457.3 115.1 460.3 128.8 460.3 C142.5 460.3 142.5 461.8 156.2 461.8 C169.9 461.8 169.9 458.4 183.6 458.4 C197.3 458.4 197.3 449.5 211.0 449.5 C224.7 449.5 224.7 428.9 238.3 428.9 C252.0 428.9 252.0 406.5 265.7 406.5 C279.4 406.5 279.4 393.1 293.1 393.1 C306.8 393.1 306.8 386.4 320.5 386.4 C334.2 386.4 334.2 383.8 347.9 383.8 C361.6 383.8 361.6 388.2 375.3 388.2 C389.0 388.2 389.0 397.2 402.7 397.2 C416.4 397.2 416.4 390.9 430.1 390.9 C443.8 390.9 443.8 382.6 457.5 382.6 C471.2 382.6 471.2 387.5 484.9 387.5 C498.6 387.5 498.6 394.2 512.3 394.2 C526.0 394.2 526.0 374.4 539.7 374.4 C553.3 374.4 553.3 362.5 567.0 362.5 C580.7 362.5 580.7 359.5 594.4 359.5 C608.1 359.5 608.1 365.1 621.8 365.1 C635.5 365.1 635.5 387.5 649.2 387.5 C662.9 387.5 662.9 411 676.6 411 C690.3 411 690.3 434.9 704.0 434.9" fill="none" stroke="url(#scLine)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M74 365.5h630" stroke="#ff9a3c" stroke-opacity=".55" stroke-width="1" stroke-dasharray="5 5"/>
+              <text x="80" y="378" font-size="8" fill="#c98a4e" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">需量阈值 860 kW</text>
+              <circle cx="594.4" cy="359.5" r="3" fill="#ff9a3c"/>
+              <circle cx="594.4" cy="359.5" r="6.5" fill="#ff9a3c" opacity=".18"/>
+              <g font-size="8.5" fill="#4f7189" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">
+                <text x="74" y="486">00:00</text><text x="231" y="486">06:00</text><text x="388" y="486">12:00</text>
+                <text x="546" y="486">18:00</text><text x="704" y="486" text-anchor="end">24:00</text>
+              </g>
+
+              <!-- ============ 底部：告警 + KPI ============ -->
+              <path d="M0 500h760" stroke="#153a52"/>
+
+              <circle cx="30" cy="530" r="7" fill="#ff5d5d" opacity=".14"/>
+              <circle cx="30" cy="530" r="3.6" fill="#ff5d5d"/>
+              <text x="44" y="534" font-size="10" fill="#ff9b9b" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">14:07:42  SOE  QF-104 过流 II 段动作 · 跳闸</text>
+              <rect x="274" y="521" width="48" height="18" rx="4" fill="#ff5d5d" fill-opacity=".10" stroke="#ff5d5d" stroke-opacity=".38"/>
+              <text x="298" y="534" text-anchor="middle" font-size="8.5" fill="#ffb4b4">待确认</text>
+              <text x="44" y="558" font-size="8.5" fill="#4f7189">共 2 条待确认 · 自动滚动 · 最近 3 条已复归 · 告警推送 企业微信</text>
+
+              <g>
+                <rect x="408" y="512" width="104" height="58" rx="5" fill="#0b2131" stroke="#1a4258"/>
+                <rect x="408" y="512" width="3" height="58" rx="1.5" fill="#2fe3a4" opacity=".55"/>
+                <text x="422" y="534" font-size="8.5" fill="#6b90aa">今日电量</text>
+                <text x="422" y="558" font-size="13" fill="#e8f6ff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">8,642.7<tspan font-size="8.5" fill="#6b90aa"> kWh</tspan></text>
+              </g>
+              <g>
+                <rect x="524" y="512" width="104" height="58" rx="5" fill="#0b2131" stroke="#1a4258"/>
+                <rect x="524" y="512" width="3" height="58" rx="1.5" fill="#3ddcff" opacity=".55"/>
+                <text x="538" y="534" font-size="8.5" fill="#6b90aa">主变负载率</text>
+                <text x="538" y="558" font-size="13" fill="#e8f6ff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">62.4<tspan font-size="8.5" fill="#2fe3a4"> %</tspan></text>
+              </g>
+              <g>
+                <rect x="640" y="512" width="104" height="58" rx="5" fill="#0b2131" stroke="#1a4258"/>
+                <rect x="640" y="512" width="3" height="58" rx="1.5" fill="#2fe3a4" opacity=".55"/>
+                <text x="654" y="534" font-size="8.5" fill="#6b90aa">功率因数</text>
+                <text x="654" y="558" font-size="13" fill="#e8f6ff" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">0.96</text>
+              </g>
+
+              <!-- 图例 -->
+              <circle cx="30" cy="580" r="3.6" fill="#2fe3a4"/>
+              <text x="40" y="584" font-size="9.5" fill="#8fb4cd">正常</text>
+              <path d="M100 578l4.6-8 4.6 8z" fill="#ff9a3c"/>
+              <text x="114" y="584" font-size="9.5" fill="#8fb4cd">告警</text>
+              <path d="M167 574l6 6M173 574l-6 6" stroke="#ff5d5d" stroke-width="1.6" stroke-linecap="round"/>
+              <text x="182" y="584" font-size="9.5" fill="#8fb4cd">故障</text>
+              <circle cx="240" cy="578" r="3.8" fill="none" stroke="#6b90aa" stroke-width="1.4"/>
+              <text x="252" y="584" font-size="9.5" fill="#8fb4cd">离线</text>
+              <text x="744" y="584" text-anchor="end" font-size="8.5" fill="#3f637d" font-family="ui-monospace,Consolas,'Cascadia Mono',monospace">汇能智能 · HN-SCADA V3.6 · 温州 1# 配电房</text>
+            </svg>
+          </div>
+          <div class="screen__panel" id="screen-panel-solar" role="tabpanel" aria-labelledby="screen-tab-solar" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="hero__svg" viewBox="0 0 760 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="汇能光伏电站监控示意，展示光伏阵列、逆变并网和日间发电曲线">
+              <defs>
+                <linearGradient id="solar-bg" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                  <stop stop-color="#08131f"/>
+                  <stop offset="1" stop-color="#0e2538"/>
+                </linearGradient>
+                <radialGradient id="solar-glow" cx="32%" cy="44%" r="66%">
+                  <stop stop-color="#1b73e0" stop-opacity=".20"/>
+                  <stop offset="1" stop-color="#1b73e0" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="solar-module-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#377ce5"/>
+                  <stop offset=".54" stop-color="#2158bb"/>
+                  <stop offset="1" stop-color="#16397d"/>
+                </linearGradient>
+                <linearGradient id="solar-plot-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#3ddcff" stop-opacity=".30"/>
+                  <stop offset="1" stop-color="#1685d4" stop-opacity=".025"/>
+                </linearGradient>
+                <pattern id="solar-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M24 0H0v24" fill="none" stroke="#18374f" stroke-width=".7"/>
+                </pattern>
+                <g id="solar-module" stroke-linejoin="round">
+                  <path d="M3 46h82l17-44v4L86 50H3z" fill="#122749" stroke="#3b6bb3"/>
+                  <path d="M15 47v7m56-7v7" fill="none" stroke="#4074a8" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M0 45 17 1h86L86 45z" fill="url(#solar-module-fill)" stroke="#86baff" stroke-width="1.35"/>
+                  <path d="M22 45 39 1m5 44L61 1m5 44L83 1M6 30h86M12 15h86" fill="none" stroke="#a1c8ff" stroke-opacity=".69" stroke-width=".9"/>
+                  <path d="M2.5 42h82l15-39" fill="none" stroke="#75a3eb" stroke-opacity=".65"/>
+                  <path d="M19 3.2h81" fill="none" stroke="#c4deff" stroke-opacity=".55"/>
+                </g>
+              </defs>
+
+              <rect width="760" height="600" rx="14" fill="url(#solar-bg)"/>
+              <rect width="760" height="600" rx="14" fill="url(#solar-grid)" opacity=".52"/>
+              <rect width="760" height="600" rx="14" fill="url(#solar-glow)"/>
+              <rect x=".5" y=".5" width="759" height="599" rx="13.5" fill="none" stroke="#1b425c"/>
+
+              <g font-family="system-ui, 'Microsoft YaHei', sans-serif">
+                <!-- Station header -->
+                <path d="M0 50h760" stroke="#173c54"/>
+                <circle cx="25" cy="25" r="4" fill="#2b4f68"/>
+                <circle cx="40" cy="25" r="4" fill="#2b4f68"/>
+                <circle cx="55" cy="25" r="4" fill="#2b4f68"/>
+                <path d="M73 15v20" stroke="#284e68"/>
+                <text x="88" y="30" font-size="16" font-weight="650" fill="#e5f3fc">光伏电站监控</text>
+                <text x="208" y="29" font-size="11" fill="#84abc8">汇能智能</text>
+                <text x="557" y="29" text-anchor="end" font-size="10" fill="#84abc8">界面示意</text>
+                <rect x="574" y="14" width="90" height="23" rx="11.5" fill="#0d302d" stroke="#277661"/>
+                <circle cx="587" cy="25.5" r="3" fill="#36dfa6"/>
+                <text x="598" y="29.5" font-size="11" fill="#a0edce">并网运行</text>
+                <text x="735" y="30" text-anchor="end" font-size="12" fill="#9abcd4" font-family="Consolas, monospace">14:30</text>
+
+                <!-- Key operating metrics -->
+                <g stroke="#1c415b" fill="#0c2235">
+                  <rect x="26.5" y="64.5" width="225" height="78" rx="7"/>
+                  <rect x="267.5" y="64.5" width="225" height="78" rx="7"/>
+                  <rect x="508.5" y="64.5" width="225" height="78" rx="7"/>
+                </g>
+                <path d="M28 81v44m241-44v44m241-44v44" fill="none" stroke="#4d9cf5" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round"/>
+                <g font-size="12" fill="#9dbcd5">
+                  <text x="44" y="89">装机容量</text>
+                  <text x="285" y="89">实时发电功率</text>
+                  <text x="526" y="89">今日累计发电量</text>
+                </g>
+                <g font-family="Consolas, monospace" font-size="27" font-weight="600" fill="#e8f5ff">
+                  <text x="44" y="124">1.20<tspan font-size="13" font-weight="400" fill="#a8cbe5"> MWp</tspan></text>
+                  <text x="285" y="124" fill="#7be8fb">762<tspan font-size="13" font-weight="400" fill="#a8cbe5"> kW</tspan></text>
+                  <text x="526" y="124">5.44<tspan font-size="13" font-weight="400" fill="#a8cbe5"> MWh</tspan></text>
+                </g>
+
+                <!-- Photovoltaic array, inverter bank, and point of connection -->
+                <rect x="26.5" y="158.5" width="707" height="246" rx="8" fill="#0a1e2e" fill-opacity=".65" stroke="#1b415b"/>
+                <text x="43" y="183" font-size="13" font-weight="650" fill="#b8e3fe">光伏发电与并网</text>
+                <path d="M43 193h674" stroke="#14394f"/>
+
+                <path d="M49 347h338l23-21M71 350l15-14m54 14 15-14m54 14 15-14m54 14 15-14m54 14 15-14" fill="none" stroke="#265273" stroke-opacity=".58"/>
+                <g transform="translate(59 219)">
+                  <use href="#solar-module"/>
+                  <use href="#solar-module" x="108"/>
+                  <use href="#solar-module" x="216"/>
+                  <use href="#solar-module" x="9" y="63"/>
+                  <use href="#solar-module" x="117" y="63"/>
+                  <use href="#solar-module" x="225" y="63"/>
+                </g>
+                <path d="M377 214v-7m0 30v-7m-8-1-4 4m24-24-4 4m-20 0-4-4m32 24-4-4m-23-8h-6m33 0h-6" fill="none" stroke="#ffc879" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="377" cy="222" r="6" fill="#ffc879" fill-opacity=".12" stroke="#ffc879" stroke-width="1.2"/>
+
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M395 271h51m112 0h48" stroke="#1684b8" stroke-opacity=".34" stroke-width="6"/>
+                  <path d="M395 271h51m112 0h48m-166-4 6 4-6 4m160-8 6 4-6 4" stroke="#57d9f6" stroke-width="1.7"/>
+                </g>
+                <text x="420" y="258" text-anchor="middle" font-size="10" fill="#a2c8e1">直流</text>
+                <text x="582" y="258" text-anchor="middle" font-size="10" fill="#a2c8e1">交流</text>
+
+                <rect x="455.5" y="229.5" width="96" height="83" rx="7" fill="#102e44" stroke="#4a92b5" stroke-width="1.2"/>
+                <path d="M466 242h75m-75 60h75" stroke="#234e68"/>
+                <rect x="470.5" y="250.5" width="66" height="33" rx="4" fill="#0a1e31" stroke="#326480"/>
+                <path d="M477 267h14m-13-5h5m2 0h5m7-8v25m7-12c2.5 0 3.5-7 6-7s3.5 14 6 14 3.5-14 6-14 3.5 7 6 7" fill="none" stroke="#67dcfc" stroke-width="1.65" stroke-linecap="round"/>
+                <circle cx="474" cy="294" r="2.3" fill="#36dfa6"/>
+                <path d="M484 294h14m26 0h10" stroke="#5d92af" stroke-width="1.2" stroke-linecap="round"/>
+
+                <rect x="620.5" y="229.5" width="92" height="83" rx="7" fill="#102b3e" stroke="#376d8c" stroke-width="1.2"/>
+                <g fill="none" stroke="#7bcbf0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M646 297l12-49 9-9 9 9 12 49m-41-43h40m-45 14h50m-44-14v5m38-5v5m-43 9v5m48-5v5m-34-23 22 41m-2-41-23 41m-5 6h40"/>
+                </g>
+
+                <g text-anchor="middle" font-weight="600" font-size="14" fill="#dbedfb">
+                  <text x="222" y="369">光伏组件阵列</text>
+                  <text x="504" y="369">组串式逆变器</text>
+                  <text x="667" y="369">公共电网</text>
+                </g>
+                <g text-anchor="middle" font-size="10.5" fill="#8fb4d0">
+                  <text x="222" y="387">直流侧 · 1.20 MWp</text>
+                  <text x="504" y="387">设备在线 6 / 6</text>
+                  <text x="667" y="387">10 kV 并网点</text>
+                </g>
+
+                <!-- Daytime generation and the afternoon projection -->
+                <rect x="26.5" y="419.5" width="707" height="154" rx="8" fill="#0a2031" stroke="#1b415b"/>
+                <text x="43" y="445" font-size="13" font-weight="650" fill="#b8e3fe">日间发电功率 · kW</text>
+                <path d="M552 441h20" stroke="#5ae2ff" stroke-width="2.3" stroke-linecap="round"/>
+                <text x="579" y="445" font-size="10.5" fill="#9fbfd6">实测</text>
+                <path d="M627 441h20" stroke="#7fa8f6" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
+                <text x="654" y="445" font-size="10.5" fill="#9fbfd6">预测</text>
+                <g stroke="#20455e" stroke-width=".8" fill="none">
+                  <path d="M78 463h618m-618 18h618m-618 18h618m-618 18h618m-618 18h618"/>
+                  <path d="M78 463v72m154-72v72m155-72v72m154-72v72m155-72v72" opacity=".57"/>
+                </g>
+                <g font-family="Consolas, monospace" font-size="10.5" fill="#8ab1ca" text-anchor="end">
+                  <text x="70" y="467">1,000</text>
+                  <text x="70" y="485">750</text>
+                  <text x="70" y="503">500</text>
+                  <text x="70" y="521">250</text>
+                  <text x="70" y="539">0</text>
+                </g>
+                <g font-family="Consolas, monospace" font-size="10.5" fill="#8ab1ca" text-anchor="middle">
+                  <text x="78" y="555">06:00</text>
+                  <text x="232" y="555">09:00</text>
+                  <text x="387" y="555">12:00</text>
+                  <text x="541" y="555">15:00</text>
+                  <text x="696" y="555">18:00</text>
+                </g>
+                <path d="M78 535C114 535 135 531 160 521S210 500 233 488C258 475 269 481 287 474S332 469 357 468C372 468 386 466 402 466C420 466 438 472 453 473S492 475 515 480V535Z" fill="url(#solar-plot-fill)"/>
+                <path d="M78 535C114 535 135 531 160 521S210 500 233 488C258 475 269 481 287 474S332 469 357 468C372 468 386 466 402 466C420 466 438 472 453 473S492 475 515 480" fill="none" stroke="#56e0fd" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M515 480C545 487 572 497 597 509S650 533 696 535" fill="none" stroke="#86aef7" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>
+                <path d="M515 482v53" stroke="#5ae2ff" stroke-opacity=".54" stroke-width="1" stroke-dasharray="3 4"/>
+                <circle cx="515" cy="480" r="7" fill="#56e0fd" opacity=".20"/>
+                <circle cx="515" cy="480" r="3.3" fill="#9af0ff"/>
+
+              </g>
+            </svg>
+          </div>
+          <div class="screen__panel" id="screen-panel-storage" role="tabpanel" aria-labelledby="screen-tab-storage" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="hero__svg" viewBox="0 0 760 600" preserveAspectRatio="xMidYMid meet"
+                 role="img" aria-label="汇能 HN-EMS 储能电站监控示意，展示电池簇、PCS 并网能流、荷电状态和充放电功率曲线"
+                 font-family="'Microsoft YaHei UI','PingFang SC',system-ui,sans-serif">
+              <defs>
+                <linearGradient id="storage-bg" x2="1" y2="1">
+                  <stop stop-color="#08131f"/>
+                  <stop offset="1" stop-color="#10283a"/>
+                </linearGradient>
+                <pattern id="storage-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M24 0H0v24" fill="none" stroke="#183b50" stroke-width=".65"/>
+                </pattern>
+                <linearGradient id="storage-cabinet" x2="1" y2="1">
+                  <stop stop-color="#163b50"/>
+                  <stop offset="1" stop-color="#0c2333"/>
+                </linearGradient>
+                <linearGradient id="storage-soc" x2="1" y2="1">
+                  <stop stop-color="#2fe3a4"/>
+                  <stop offset="1" stop-color="#3ddcff"/>
+                </linearGradient>
+                <linearGradient id="storage-positive" x1="0" y1="414" x2="0" y2="469" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#3ddcff" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#3ddcff" stop-opacity=".04"/>
+                </linearGradient>
+                <linearGradient id="storage-negative" x1="0" y1="469" x2="0" y2="521" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#2fe3a4" stop-opacity=".04"/>
+                  <stop offset="1" stop-color="#2fe3a4" stop-opacity=".32"/>
+                </linearGradient>
+                <g id="storage-rack" fill="none" stroke-linejoin="round">
+                  <path d="M0 8l9-8h35l-9 8z" fill="#194157" stroke="#39758d"/>
+                  <path d="M35 8l9-8v77l-9 9z" fill="#0b2637" stroke="#39758d"/>
+                  <rect y="8" width="35" height="78" rx="2" fill="url(#storage-cabinet)" stroke="#5a9ab1"/>
+                  <path d="M5 17h25M5 74h25M40 17v52" stroke="#2a5e73"/>
+                  <path d="M6 21h22v7H6zm0 10h22v7H6zm0 10h22v7H6zm0 10h22v7H6zm0 10h22v7H6z"
+                        fill="#103747" stroke="#328594" stroke-width=".8"/>
+                  <path d="M9 24.5h10m-10 10h10m-10 10h10m-10 10h10m-10 10h10" stroke="#2fe3a4" stroke-opacity=".85" stroke-width="1.5"/>
+                  <path d="M23 24.5h2m-2 10h2m-2 10h2m-2 10h2m-2 10h2" stroke="#558798" stroke-width="1.1"/>
+                  <circle cx="9" cy="79" r="1.7" fill="#2fe3a4" stroke="none"/>
+                  <path d="M15 79h10" stroke="#44788c"/>
+                </g>
+              </defs>
+
+              <rect width="760" height="600" rx="14" fill="url(#storage-bg)"/>
+              <rect width="760" height="600" rx="14" fill="url(#storage-grid)" opacity=".46"/>
+              <rect x=".5" y=".5" width="759" height="599" rx="14" fill="none" stroke="#25536a"/>
+              <path d="M1 51h758" stroke="#183a4e"/>
+
+              <path d="M26 19v14" stroke="#3ddcff" stroke-width="3" stroke-linecap="round"/>
+              <text x="38" y="33" fill="#e8f6ff" font-size="19" font-weight="650">储能电站监控</text>
+              <text x="171" y="32" fill="#8eb5cd" font-family="Consolas,'Cascadia Mono',monospace" font-size="13">HN-EMS</text>
+              <rect x="638" y="13" width="97" height="25" rx="12.5" fill="#0c302d" stroke="#295b53"/>
+              <circle cx="652" cy="25.5" r="3.3" fill="#2fe3a4"/>
+              <text x="663" y="30.5" fill="#a9edd4" font-size="12.5">通信在线</text>
+
+              <!-- 电站关键指标 -->
+              <rect x="24" y="66" width="712" height="65" rx="8" fill="#0b2131" stroke="#22485e"/>
+              <path d="M232 80v37m214-37v37" stroke="#23495e"/>
+              <g fill="#a4c2d4" font-size="12.5">
+                <text x="43" y="89">额定功率</text>
+                <text x="253" y="89">额定容量</text>
+                <text x="466" y="89">实时放电功率</text>
+              </g>
+              <g font-family="Consolas,'Cascadia Mono',monospace" font-size="24" font-weight="650">
+                <text x="43" y="116" fill="#e8f6ff">2.00<tspan fill="#93b4c8" font-size="12"> MW</tspan></text>
+                <text x="253" y="116" fill="#e8f6ff">4.30<tspan fill="#93b4c8" font-size="12"> MWh</tspan></text>
+                <text x="466" y="116" fill="#75e6ff">1.28<tspan fill="#a0cbe2" font-size="12"> MW</tspan></text>
+              </g>
+
+              <!-- 电池簇、PCS 与电网的双向能流 -->
+              <rect x="24" y="147" width="485" height="201" rx="8" fill="#0a1f2e" stroke="#22485e"/>
+              <text x="42" y="174" fill="#d4edfb" font-size="15.5" font-weight="600">储能站能流</text>
+              <path d="M343 169h15m-4-4 4 4-4 4" fill="none" stroke="#3ddcff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="365" y="173" fill="#9eeaff" font-size="10.5">放电</text>
+              <path d="M429 169h-14m4-4-4 4 4 4" fill="none" stroke="#6b9bb0" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="435" y="173" fill="#a5bbc9" font-size="10.5">充电</text>
+
+              <path d="M45 291h151" stroke="#285267" stroke-width="1.1"/>
+              <use href="#storage-rack" x="46" y="201"/>
+              <use href="#storage-rack" x="96" y="201"/>
+              <use href="#storage-rack" x="146" y="201"/>
+
+              <path d="M190 238h66m80 0h67" fill="none" stroke="#3ddcff" stroke-opacity=".15" stroke-width="7" stroke-linecap="round"/>
+              <path d="M190 238h66m80 0h67m-157-5 6 5-6 5m147-10 6 5-6 5" fill="none" stroke="#3ddcff"
+                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M256 263h-66m213 0h-67" fill="none" stroke="#75a4b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <path d="M200 259l-5 4 5 4m146-8-5 4 5 4" fill="none" stroke="#75a4b8" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="256" y="220" width="80" height="60" rx="6" fill="#103247" stroke="#4584a0"/>
+              <path d="M264 225h64m-64 50h64" stroke="#295c75"/>
+              <text x="296" y="246" text-anchor="middle" fill="#d7f4ff" font-size="16.5" font-family="Consolas,'Cascadia Mono',monospace" font-weight="700">PCS</text>
+              <path d="M276 259h11m-11 4h11m9-9v12m6-5c2.5-6 5.5-6 8 0s5.5 6 8 0" fill="none"
+                    stroke="#7dc7dd" stroke-width="1.3" stroke-linecap="round"/>
+
+              <rect x="403" y="220" width="70" height="60" rx="6" fill="#102b3d" stroke="#376781"/>
+              <path d="M424 270l14-39 14 39m-31-28h34m-31 9h28m-21-2 15 10m-16 1 15-11m-18 12h22"
+                    fill="none" stroke="#8dc7df" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <g fill="#c7e3f3" font-size="13" text-anchor="middle">
+                <text x="117" y="316">储能电池簇</text>
+                <text x="296" y="316">储能变流器</text>
+                <text x="438" y="316">10 kV 并网点</text>
+              </g>
+
+              <!-- 荷电状态 -->
+              <rect x="524" y="147" width="212" height="201" rx="8" fill="#0a1f2e" stroke="#22485e"/>
+              <text x="543" y="174" fill="#d4edfb" font-size="15.5" font-weight="600">荷电状态</text>
+              <circle cx="630" cy="246" r="49" fill="#0a2636" stroke="#1c4053" stroke-width="9"/>
+              <circle cx="630" cy="246" r="49" fill="none" stroke="url(#storage-soc)" stroke-width="9" pathLength="100"
+                      stroke-dasharray="68.4 31.6" stroke-linecap="round" transform="rotate(-90 630 246)"/>
+              <text x="630" y="238" text-anchor="middle" fill="#a1c2d4" font-size="12.5" font-family="Consolas,'Cascadia Mono',monospace">SOC</text>
+              <text x="630" y="263" text-anchor="middle" fill="#dcf8ff" font-size="26" font-family="Consolas,'Cascadia Mono',monospace" font-weight="650">68.4<tspan font-size="14">%</tspan></text>
+              <text x="630" y="325" text-anchor="middle" fill="#9fc4d8" font-size="12.5">当前存能 <tspan fill="#cfeaf8" font-family="Consolas,'Cascadia Mono',monospace">2.94 MWh</tspan></text>
+
+              <!-- 充放电功率曲线，正值放电，负值充电 -->
+              <rect x="24" y="365" width="712" height="211" rx="8" fill="#0a1f2e" stroke="#22485e"/>
+              <text x="43" y="393" fill="#d4edfb" font-size="15.5" font-weight="600">近 12 小时充放电功率</text>
+              <text x="260" y="393" fill="#90b5cc" font-size="11" font-family="Consolas,'Cascadia Mono',monospace">MW</text>
+              <path d="M530 387h18" stroke="#3ddcff" stroke-width="2.3" stroke-linecap="round"/>
+              <text x="557" y="391" fill="#a9cadb" font-size="11.5">放电</text>
+              <path d="M616 387h18" stroke="#2fe3a4" stroke-width="2.3" stroke-linecap="round"/>
+              <text x="643" y="391" fill="#a9cadb" font-size="11.5">充电</text>
+              <path d="M87 414h618m-618 110h618M87 414v110m154-110v110m155-110v110m154-110v110m155-110v110"
+                    fill="none" stroke="#1a394c"/>
+              <path d="M87 469h618" stroke="#4b7489" stroke-width="1.15"/>
+
+              <path d="M104 469C124 469 127 496 151 504S183 508 208 505S238 487 251 478S267 469 280 469Z
+                       M498 469C512 469 520 487 542 488S568 478 582 469Z" fill="url(#storage-negative)"/>
+              <path d="M311 469C332 469 337 447 360 443S391 453 410 457S433 469 456 469Z
+                       M595 469C615 469 621 439 646 430S671 434 684 428S698 421 705 422V469Z" fill="url(#storage-positive)"/>
+              <path d="M87 469h17m176 0h31m145 0h42m84 0h13" fill="none" stroke="#7da2b7" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M104 469C124 469 127 496 151 504S183 508 208 505S238 487 251 478S267 469 280 469
+                       M498 469C512 469 520 487 542 488S568 478 582 469" fill="none" stroke="#2fe3a4" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M311 469C332 469 337 447 360 443S391 453 410 457S433 469 456 469
+                       M595 469C615 469 621 439 646 430S671 434 684 428S698 421 705 422" fill="none" stroke="#3ddcff" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="705" cy="422" r="7" fill="#3ddcff" opacity=".16"/>
+              <circle cx="705" cy="422" r="3.3" fill="#8deaff"/>
+              <g fill="#95b5c9" font-size="11.5" font-family="Consolas,'Cascadia Mono',monospace">
+                <g text-anchor="end">
+                  <text x="76" y="418">+1.5</text>
+                  <text x="76" y="473">0</text>
+                  <text x="76" y="528">−1.5</text>
+                </g>
+                <g text-anchor="middle">
+                  <text x="87" y="549">02:00</text>
+                  <text x="241" y="549">05:00</text>
+                  <text x="396" y="549">08:00</text>
+                  <text x="550" y="549">11:00</text>
+                  <text x="705" y="549">14:00</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="screen__controls" hidden>
+          <div class="screen__tabs" role="tablist" aria-label="切换大屏">
+            <button type="button" class="screen__tab" id="screen-tab-distribution" role="tab" aria-controls="screen-panel-distribution" aria-selected="true" tabindex="0">配电站综合监控</button>
+            <button type="button" class="screen__tab" id="screen-tab-solar" role="tab" aria-controls="screen-panel-solar" aria-selected="false" tabindex="-1">光伏电站监控</button>
+            <button type="button" class="screen__tab" id="screen-tab-storage" role="tab" aria-controls="screen-panel-storage" aria-selected="false" tabindex="-1">储能电站监控</button>
+          </div>
+          <button type="button" class="screen__playback" data-screen-playback data-playing="true" aria-label="暂停自动轮播" title="暂停自动轮播">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="screen__pause-icon" d="M7 4v12m6-12v12"/>
+              <path class="screen__play-icon" d="m7 4 9 6-9 6z"/>
+            </svg>
+          </button>
+        </div>
+        <a class="screen__demo" href="contact.html?subject=software-demo">申请软件演示 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>电气监控后台开发</span><span>SCADA 组态</span><span>一次系统图建模</span><span>电力数据采集网关</span><span>能耗与需量管理</span><span>告警与联动策略</span><span>历史曲线与报表</span><span>Web / 大屏可视化</span><span>系统集成与运维</span>
+      <span>电气监控后台开发</span><span>SCADA 组态</span><span>一次系统图建模</span><span>电力数据采集网关</span><span>能耗与需量管理</span><span>告警与联动策略</span><span>历史曲线与报表</span><span>Web / 大屏可视化</span><span>系统集成与运维</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 核心能力 ============ -->
+<section class="section" id="capability">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Core Capability</div>
+      <h2>以电气监控后台为核心，向现场与业务两端延伸</h2>
+      <p>我们不做通用模板的搬运工。每一个后台都从现场的接线方式、通信协议和值班习惯出发，按点位表、按告警等级、按班组权限逐项落地。</p>
+    </div>
+    <div class="cap-grid">
+      <a class="cap reveal" href="products.html#detail/scada" aria-label="查看电气监控后台系统详情">
+        <div class="cap__top">
+          <div class="cap__ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/><path d="M6 10.5l2.5 2.5L12 8l2.5 2.5L18 7"/></svg>
+          </div>
+          <h3>电气监控后台系统</h3>
+          <span class="cap__arrow" aria-hidden="true">→</span>
+        </div>
+        <p>面向配电房、变电所与光伏/储能等需求场景，覆盖一次系统图、实时数据、遥控操作、事件告警、曲线报表与操作票记录的完整闭环。</p>
+        <ul><li>一次图建模</li><li>四遥</li><li>事件顺序记录</li><li>权限与审计</li></ul>
+      </a>
+
+      <a class="cap reveal" href="products.html#detail/gateway" aria-label="查看多协议数据采集详情">
+        <div class="cap__top">
+          <div class="cap__ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg>
+          </div>
+          <h3>多协议数据采集</h3>
+          <span class="cap__arrow" aria-hidden="true">→</span>
+        </div>
+        <p>对接 Modbus RTU/TCP、IEC 60870-5-104、DL/T 645、IEC 61850、OPC UA 与 MQTT，把不同厂商的设备统一到一张实时库中。</p>
+        <ul><li>规约解析</li><li>点表映射</li><li>断点续传</li><li>边缘缓存</li></ul>
+      </a>
+
+      <a class="cap reveal" href="solutions.html#park" aria-label="查看园区综合能源管理方案">
+        <div class="cap__top">
+          <div class="cap__ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5V9M9 19.5V4.5M14.5 19.5v-8M20 19.5V7"/><path d="M2.5 21.5h19"/></svg>
+          </div>
+          <h3>能源与需量管理</h3>
+          <span class="cap__arrow" aria-hidden="true">→</span>
+        </div>
+        <p>分项计量、峰谷平电量拆分、最大需量预警与能效基线对比，让节能改造的效果可以用数据验收，而不是凭感觉描述。</p>
+        <ul><li>分项计量</li><li>需量预警</li><li>能效基线</li><li>碳排核算</li></ul>
+      </a>
+
+      <a class="cap reveal" href="products.html#detail/configuration" aria-label="查看一屏总览详情">
+        <div class="cap__top">
+          <div class="cap__ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M9.5 9v11"/><path d="M13 13h5M13 16.5h3"/></svg>
+          </div>
+          <h3>一屏总览</h3>
+          <span class="cap__arrow" aria-hidden="true">→</span>
+        </div>
+        <p>值班室的大屏不是把数据堆满，而是让人三秒内看懂——该关注的指标放大、异常用颜色跳出来、正常的部分安静退后。同一块版面在值班大屏、桌面与手机上都能一眼读到重点。</p>
+        <ul><li>一屏总览</li><li>指标聚焦</li><li>状态配色</li><li>多端适配</li></ul>
+      </a>
+
+      <a class="cap reveal" href="products.html#detail/custom" aria-label="查看界面与交互详情">
+        <div class="cap__top">
+          <div class="cap__ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17.5 7H20M4 17h2.5M11 17h9"/><circle cx="15" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/></svg>
+          </div>
+          <h3>界面与交互</h3>
+          <span class="cap__arrow" aria-hidden="true">→</span>
+        </div>
+        <p>后台的界面风格不是固定的。状态页面、看板页面的配色、布局、字段顺序与操作按钮，都可以按客户的品牌规范和使用习惯定制，交付时一并给到界面说明。</p>
+        <ul><li>状态页面定制</li><li>品牌配色</li><li>布局调整</li><li>交互定制</li></ul>
+      </a>
+
+      <a class="cap reveal" href="products.html#detail/operations" aria-label="查看运维与远程值守详情">
+        <div class="cap__top">
+          <div class="cap__ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 6v6c0 4.4 3.1 7.9 7.5 9.2 4.4-1.3 7.5-4.8 7.5-9.2V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>
+          </div>
+          <h3>运维与远程值守</h3>
+          <span class="cap__arrow" aria-hidden="true">→</span>
+        </div>
+        <p>交付不是终点。我们提供版本升级、点位变更、故障定位与远程值守服务，让后台在投运三年后依然跟得上现场变化。</p>
+        <ul><li>远程诊断</li><li>版本升级</li><li>巡检报告</li><li>备件与培训</li></ul>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 产品 ============ -->
+<section class="section section--alt" id="products">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Products</div>
+      <h2 class="product-section-title"><span>三条产品线，</span><span>从软件到后台总成</span></h2>
+      <p>后台系统负责“看得清、控得住”，网关负责“采得全、传得稳”，系统总成负责“装得齐、交得快”。三者可独立部署，也可组合交付。</p>
+    </div>
+
+    <div class="fam-entry reveal">
+      <a href="products.html#matrix">
+        <span class="fam-entry__ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m8.5 12 2-2.5 2 3 2-2.5 2 2"/></svg>
+        </span>
+        <span class="fam-entry__txt">
+          <b>软件族</b><span>5 类 · 自研平台</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="products.html#matrix">
+        <span class="fam-entry__ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 6v6c0 4.4 3.1 7.9 7.5 9.2 4.4-1.3 7.5-4.8 7.5-9.2V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>
+        </span>
+        <span class="fam-entry__txt">
+          <b>服务族</b><span>5 类 · 交付与运维</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="products.html#matrix">
+        <span class="fam-entry__ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21"/></svg>
+        </span>
+        <span class="fam-entry__txt">
+          <b>硬件族</b><span>5 类 · 选型与集成</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <article class="product reveal">
+      <div class="product__visual">
+        <svg viewBox="0 0 520 340" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pv1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1a6dff"/><stop offset="1" stop-color="#0fbfa8"/>
+            </linearGradient>
+          </defs>
+          <rect x="24" y="22" width="472" height="296" rx="14" fill="#ffffff" stroke="rgba(11,27,43,.10)"/>
+          <path d="M24 56h472" stroke="rgba(11,27,43,.09)"/>
+          <rect x="24" y="22" width="472" height="34" rx="14" fill="#f7fafe"/>
+          <path d="M24 56h472" stroke="rgba(11,27,43,.07)"/>
+          <circle cx="46" cy="39" r="4" fill="#0fbfa8"/><circle cx="62" cy="39" r="4" fill="rgba(11,27,43,.16)"/><circle cx="78" cy="39" r="4" fill="rgba(11,27,43,.16)"/>
+          <rect x="96" y="33" width="120" height="12" rx="4" fill="rgba(11,27,43,.07)"/>
+          <!-- 一次系统图 -->
+          <path d="M70 82h180M70 82v150M250 82v150M70 232h180" stroke="rgba(11,27,43,.20)" stroke-width="1.6"/>
+          <rect x="120" y="120" width="80" height="46" rx="7" fill="rgba(26,109,255,.08)" stroke="url(#pv1)"/>
+          <text x="160" y="149" text-anchor="middle" fill="#0a4fb8" font-size="12" font-family="monospace">1# 主变</text>
+          <path d="M160 82v38M160 166v66" stroke="#0fbfa8" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <circle cx="160" cy="186" r="7" fill="none" stroke="#0fbfa8" stroke-width="1.8"/>
+          <!-- 右侧曲线面板 -->
+          <rect x="290" y="76" width="182" height="106" rx="10" fill="#fbfdff" stroke="rgba(11,27,43,.10)"/>
+          <path d="M304 156c14-10 22-42 38-42s22 28 36 28 20-34 34-40 18 20 30 20" stroke="url(#pv1)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M304 170h154" stroke="rgba(11,27,43,.10)"/>
+          <rect x="290" y="196" width="86" height="58" rx="10" fill="#fbfdff" stroke="rgba(11,27,43,.10)"/>
+          <rect x="386" y="196" width="86" height="58" rx="10" fill="#fbfdff" stroke="rgba(11,27,43,.10)"/>
+          <text x="306" y="220" fill="#8b9aab" font-size="10" font-family="monospace">P (kW)</text>
+          <text x="306" y="243" fill="#0a9c86" font-size="16" font-family="monospace">482.6</text>
+          <text x="402" y="220" fill="#8b9aab" font-size="10" font-family="monospace">U (kV)</text>
+          <text x="402" y="243" fill="#1a6dff" font-size="16" font-family="monospace">10.4</text>
+          <!-- 底部告警条 -->
+          <rect x="70" y="258" width="70" height="18" rx="4" fill="rgba(239,138,60,.12)" stroke="rgba(239,138,60,.42)"/>
+          <rect x="150" y="258" width="120" height="18" rx="4" fill="rgba(11,27,43,.05)"/>
+          <rect x="280" y="258" width="90" height="18" rx="4" fill="rgba(11,27,43,.05)"/>
+        </svg>
+      </div>
+      <div class="product__body">
+        <span class="product__tag">核心产品 · HN-SCADA</span>
+        <h3>电气监控后台系统</h3>
+        <p>以实时库为核心的一体化后台，支持成百上千个遥测遥信点位的稳定采集与秒级刷新，调度、值班、检修三类角色各有专属工作台。</p>
+        <a class="detail-jump" href="products.html#detail/scada">查看产品详情 <span aria-hidden="true">→</span></a>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>一次系统图与间隔图组态，画面随点位自动联动</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>四级告警分级、声光提示与短信/企业微信推送</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>遥控操作双人确认、操作票与全过程留痕</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>历史曲线、日报月报与自定义报表导出</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="product product--flip reveal">
+      <div class="product__visual product__visual--gateway">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 0 520 340" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pv2" gradientUnits="userSpaceOnUse" x1="224" y1="151" x2="262" y2="101">
+              <stop offset="0" stop-color="#0fa898"/>
+              <stop offset="1" stop-color="#1a6dff"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 机身到原上联面板和下行设备区的连接 -->
+          <path d="M225 151h7a8 8 0 0 0 8-8v-34a8 8 0 0 1 8-8h14"
+                stroke="#c4e0f4" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M225 151h7a8 8 0 0 0 8-8v-34a8 8 0 0 1 8-8h14"
+                stroke="url(#pv2)" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>
+          <path d="M225 175h37M252 215h10M252 255h10"
+                stroke="#0fbfa8" stroke-opacity=".56" stroke-width="2" stroke-linecap="round"/>
+
+          <image class="product-photo" href="assets/img/gateway-front.webp" x="15" y="105" width="211" height="106"/>
+          <circle cx="225" cy="151" r="2.4" fill="#fff" stroke="#1a6dff" stroke-width="1.35"/>
+          <circle cx="225" cy="175" r="2.4" fill="#fff" stroke="#0fa898" stroke-width="1.35"/>
+          <text x="121" y="232" text-anchor="middle" fill="#385c78" font-size="13" font-family="monospace">HN-WG 通信管理机</text>
+          <text x="121" y="250" text-anchor="middle" fill="#556a7e" font-size="11" font-family="monospace">8×RS485 + 2×LAN</text>
+
+          <!-- 上联面板 -->
+          <rect x="262" y="66" width="196" height="66" rx="12" fill="#ffffff" stroke="rgba(11,27,43,.10)"/>
+          <text x="360" y="94" text-anchor="middle" fill="#0a4fb8" font-size="12" font-family="monospace">MQTT / HTTPS 上行</text>
+          <text x="360" y="114" text-anchor="middle" fill="#8b9aab" font-size="10" font-family="monospace">断网本地缓存 · 恢复补传</text>
+          <!-- 下行设备 -->
+          <g font-family="monospace" font-size="10" fill="#556a7e">
+            <rect x="262" y="160" width="86" height="30" rx="7" fill="#fbfdff" stroke="rgba(11,27,43,.10)"/>
+            <text x="305" y="180" text-anchor="middle">电能表 ×12</text>
+            <rect x="262" y="200" width="86" height="30" rx="7" fill="#fbfdff" stroke="rgba(11,27,43,.10)"/>
+            <text x="305" y="220" text-anchor="middle">保护装置 ×6</text>
+            <rect x="262" y="240" width="86" height="30" rx="7" fill="#fbfdff" stroke="rgba(11,27,43,.10)"/>
+            <text x="305" y="260" text-anchor="middle">温湿度/水浸</text>
+            <rect x="366" y="160" width="92" height="30" rx="7" fill="#fbfdff" stroke="rgba(11,27,43,.10)"/>
+            <text x="412" y="180" text-anchor="middle">变频器 ×4</text>
+            <rect x="366" y="200" width="92" height="30" rx="7" fill="#fbfdff" stroke="rgba(11,27,43,.10)"/>
+            <text x="412" y="220" text-anchor="middle">PLC / OPC UA</text>
+            <rect x="366" y="240" width="92" height="30" rx="7" fill="#fbfdff" stroke="rgba(11,27,43,.10)"/>
+            <text x="412" y="260" text-anchor="middle">摄像头 / 门禁</text>
+          </g>
+          <path d="M252 175v95h-8" stroke="rgba(15,191,168,.45)" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="product__body">
+        <span class="product__tag">数据通道 · HN-WG</span>
+        <h3>智能电力数据采集网关</h3>
+        <p>面向存量改造场景的边缘网关，一台设备同时挂接仪表、保护装置与 PLC，本地完成规约转换、数据清洗与缓存，网络恢复后自动补传。</p>
+        <a class="detail-jump" href="products.html#detail/gateway">查看产品详情 <span aria-hidden="true">→</span></a>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>支持 Modbus、DL/T 645、IEC 104、OPC UA 等主流规约</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>断网续传与本地 30 天数据缓存，不丢点、不跳变</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>边缘侧越限判断与就地联动，降低对中心网络的依赖</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>支持远程配置下发与固件升级，减少现场往返</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="product reveal">
+      <div class="product__visual product__visual--assembly">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" fill="none" aria-hidden="true">
+          <g transform="translate(32 16) scale(0.84758)" class="cabinet-photo">
+            <!-- 五联柜原图的四角 (63,179) (596,184) (588,465) (70,488) 映射到正视矩形。 -->
+            <foreignObject x="4" y="7" width="530" height="298" style="overflow:hidden">
+              <div xmlns="http://www.w3.org/1999/xhtml" style="width:530px;height:298px;overflow:hidden">
+                <img src="assets/img/cabinet-front.png" alt="" style="display:block;width:650px;height:650px;max-width:none;transform-origin:0 0;transform:matrix3d(0.8783730151,-0.0085468536,0,-0.0001684073,-0.0198984178,0.9110945894,0,-0.0000895218,0,0,1,0,-51.7756831631,-162.5474797324,0,1)"/>
+              </div>
+            </foreignObject>
+          </g>
+          <text x="260" y="311" text-anchor="middle" fill="#49627b" font-size="12" font-family="inherit">通信管理机 · 监控主机 · UPS · 端子排　2200×800×600</text>
+        </svg>
+      </div>
+      <div class="product__body">
+        <span class="product__tag">柜体总成 · HN-ZC</span>
+        <h3>智能电气监控系统总成</h3>
+        <p>从通信管理机、监控主机到上位机软件，成套装配在标准屏柜里出厂。现场只需接线、上电、联调，不必再分别采购柜体、硬件和软件。</p>
+        <a class="detail-jump" href="products.html#detail/system">查看产品详情 <span aria-hidden="true">→</span></a>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>通信管理机 + 监控主机 + 交换机 + UPS 一体化成套，柜内预接线预调试</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>柜型按间隔数量与安装空间定制，2200×800×600 标准柜可选</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>出厂前完成点表配置与通信联调，到场通电即出一次系统图</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>附柜体图、接线图、点表与调试记录，交付即具备投运条件</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 数字 ============ -->
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stats__item"><b data-count="30" data-suffix="+">0+</b><span>累计接入场站与配电房</span></div>
+      <div class="stats__item"><b data-count="2" data-suffix="万+">2万+</b><span>实测点数量</span></div>
+      <div class="stats__item"><b data-count="15" data-suffix=" 类">15 类</b><span>产品矩阵品类覆盖</span></div>
+      <div class="stats__item"><b data-count="4" data-suffix=" 小时">0 小时</b><span>常规故障远程响应时限</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 解决方案 ============ -->
+<section class="section section--alt" id="solutions">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Solutions</div>
+      <h2>四类现场的电气监控方案</h2>
+      <p>配电房关注越限告警与联动，光伏电站关注发电量和组串表现，园区需要分户计量与结算，储能电站则要跟踪电池状态和充放电功率。</p>
+    </div>
+    <div class="sol-grid">
+      <a class="sol reveal" href="solutions.html#power" aria-label="查看智能配电房监控方案">
+        <div class="sol__head">
+          <div><div class="sol__no">01 / 配电</div><h3>智能配电房监控</h3></div>
+          <div class="sol__art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 112" fill="none" aria-hidden="true" focusable="false">
+                <g stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="103" cy="98" rx="82" ry="8" fill="#c7ddef" fill-opacity="0.22" stroke="none" stroke-width="0.7"/>
+                  <ellipse cx="109" cy="98" rx="65" ry="5" fill="#bdd6e9" fill-opacity="0.17" stroke="none" stroke-width="0.7"/>
+                  <path d="M16 92h143l25-19H41z" fill="#e9f3fa" stroke="#bfd8ea" stroke-width="0.78" />
+                  <path d="M16 92h143v3H16z" fill="#dcecf8" stroke="#c5dceb" stroke-width="0.74" />
+                  <path d="M159 92l25-19v3l-25 19z" fill="#d2e6f4" stroke="#c5dceb" stroke-width="0.74" />
+                  <path d="M35 91h46m56 0h19l19-14" fill="none" stroke="#fff" stroke-width="0.8" />
+                  <path d="M38 85h111l22-15H63z" fill="#c6ddec" stroke="none" stroke-width="0" opacity=".56"/>
+                  <path d="M39 30l19-12h110l-19 12z" fill="#f9fdff" stroke="#5b86ac" stroke-width="0.95" />
+                  <path d="M149 30l19-12v56l-19 13z" fill="#ccdfed" stroke="#5b86ac" stroke-width="0.95" />
+                  <path d="M39 30h110v57H39z" fill="#e7f1f9" stroke="#5b86ac" stroke-width="0.95" />
+                  <path d="M43 33h102m-99-8h106m4 9 8-5m-8 10 8-5m-8 10 8-5" fill="none" stroke="#9dbbd3" stroke-width="0.78" />
+                  <rect x="42" y="35" width="33" height="48" rx="1.2" fill="#fff" stroke="#779fc2" stroke-width="0.82"/>
+                  <rect x="45" y="38" width="27" height="26" rx="1.15" fill="#e8f2f8" stroke="#9dbbd3" stroke-width="0.82"/>
+                  <rect x="48" y="41" width="21" height="9" rx="1" fill="#d5e9f3" stroke="#779fc2" stroke-width="0.82"/>
+                  <path d="M51 45.5h14m-12 12h10m-10 3h10" fill="none" stroke="#779fc2" stroke-width="0.75" />
+                  <circle cx="50.5" cy="55" r="1.55" fill="#56acab" stroke="none" stroke-width="0.7"/>
+                  <circle cx="57" cy="55" r="1.35" fill="#6f9fc6" stroke="none" stroke-width="0.7"/>
+                  <circle cx="63.5" cy="55" r="1.3" fill="#bed4e3" stroke="none" stroke-width="0.7"/>
+                  <path d="M47 69h23m-4 2.5v5.5" fill="none" stroke="#9dbbd3" stroke-width="0.8" />
+                  <path d="M49 76v3m3-3v3m3-3v3m3-3v3m3-3v3" fill="none" stroke="#9dbbd3" stroke-width="0.72" />
+                  <rect x="77" y="35" width="33" height="48" rx="1.2" fill="#fff" stroke="#779fc2" stroke-width="0.82"/>
+                  <rect x="80" y="38" width="27" height="26" rx="1.15" fill="#e8f2f8" stroke="#9dbbd3" stroke-width="0.82"/>
+                  <rect x="83" y="41" width="21" height="9" rx="1" fill="#d5e9f3" stroke="#779fc2" stroke-width="0.82"/>
+                  <path d="M86 45.5h14m-12 12h10m-10 3h10" fill="none" stroke="#779fc2" stroke-width="0.75" />
+                  <circle cx="85.5" cy="55" r="1.55" fill="#56acab" stroke="none" stroke-width="0.7"/>
+                  <circle cx="92" cy="55" r="1.35" fill="#6f9fc6" stroke="none" stroke-width="0.7"/>
+                  <circle cx="98.5" cy="55" r="1.3" fill="#bed4e3" stroke="none" stroke-width="0.7"/>
+                  <path d="M82 69h23m-4 2.5v5.5" fill="none" stroke="#9dbbd3" stroke-width="0.8" />
+                  <path d="M84 76v3m3-3v3m3-3v3m3-3v3m3-3v3" fill="none" stroke="#9dbbd3" stroke-width="0.72" />
+                  <rect x="112" y="35" width="33" height="48" rx="1.2" fill="#fff" stroke="#779fc2" stroke-width="0.82"/>
+                  <rect x="115" y="38" width="27" height="26" rx="1.15" fill="#e8f2f8" stroke="#9dbbd3" stroke-width="0.82"/>
+                  <rect x="118" y="41" width="21" height="9" rx="1" fill="#d5e9f3" stroke="#779fc2" stroke-width="0.82"/>
+                  <path d="M121 45.5h14m-12 12h10m-10 3h10" fill="none" stroke="#779fc2" stroke-width="0.75" />
+                  <circle cx="120.5" cy="55" r="1.55" fill="#56acab" stroke="none" stroke-width="0.7"/>
+                  <circle cx="127" cy="55" r="1.35" fill="#6f9fc6" stroke="none" stroke-width="0.7"/>
+                  <circle cx="133.5" cy="55" r="1.3" fill="#bed4e3" stroke="none" stroke-width="0.7"/>
+                  <path d="M117 69h23m-4 2.5v5.5" fill="none" stroke="#9dbbd3" stroke-width="0.8" />
+                  <path d="M119 76v3m3-3v3m3-3v3m3-3v3m3-3v3" fill="none" stroke="#9dbbd3" stroke-width="0.72" />
+                  <path d="M39 84h110m-106 1.5h101m10-4 11-7" fill="none" stroke="#779fc2" stroke-width="0.78" />
+                </g>
+              </svg></div>
+        </div>
+        <p>面向 10kV 及以下配电房，整合保护装置、多功能表、温湿度与水浸传感器，实现无人值守下的状态感知、异常告警与远程复归。</p>
+        <div class="sol__foot"><div class="sol__pills"><span>四遥</span><span>环境监测</span><span>视频联动</span><span>巡检打卡</span></div>
+          <span class="sol__go" aria-hidden="true">查看方案 <span>→</span></span>
+        </div>
+      </a>
+      <a class="sol reveal" href="solutions.html#pv" aria-label="查看光伏电站监控方案">
+        <div class="sol__head">
+          <div><div class="sol__no">02 / 光伏</div><h3>光伏电站监控</h3></div>
+          <div class="sol__art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 112" fill="none"><ellipse cx="100" cy="96" rx="85" ry="7" fill="#d6e9f6" stroke="none"/>
+      <g stroke="#e9a641" stroke-width="2" stroke-linecap="round">
+        <circle cx="151" cy="27" r="13" fill="#fff1c7"/>
+        <path d="M151 5v4m0 36v4m-22-22h4m36 0h4m-38-16 3 3m26 26 3 3m-32 0 3-3m26-26 3-3"/>
+      </g>
+      <g stroke="#49789f" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M42 72v20h6V72m56 0v20h6V72" fill="#dae9f6"/><path d="M32 93h26m36 0h26"/>
+        <path d="M14 78l16-51h96l14 51v4H14z" fill="#bad8f3"/>
+        <path d="M14 78l16-51h96l14 51z" fill="#5c9dd8"/>
+        <path d="M19 61h116M25 44h106M54 27l-9 51m33-51v51m24-51 7 51" stroke="#e5f6ff"/>
+        <path d="M124 83v8h33v-9" fill="none" stroke="#169d95"/>
+        <rect x="148" y="53" width="35" height="35" rx="4" fill="#fff"/>
+        <path d="M154 68q6-12 11 0t12 0" fill="none" stroke="#159b91"/>
+        <path d="M155 80h21"/>
+      </g></svg></div>
+        </div>
+        <p>集中查看各光伏电站的发电量与并网功率。对比同一方阵的组串电流，找到持续低于同组水平的支路。</p>
+        <div class="sol__foot"><div class="sol__pills"><span>组串监测</span><span>发电分析</span><span>并网功率</span><span>多站集中</span></div>
+          <span class="sol__go" aria-hidden="true">查看方案 <span>→</span></span>
+        </div>
+      </a>
+      <a class="sol reveal" href="solutions.html#park" aria-label="查看园区综合能源管理方案">
+        <div class="sol__head">
+          <div><div class="sol__no">03 / 园区</div><h3>园区综合能源管理</h3></div>
+          <div class="sol__art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 112" fill="none" aria-hidden="true" focusable="false">
+                <g stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="103" cy="98" rx="82" ry="8" fill="#c7ddef" fill-opacity="0.22" stroke="none" stroke-width="0.7"/>
+                  <ellipse cx="109" cy="98" rx="65" ry="5" fill="#bdd6e9" fill-opacity="0.17" stroke="none" stroke-width="0.7"/>
+                  <path d="M16 92h143l25-19H41z" fill="#e9f3fa" stroke="#bfd8ea" stroke-width="0.78" />
+                  <path d="M16 92h143v3H16z" fill="#dcecf8" stroke="#c5dceb" stroke-width="0.74" />
+                  <path d="M159 92l25-19v3l-25 19z" fill="#d2e6f4" stroke="#c5dceb" stroke-width="0.74" />
+                  <path d="M35 91h46m56 0h19l19-14" fill="none" stroke="#fff" stroke-width="0.8" />
+                  <path d="M22 90h47l24-18H46z" fill="#e1eef5" stroke="none" stroke-width="0.95" />
+                  <path d="M151 91h8l23-18h-11z" fill="#e1eef5" stroke="none" stroke-width="0.95" />
+                  <path d="M61 92h35l29-21h-33z" fill="#d4e5f2" stroke="none" stroke-width="0.95" />
+                  <path d="M69 91h18l24-18" fill="none" stroke="#f6fcff" stroke-width="0.85" />
+                  <path d="M77 29l13 -8h43l-13 8z" fill="#f8fcff" stroke="#5b86ac" stroke-width="0.95" />
+                  <path d="M120 29l13 -8v50l-13 8z" fill="#c9deee" stroke="#5b86ac" stroke-width="0.95" />
+                  <path d="M77 29h43v50h-43z" fill="#fff" stroke="#5b86ac" stroke-width="0.95" />
+                  <path d="M79 32h39m-41 44h39" fill="none" stroke="#9dbbd3" stroke-width="0.76" />
+                  <rect x="82.0" y="36.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="88.0" y="36.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="94.0" y="36.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="100.0" y="36.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="106.0" y="36.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="112.0" y="36.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="82.0" y="44.65" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="88.0" y="44.65" width="4.35" height="5.45" rx="0.45" fill="#d8efef" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="94.0" y="44.65" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="100.0" y="44.65" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="106.0" y="44.65" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="112.0" y="44.65" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="82.0" y="53.3" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="88.0" y="53.3" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="94.0" y="53.3" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="100.0" y="53.3" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="106.0" y="53.3" width="4.35" height="5.45" rx="0.45" fill="#d8efef" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="112.0" y="53.3" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="82.0" y="61.95" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="88.0" y="61.95" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="94.0" y="61.95" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="100.0" y="61.95" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="106.0" y="61.95" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="112.0" y="61.95" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <path d="M123 33l7-5m-7 13 7-5m-7 13 7-5m-7 13 7-5" fill="none" stroke="#9dbbd3" stroke-width="0.8" />
+                  <path d="M95 79v-10h10v10" fill="none" stroke="#779fc2" stroke-width="0.8" />
+                  <path d="M43 51l11 -8h34l-11 8z" fill="#f8fcff" stroke="#5b86ac" stroke-width="0.95" />
+                  <path d="M77 51l11 -8v33l-11 8z" fill="#c9deee" stroke="#5b86ac" stroke-width="0.95" />
+                  <path d="M43 51h34v33h-34z" fill="#fff" stroke="#5b86ac" stroke-width="0.95" />
+                  <path d="M45 54h30m-32 27h30" fill="none" stroke="#9dbbd3" stroke-width="0.76" />
+                  <rect x="47.0" y="58.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="53.8" y="58.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="60.6" y="58.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="67.4" y="58.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="47.0" y="65.8" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="53.8" y="65.8" width="4.35" height="5.45" rx="0.45" fill="#d8efef" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="60.6" y="65.8" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="67.4" y="65.8" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <path d="M54 84v-9h10v9" fill="none" stroke="#779fc2" stroke-width="0.8" />
+                  <path d="M117 47l12 -8h38l-12 8z" fill="#f8fcff" stroke="#5b86ac" stroke-width="0.95" />
+                  <path d="M155 47l12 -8v36l-12 8z" fill="#c9deee" stroke="#5b86ac" stroke-width="0.95" />
+                  <path d="M117 47h38v36h-38z" fill="#fff" stroke="#5b86ac" stroke-width="0.95" />
+                  <path d="M119 50h34m-36 30h34" fill="none" stroke="#9dbbd3" stroke-width="0.76" />
+                  <rect x="122.0" y="54.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="127.8" y="54.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="133.6" y="54.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="139.4" y="54.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="145.2" y="54.0" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="122.0" y="60.85" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="127.8" y="60.85" width="4.35" height="5.45" rx="0.45" fill="#d8efef" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="133.6" y="60.85" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="139.4" y="60.85" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="145.2" y="60.85" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="122.0" y="67.7" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="127.8" y="67.7" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="133.6" y="67.7" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="139.4" y="67.7" width="4.35" height="5.45" rx="0.45" fill="#dbeaf5" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <rect x="145.2" y="67.7" width="4.35" height="5.45" rx="0.45" fill="#d8efef" stroke="#8eb1cf" stroke-width="0.63"/>
+                  <path d="M131 83v-9h9v9m18-28 7-4m-7 11 7-4m-7 11 7-4" fill="none" stroke="#779fc2" stroke-width="0.8" />
+                  <g transform="translate(37 87) scale(0.75)">
+                  <ellipse cx="5" cy="-1" rx="8" ry="2.2" fill="#c4dee7" fill-opacity="0.7" stroke="none" stroke-width="0.7"/>
+                  <path d="M0 0v-12m0 9 4-5" fill="none" stroke="#789cb2" stroke-width="1" />
+                  <path d="M-8-8c-4-3-2-8 0-9-1-4 3-6 5-6 3-4 9-3 11 1 4 0 7 5 5 8 2 4-2 8-5 7-4 3-12 3-16-1z" fill="#d8efef" stroke="#75a5bf" stroke-width="0.87" />
+                  <path d="M0-7v-10m0 6-4-4m4 6 4-4" fill="none" stroke="#75a5bf" stroke-width="0.78" />
+                  </g>
+                  <g transform="translate(104 89) scale(0.69)">
+                  <ellipse cx="5" cy="-1" rx="8" ry="2.2" fill="#c4dee7" fill-opacity="0.7" stroke="none" stroke-width="0.7"/>
+                  <path d="M0 0v-12m0 9 4-5" fill="none" stroke="#789cb2" stroke-width="1" />
+                  <path d="M-8-8c-4-3-2-8 0-9-1-4 3-6 5-6 3-4 9-3 11 1 4 0 7 5 5 8 2 4-2 8-5 7-4 3-12 3-16-1z" fill="#d8efef" stroke="#75a5bf" stroke-width="0.87" />
+                  <path d="M0-7v-10m0 6-4-4m4 6 4-4" fill="none" stroke="#75a5bf" stroke-width="0.78" />
+                  </g>
+                  <g transform="translate(169 83) scale(0.8)">
+                  <ellipse cx="5" cy="-1" rx="8" ry="2.2" fill="#c4dee7" fill-opacity="0.7" stroke="none" stroke-width="0.7"/>
+                  <path d="M0 0v-12m0 9 4-5" fill="none" stroke="#789cb2" stroke-width="1" />
+                  <path d="M-8-8c-4-3-2-8 0-9-1-4 3-6 5-6 3-4 9-3 11 1 4 0 7 5 5 8 2 4-2 8-5 7-4 3-12 3-16-1z" fill="#d8efef" stroke="#75a5bf" stroke-width="0.87" />
+                  <path d="M0-7v-10m0 6-4-4m4 6 4-4" fill="none" stroke="#75a5bf" stroke-width="0.78" />
+                  </g>
+                  <path d="M13 92h4m161-1h7" fill="none" stroke="#cbdfea" stroke-width="0.8" />
+                </g>
+              </svg></div>
+        </div>
+        <p>面向产业园与商业综合体，打通分户电表、水表与充电桩，提供租户结算、公共能耗分摊与光伏、储能的统一监视。</p>
+        <div class="sol__foot"><div class="sol__pills"><span>分户计量</span><span>费用分摊</span><span>光储监视</span><span>租户账单</span></div>
+          <span class="sol__go" aria-hidden="true">查看方案 <span>→</span></span>
+        </div>
+      </a>
+      <a class="sol reveal" href="solutions.html#storage" aria-label="查看储能电站监控方案">
+        <div class="sol__head">
+          <div><div class="sol__no">04 / 储能</div><h3>储能电站监控</h3></div>
+          <div class="sol__art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 112" fill="none"><ellipse cx="100" cy="96" rx="85" ry="7" fill="#d6e9f6" stroke="none"/>
+      <g stroke="#49789f" stroke-width="1.45" stroke-linejoin="round">
+        <path d="M18 24l14-10h123l19 9v60l-15 10H18z" fill="#f3f9ff"/>
+        <path d="M159 24l15-1v60l-15 10z" fill="#cde4f3"/>
+        <path d="M18 24h141v69H18z" fill="#fff"/>
+        <path d="M62 24v69m44-69v69M18 88h141"/>
+        <g transform="translate(25 31)"><rect y="0" width="30" height="9" rx="1" fill="#e7f4fb"/><path d="M5 4.5h14" stroke="#13af9a" stroke-width="3"/><circle cx="25" cy="4.5" r="1.5" stroke="none" fill="#199e98"/><rect y="13" width="30" height="9" rx="1" fill="#e7f4fb"/><path d="M5 17.5h14" stroke="#13af9a" stroke-width="3"/><circle cx="25" cy="17.5" r="1.5" stroke="none" fill="#199e98"/><rect y="26" width="30" height="9" rx="1" fill="#e7f4fb"/><path d="M5 30.5h14" stroke="#13af9a" stroke-width="3"/><circle cx="25" cy="30.5" r="1.5" stroke="none" fill="#199e98"/><rect y="39" width="30" height="9" rx="1" fill="#e7f4fb"/><path d="M5 43.5h14" stroke="#13af9a" stroke-width="3"/><circle cx="25" cy="43.5" r="1.5" stroke="none" fill="#199e98"/></g><g transform="translate(69 31)"><rect y="0" width="30" height="9" rx="1" fill="#e7f4fb"/><path d="M5 4.5h14" stroke="#13af9a" stroke-width="3"/><circle cx="25" cy="4.5" r="1.5" stroke="none" fill="#199e98"/><rect y="13" width="30" height="9" rx="1" fill="#e7f4fb"/><path d="M5 17.5h14" stroke="#13af9a" stroke-width="3"/><circle cx="25" cy="17.5" r="1.5" stroke="none" fill="#199e98"/><rect y="26" width="30" height="9" rx="1" fill="#e7f4fb"/><path d="M5 30.5h14" stroke="#13af9a" stroke-width="3"/><circle cx="25" cy="30.5" r="1.5" stroke="none" fill="#199e98"/><rect y="39" width="30" height="9" rx="1" fill="#e7f4fb"/><path d="M5 43.5h14" stroke="#13af9a" stroke-width="3"/><circle cx="25" cy="43.5" r="1.5" stroke="none" fill="#199e98"/></g>
+        <rect x="116" y="32" width="32" height="10" rx="2" fill="#d5edff"/>
+        <path d="M136 47l-14 18h9l-3 12 14-18h-9z" fill="#23bda8" stroke="#16988e"/>
+        <path d="M119 82h26m19-48 6-3m-6 8 6-3m-6 8 6-3"/>
+      </g></svg></div>
+        </div>
+        <p>接入储能变流器和电池管理系统，查看电池簇的荷电状态与温度，对比计划功率和实际充放电功率。</p>
+        <div class="sol__foot"><div class="sol__pills"><span>SOC 监视</span><span>电池温度</span><span>充放电分析</span><span>告警追溯</span></div>
+          <span class="sol__go" aria-hidden="true">查看方案 <span>→</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 交付流程 ============ -->
+<section class="section work-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Delivery Process</div>
+      <h2>四步交付，每个节点都有可验收的产物</h2>
+      <p>我们把项目拆成可以被检查的阶段，避免“做完了才发现不是想要的”。</p>
+    </div>
+    <div class="flow work-flow">
+      <div class="flow__step reveal">
+        <div class="work-slot">
+          <button type="button" class="flow__dot" aria-expanded="false" aria-label="01 现场勘查与需求梳理示意图" aria-controls="delivery-art-01">
+            <span class="work-number">01</span>
+            <span class="work-scene" id="delivery-art-01" aria-hidden="true">
+              <svg viewBox="0 0 210 132" focusable="false">
+                <!-- 一次接线图、现场核查和需求清单 -->
+                <path class="muted" d="M6 115h197M17 18V9h9m83 0h9v9M6 39h8m-4-4v8"/>
+                <path class="solid" d="M22 26q0-7 7-7h95v80H29q-7 0-7 7z"/>
+                <path d="M22 106q0 7 7 7h95q-7-7 0-14M30 106h66"/>
+                <path class="muted" d="M31 28h84v63H31zM37 35h16m5 0h3m28 47h19"/>
+                <path d="M74 35v12M41 47h65M47 47v12m0 10v11m26-33v12m0 10v11m26-33v12m0 10v7"/>
+                <path class="lit" d="M43 59h8v10h-8zm26 0h8v10h-8zm26 0h8v10h-8zM43 77l4 5 4-5m18 0 4 5 4-5"/>
+                <g transform="translate(128 25) rotate(6 32 42)">
+                  <rect width="65" height="86" rx="5" class="solid"/>
+                  <rect x="17" y="-5" width="31" height="11" rx="3" class="solid"/>
+                  <path class="muted" d="M9 15h46M28 33h19m-19 17h24m-24 17h18"/>
+                  <path d="M28 27h27M28 44h22M28 61h27"/>
+                  <path class="lit" stroke-width="2.3" d="m10 28 4 4 7-9m-11 22 4 4 7-9m-11 22 4 4 7-9"/>
+                </g>
+                <path class="solid" d="m108 91 24 26q5 6 10 1t-1-9l-26-24z"/>
+                <circle class="solid" cx="95" cy="72" r="26"/><circle class="lit" cx="95" cy="72" r="21"/>
+                <path d="M95 52v10m-7 0h14v17H88zM95 79v13"/><path class="lit" d="m92 71 2 2 5-6"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+        <h4>现场勘查与需求梳理</h4>
+        <p>核对一次接线、设备清单与通信接口，输出点位表与技术方案书，明确边界与验收标准。</p>
+      </div>
+      <div class="flow__step reveal">
+        <div class="work-slot">
+          <button type="button" class="flow__dot" aria-expanded="false" aria-label="02 系统设计与原型示意图" aria-controls="delivery-art-02">
+            <span class="work-number">02</span>
+            <span class="work-scene" id="delivery-art-02" aria-hidden="true">
+              <svg viewBox="0 0 210 132" focusable="false">
+                <!-- 实时数据库、告警面板和可点击的界面原型 -->
+                <path class="muted" d="M7 115h196M9 43h10m-5-5v10M167 8h14v12"/>
+                <rect x="30" y="15" width="143" height="86" rx="6" class="solid"/>
+                <path d="M30 30h143M30 89h143M91 101l-3 10h-7l-3 4h47l-3-4h-7l-3-10"/>
+                <path class="lit" d="M39 23h1m6 0h1m6 0h1M94 95h15"/>
+                <path class="muted" d="M68 30v59m-29-49h19m-19 9h14m-14 9h15m21-21h54v43H75zM82 46h40M82 56h40M82 66h40"/>
+                <path class="lit" d="M82 70l9-13 8 4 12-15 11 5M135 67h27v12h-27z"/>
+                <path d="M139 51v-3a9 9 0 0 1 18 0v3l4 5h-26zM145 60q3 4 6 0"/>
+                <path class="solid" d="m149 73 16 42 7-15 17 17 7-7-17-17 16-5z"/>
+                <path class="lit" d="M178 74l6-6m-3 12h11"/>
+                <g transform="translate(35 74)">
+                  <path class="solid" d="M-24 0a24 8 0 0 1 48 0v35a24 8 0 0 1-48 0z"/>
+                  <ellipse rx="24" ry="8"/><path d="M-24 12a24 8 0 0 0 48 0m-48 12a24 8 0 0 0 48 0"/>
+                  <path class="lit" stroke-width="2.5" d="M-16 11h2m-2 12h2m-2 12h2"/>
+                </g>
+              </svg>
+            </span>
+          </button>
+        </div>
+        <h4>系统设计与原型</h4>
+        <p>确定实时库结构、告警分级与角色权限，先出可点击的画面原型，再进入编码。</p>
+      </div>
+      <div class="flow__step reveal">
+        <div class="work-slot">
+          <button type="button" class="flow__dot" aria-expanded="false" aria-label="03 开发联调与试运行示意图" aria-controls="delivery-art-03">
+            <span class="work-number">03</span>
+            <span class="work-scene" id="delivery-art-03" aria-hidden="true">
+              <svg viewBox="0 0 210 132" focusable="false">
+                <!-- 现场仪表接入、遥测曲线比对与试运行检查 -->
+                <path class="muted" d="M5 114h199M74 37h15m-5-5 5 5-5 5M89 52H74m5-5-5 5 5 5"/>
+                <path class="solid" d="M10 28l10-8h47v61l-10 8H10z"/>
+                <path d="M10 28h47v61m0-61 10-8M16 35h35v33H16zM18 77h5m8 0h5m8 0h5"/>
+                <path class="lit" d="M21 55a12 12 0 0 1 24 0M33 55l6-9m-12 16h12"/>
+                <circle cx="33" cy="55" r="2"/>
+                <path class="lit" d="M34 89v13q0 12 12 12h5q11 0 11-12v-1q0-10 10-10h23"/>
+                <rect x="95" y="26" width="100" height="79" rx="5" class="solid"/>
+                <path d="M102 34h86v62h-86zM95 105l-10 6q0 4 6 4h108q6 0 6-4l-10-6M134 106l2 3h18l2-3"/>
+                <path class="muted" d="M110 43v44h69m-69-11h69m-69-11h69m-69-11h69M127 43v44m17-44v44m17-44v44"/>
+                <path d="M110 79h11l7-15 9 9 9-19 13 14 9-11h11" stroke-dasharray="3 3"/>
+                <path class="lit" stroke-width="2.2" d="M110 74h10l7-16 9 10 10-20 13 14 9-11h11"/>
+                <circle cx="180" cy="26" r="18" class="solid"/>
+                <path class="lit" stroke-width="2.8" d="m171 26 6 6 12-13"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+        <h4>开发联调与试运行</h4>
+        <p>接入真实设备完成数据比对，逐点核对遥测精度与遥信变位，试运行期同步培训值班人员。</p>
+      </div>
+      <div class="flow__step reveal">
+        <div class="work-slot">
+          <button type="button" class="flow__dot" aria-expanded="false" aria-label="04 上线交付与持续运维示意图" aria-controls="delivery-art-04">
+            <span class="work-number">04</span>
+            <span class="work-scene" id="delivery-art-04" aria-hidden="true">
+              <svg viewBox="0 0 210 132" focusable="false">
+                <!-- 远程值守工作站、运维耳机和定期分析报告 -->
+                <path class="muted" d="M5 116h199M17 41V15h20m139 0h15v15"/>
+                <rect x="29" y="21" width="139" height="80" rx="6" class="solid"/>
+                <path d="M29 35h139M29 88h139M88 101l-3 11h-8l-3 4h48l-3-4h-8l-3-11"/>
+                <path class="lit" d="M39 28h1m6 0h1m6 0h1M92 94h12"/>
+                <path class="muted" d="M76 44v34h49M76 52h49M76 65h49M92 44v34m16-34v34"/>
+                <path class="lit" d="M76 65h10l5-10 7 18 7-29 7 19h12"/>
+                <path class="solid" d="M12 90V78a29 29 0 0 1 58 0v12h-6V78a23 23 0 0 0-46 0v12z"/>
+                <rect x="8" y="78" width="16" height="26" rx="6" class="solid"/><rect x="58" y="78" width="16" height="26" rx="6" class="solid"/>
+                <path class="lit" d="M18 84v14m46-14v14M67 104q0 8-16 8"/><rect x="38" y="109" width="13" height="6" rx="3" class="solid"/>
+                <g transform="translate(131 43) rotate(5 31 36)">
+                  <path class="solid" d="M0 0h46l15 15v59H0zM46 0v15h15"/>
+                  <path d="M9 12h25M9 20h18M9 56h30M9 64h22"/>
+                  <path class="lit" d="M10 47V37h6v10m6 0V32h6v15m6 0V26h6v21"/>
+                  <path class="muted" d="M7 47h38"/>
+                  <circle cx="55" cy="59" r="14" class="solid"/><path class="lit" stroke-width="2.5" d="m48 59 5 5 9-10"/>
+                </g>
+              </svg>
+            </span>
+          </button>
+        </div>
+        <h4>上线交付与持续运维</h4>
+        <p>交付整体软件、运维手册与备份策略，进入远程值守期，按季度输出运行分析报告。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 案例 ============ -->
+<section class="section section--alt" id="cases">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Cases</div>
+      <h2>在真实工况里跑得住，才算交付</h2>
+      <p>以下为部分项目类型的实施摘要，具体客户信息按保密要求隐去。</p>
+    </div>
+    <div class="case-grid">
+      <article class="case reveal">
+        <div class="case__cover">
+          <svg viewBox="0 0 400 170" fill="none" aria-hidden="true">
+            <path d="M0 128h400" stroke="rgba(11,27,43,.10)"/>
+            <rect x="36" y="58" width="60" height="70" rx="6" fill="rgba(26,109,255,.10)" stroke="rgba(26,109,255,.32)"/>
+            <rect x="106" y="40" width="60" height="88" rx="6" fill="rgba(15,191,168,.10)" stroke="rgba(15,191,168,.34)"/>
+            <rect x="176" y="70" width="60" height="58" rx="6" fill="rgba(11,27,43,.035)" stroke="rgba(11,27,43,.12)"/>
+            <path d="M266 118c16-8 20-40 34-40s18 26 32 26 16-30 30-34" stroke="#1a6dff" stroke-width="2.2"/>
+            <circle cx="330" cy="70" r="4" fill="#0fbfa8"/>
+          </svg>
+        </div>
+        <div class="case__body">
+          <div class="case__meta"><span>制造业</span><span>配电监控</span></div>
+          <h3>某汽车零部件厂区配电监控后台</h3>
+          <p>整合 6 个配电房、212 台设备，统一到一套后台；告警由人工巡检发现改为自动推送，年度非计划停电次数明显下降。</p>
+          <div class="case__kpi"><div><b>212</b><span>接入设备</span></div><div><b>3s</b><span>告警到达</span></div><div><b>6</b><span>配电房</span></div></div>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="case__cover">
+          <svg viewBox="0 0 400 170" fill="none" aria-hidden="true">
+            <g>
+              <rect x="40" y="120" width="26" height="30" rx="3" fill="rgba(26,109,255,.18)"/>
+              <rect x="76" y="96" width="26" height="54" rx="3" fill="rgba(26,109,255,.28)"/>
+              <rect x="112" y="70" width="26" height="80" rx="3" fill="rgba(15,191,168,.42)"/>
+              <rect x="148" y="100" width="26" height="50" rx="3" fill="rgba(26,109,255,.28)"/>
+              <rect x="184" y="58" width="26" height="92" rx="3" fill="rgba(15,191,168,.55)"/>
+            </g>
+            <path d="M60 150h180" stroke="rgba(11,27,43,.12)"/>
+            <circle cx="300" cy="86" r="42" fill="none" stroke="rgba(11,27,43,.08)" stroke-width="12"/>
+            <circle cx="300" cy="86" r="42" fill="none" stroke="#0fbfa8" stroke-width="12" stroke-linecap="round" stroke-dasharray="190 264" transform="rotate(-90 300 86)"/>
+            <text x="300" y="93" text-anchor="middle" fill="#0b1b2b" font-size="18" font-family="monospace">72%</text>
+          </svg>
+        </div>
+        <div class="case__body">
+          <div class="case__meta"><span>园区</span><span>能源管理</span></div>
+          <h3>某产业园区能耗计量与结算平台</h3>
+          <p>覆盖 38 栋厂房的分户计量，自动生成租户账单与公共能耗分摊方案，抄表与对账工时从每月 5 人天降至近乎为零。</p>
+          <div class="case__kpi"><div><b>38</b><span>楼栋</span></div><div><b>1,860</b><span>计量点</span></div><div><b>-92%</b><span>抄表工时</span></div></div>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="case__cover">
+          <svg viewBox="0 0 400 170" fill="none" aria-hidden="true">
+            <path d="M28 148h344" stroke="rgba(11,27,43,.14)"/>
+            <g stroke="rgba(11,27,43,.12)">
+              <path d="M60 148V86h56v62"/><path d="M116 148V66h56v82"/><path d="M172 148V96h56v52"/><path d="M228 148V76h56v72"/><path d="M284 148V56h56v92"/>
+            </g>
+            <path d="M60 86l56-20 56 30 56-20 56-20 56-20" stroke="#0fbfa8" stroke-width="2.2" stroke-linejoin="round"/>
+            <g fill="#0fbfa8"><circle cx="60" cy="86" r="3.4"/><circle cx="116" cy="66" r="3.4"/><circle cx="172" cy="96" r="3.4"/><circle cx="228" cy="76" r="3.4"/><circle cx="284" cy="56" r="3.4"/><circle cx="340" cy="36" r="3.4"/></g>
+          </svg>
+        </div>
+        <div class="case__body">
+          <div class="case__meta"><span>新能源</span><span>电站监控</span></div>
+          <h3>某分布式光伏集群集中监控</h3>
+          <p>17 个屋顶电站集中接入，组串级离散率分析帮助运维定位遮挡与故障组串，平均故障发现时间从数天缩短到小时级。</p>
+          <div class="case__kpi"><div><b>17</b><span>并网站点</span></div><div><b>组串级</b><span>监测粒度</span></div><div><b>-70%</b><span>故障发现时长</span></div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 关于 ============ -->
+<section class="section" id="about" aria-labelledby="home-about-title">
+  <div class="wrap">
+    <article class="product home-about-card reveal">
+      <figure class="product__visual home-about-card__visual">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 352" fill="none" role="img" aria-label="配电监控值班室示意：墙上监控屏汇总现场采集数据，值班人员通过工作站处理告警并记录工单">
+          <defs>
+            <linearGradient id="home-about-wall" x1="80" y1="54" x2="354" y2="248" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fcfdff"/>
+              <stop offset="1" stop-color="#e6eff9"/>
+            </linearGradient>
+            <linearGradient id="home-about-floor" x1="301" y1="232" x2="326" y2="322" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#edf5fb"/>
+              <stop offset="1" stop-color="#f8fcff"/>
+            </linearGradient>
+            <linearGradient id="home-about-mantle" x1="287" y1="232" x2="339" y2="277" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#d9edf7"/>
+              <stop offset="1" stop-color="#a7c8e1"/>
+            </linearGradient>
+            
+          </defs>
+
+          <g stroke-linejoin="round">
+            <path d="m72 65 297-29 130 67v183l-301 30-126-67z" fill="#fff" stroke="#bccfe0" stroke-width="1.2"/>
+            <path d="m72 65 297-29v183L72 249z" fill="url(#home-about-wall)" stroke="#a9bfd5" stroke-width="1.05"/>
+            <path d="m369 36 130 67v183l-130-67z" fill="#edf5fc" stroke="#a9bfd5" stroke-width="1.05"/>
+            <path d="m72 249 297-30 130 67-301 30z" fill="url(#home-about-floor)" stroke="#9dbbd3" stroke-width="1.05"/>
+            <path d="m104 266 297-30m-265 47 298-30m-267 47 299-30m-335-27 127 67m-66-73 127 67m-67-73 127 67m-65-73 128 67" stroke="#d7e6f1" stroke-width=".8"/>
+            <path d="m72 239 297-29 130 67M72 76l297-29 130 67m-44-34v182" stroke="#cadcea" stroke-width=".9"/>
+            <path d="m92 73 245-24" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <path d="m80 257 114 61m-122-63v10m128 48v12m9-1 278-28m-278 24v8m278-36v8" stroke="#b6ccdf" stroke-width=".9"/>
+            <path d="m258 237 98-9 74 42-113 14z" fill="#b7cede" fill-opacity=".17"/>
+          </g>
+
+          <g transform="matrix(1 -.098 0 1 97 96)" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="4" y="4" width="245" height="108" rx="5" fill="#b7cede" fill-opacity=".4"/>
+            <rect width="245" height="108" rx="5" fill="#d2e2ef" stroke="#7096b6" stroke-width="1.3"/>
+            <rect x="3" y="3" width="239" height="102" rx="3" fill="#fbfdff" stroke="#aec7df"/>
+            <path d="M3 20h239m-166 0v84m91-84v84" stroke="#c5d7e7" stroke-width=".8"/>
+            <rect x="9" y="8" width="7" height="7" rx="1.4" fill="#3f83bb"/>
+            <path d="m10.8 11.5 1.1 1.1 2.2-2.4" stroke="#f4fbff" stroke-width=".85"/>
+            <text x="20" y="14.5" fill="#3e6284" font-family="inherit" font-size="9.5" font-weight="700">配电监控</text>
+            <circle cx="204" cy="11.5" r="2" fill="#379e9d"/>
+            <path d="M211 11.5h21" stroke="#93adc3" stroke-width="1.4"/>
+            <path d="M12 28h25m47 0h27m64 0h26" stroke="#678aa8" stroke-width="1.6"/>
+            <g fill="#eaf2f9" stroke="#d8e5ef" stroke-width=".7">
+              <rect x="11" y="34" width="54" height="15" rx="2"/>
+              <rect x="11" y="56" width="54" height="15" rx="2"/>
+              <rect x="11" y="78" width="54" height="15" rx="2"/>
+            </g>
+            <path d="M25 39h20m-20 4h12m-12 18h21m-21 4h13m-13 18h16m-16 4h14" stroke="#9bb4cb" stroke-width="1.2"/>
+            <g fill="#369eaa"><circle cx="18" cy="41" r="2"/><circle cx="18" cy="63" r="2"/></g>
+            <circle cx="18" cy="85" r="2" fill="#d1a166"/>
+            <path d="M84 43h75m-75 15h75m-75 16h75M84 36v52h75m-59-52v52m16-52v52m16-52v52m16-52v52m27-45h59m-59 15h59m-59 16h59m-59-38v52h59" stroke="#d5e3ef" stroke-width=".8"/>
+            <path d="m85 73 8-5 7 2 8-11 8 4 8-12 8 2 8-9 8 6 10-9" stroke="#367bb7" stroke-width="1.6"/>
+            <path d="m85 80 8-1 7-5 8 2 8-7 8 3 8-5 8 2 8-7 10 1" stroke="#48a9ac" stroke-width="1.15"/>
+            <circle cx="140" cy="44" r="2" fill="#377eb8"/>
+            <path d="M180 88V76h5v12m6 0V70h5v18m6 0V66h5v22m6 0V74h5v14m6 0V61h5v27" fill="#a5cde4"/>
+            <path d="M84 96h33m58 0h34" stroke="#c3d5e5" stroke-width="1.1"/>
+          </g>
+
+          <g stroke-linejoin="round" stroke-linecap="round">
+            <path d="m182 228 148-15 59 31-148 16z" fill="#fbfdff" stroke="#8eafcb" stroke-width="1.2"/>
+            <path d="m182 228 59 32v7l-59-32z" fill="#d4e4f1" stroke="#8eafcb"/>
+            <path d="m241 260 148-16v7l-148 16z" fill="#dceaf3" stroke="#8eafcb"/>
+            <path d="M186 237v34l6 3v-34m54 26v34l6-1v-34m122-13v33l6-1v-33" fill="#cfdfeb" stroke="#8eafcb" stroke-width="1.1"/>
+            <path d="m231 245 50-5 17 8-49 6z" fill="#e6eef7" stroke="#a2bed5" stroke-width=".9"/>
+            <path d="m242 247 43-4m-39 6 43-4m-39 6 42-4" stroke="#b8ccdd" stroke-width=".85"/>
+            <path d="m333 227 24-2 19 10-25 3z" fill="#eaf2f8" stroke="#a2bed5" stroke-width=".85"/>
+            <path d="m331 224 24-2 18 10-24 3z" fill="#fff" stroke="#a2bed5" stroke-width=".85"/>
+            <path d="m341 225 15 8m-9-8 13 7m-7-8 12 7" stroke="#b0c8da" stroke-width=".7"/>
+          </g>
+
+          <g transform="matrix(1 -.098 0 1 188 186)" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M0 1 3 0h40v32H0zM21 32v13m-10 0h20" fill="#dce9f3" stroke="#7d9fbd" stroke-width="1.15"/>
+            <rect x="3" y="3" width="37" height="26" rx="1.2" fill="#f7fcff" stroke="#9ab9d2" stroke-width=".7"/>
+            <path d="M7 8h29M7 12h9m-9 4h8m-8 4h8m4-7v12h17" stroke="#b9d1e3" stroke-width=".9"/>
+            <path d="m19 22 5-4 4 2 8-5" stroke="#4b91bd" stroke-width="1.15"/>
+          </g>
+          <g transform="matrix(1 -.098 0 1 244 180.5)" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M0 1 3 0h43v32H0zM23 32v13m-10 0h20" fill="#dce9f3" stroke="#7d9fbd" stroke-width="1.15"/>
+            <rect x="3" y="3" width="40" height="26" rx="1.2" fill="#f7fcff" stroke="#9ab9d2" stroke-width=".7"/>
+            <path d="M8 8h30m-25 6h25m-25 5h21m-21 5h23" stroke="#b9d1e3" stroke-width=".9"/>
+            <circle cx="9" cy="14" r="1.2" fill="#4b9fa6"/>
+            <circle cx="9" cy="19" r="1.2" fill="#4b9fa6"/>
+            <circle cx="9" cy="24" r="1.2" fill="#caa576"/>
+          </g>
+
+          <g stroke-linejoin="round" stroke-linecap="round">
+            <path d="m299 295 21-2 22 11m-22-11v-23m0 23-17 14m17-14 27-3" stroke="#789ab6" stroke-width="1.45"/>
+            <path d="M298 295v2m5 10v2m39-5v2m5-16v2" stroke="#678aa9" stroke-width="2.25"/>
+            <path d="M297 216c1-8 8-12 16-10 8 2 10 8 9 15l-3 9 1 7-14 3 1-8c-6-2-10-8-10-16z" fill="#eaf3fa" stroke="#7094b1" stroke-width="1.1"/>
+            <path d="M297 216c-1-4 2-9 6-11 7-3 15-1 18 6 2 4 1 8 0 11l-4 2-1-5c-5-1-8-4-10-7-2 3-4 5-9 7z" fill="#a8c0d5" stroke="#7094b1" stroke-width="1.05"/>
+            <path d="M307 233c-8 1-13 5-16 11l-15-7-5 6 17 12c3 2 7 2 10-1l2 17 32 2 2-24c-1-7-7-11-14-14l-7 4z" fill="url(#home-about-mantle)" stroke="#7198b6" stroke-width="1.25"/>
+            <path d="m276 237-5 6-7-4c-2-1-4-3-3-4l4-2 5 1z" fill="#eef6fd" stroke="#83a5bf" stroke-width=".95"/>
+            <path d="m307 233 6 6 7-4m-23 18 3-9m27 4 1 11" stroke="#749fbd" stroke-width="1"/>
+            <path d="m295 277 16 6 28-3 5-10-14-5-26 3z" fill="#b9d4e8" stroke="#759bb9" stroke-width="1.05"/>
+            <path d="m310 255 24-3c4-.5 7 2 7 6l-2 18-24 4c-5 1-9-2-9-7v-13c0-2 2-4 4-5z" fill="#e3eff8" stroke="#789db9" stroke-width="1.15"/>
+            <path d="m312 260 24-3-1 14-22 4m9 3v12" stroke="#a3bdd2" stroke-width=".95"/>
+          </g>
+
+          <g stroke="#709ec8" stroke-width="1.12" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M506 175h-87l-38-27h-54M55 112h21l16 9h22M125 214h34l15-9h25M438 272h-25l-28-32h-25"/>
+            <g fill="#f8fcff">
+              <circle cx="325" cy="148" r="2.7"/>
+              <circle cx="116" cy="121" r="2.7"/>
+              <circle cx="201" cy="205" r="2.7"/>
+              <circle cx="358" cy="240" r="2.7"/>
+            </g>
+            <g fill="#f5faff">
+              <circle cx="516" cy="175" r="12"/>
+              <circle cx="43" cy="112" r="12"/>
+              <circle cx="113" cy="214" r="12"/>
+              <circle cx="450" cy="272" r="12"/>
+            </g>
+          </g>
+          <g fill="#2c5f8b" font-size="12.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">
+            <text x="516" y="179.3">01</text>
+            <text x="43" y="116.3">02</text>
+            <text x="113" y="218.3">03</text>
+            <text x="450" y="276.3">04</text>
+          </g>
+        </svg>
+        <figcaption class="home-about-card__caption">
+          <dl>
+            <div><dt><span aria-hidden="true">01</span>采集层</dt><dd><span>Modbus、</span><span>IEC 104、</span><span>DL/T 645、</span><span>OPC UA</span></dd></div>
+            <div><dt><span aria-hidden="true">02</span>平台层</dt><dd><span>实时库、</span><span>历史库、</span><span>告警引擎、</span><span>权限中心</span></dd></div>
+            <div><dt><span aria-hidden="true">03</span>应用层</dt><dd><span>监控画面、</span><span>报表、</span><span>能耗分析、</span><span>移动巡检</span></dd></div>
+            <div><dt><span aria-hidden="true">04</span>服务层</dt><dd><span>系统集成、</span><span>远程运维、</span><span>持续迭代</span></dd></div>
+          </dl>
+        </figcaption>
+      </figure>
+      <div class="product__body home-about-card__body">
+        <div class="product__tag">About Us</div>
+        <h2 class="home-about-card__title" id="home-about-title"><span>一家把“电气”和“软件”</span><span>放在同一张桌子上讨论的公司</span></h2>
+        <p>汇能智能（温州）有限公司扎根温州，主营电气监控后台开发，业务范围覆盖一般项目中的工业与电力自动化软件研发、系统集成与技术服务。团队由电气工程与软件开发两类工程师组成，既能读懂一次系统图与保护定值，也能写好实时库、规约解析与前端画面。</p>
+        <p>凌晨值班时收到告警，需要迅速判断是设备故障、通信中断，还是定值越限。我们关注数据准确性、告警可解释性与操作可追溯性，帮助值班人员定位问题。</p>
+        <ul class="about__list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>本地化团队，现场响应快</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>代码与文档同步交付</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>支持存量设备改造接入</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>按需定制，控制建设范围</li>
+        </ul>
+        <div class="home-about-card__actions">
+          <a class="btn btn--dark" href="about.html">了解公司详情
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 优势 ============ -->
+<section class="section section--dark">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Why Huineng</div>
+      <h2>选择我们，是因为这几件事我们做得更扎实</h2>
+    </div>
+    <div class="edge-grid reveal">
+      <div class="edge">
+        <div class="edge__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 6v6c0 4.4 3.1 7.9 7.5 9.2 4.4-1.3 7.5-4.8 7.5-9.2V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg></div>
+        <h4>懂现场的软件团队</h4>
+        <p>方案评审时有电气工程师在场，点位表、联动逻辑与保护配合不需要二次翻译。</p>
+      </div>
+      <div class="edge">
+        <div class="edge__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18.5" cy="18" r="1.6"/></svg></div>
+        <h4>接口开放，不留孤岛</h4>
+        <p>所有数据通过标准接口对外开放，支持对接上级平台与第三方系统，避免被单一供应商绑定。</p>
+      </div>
+      <div class="edge">
+        <div class="edge__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.4 2"/></svg></div>
+        <h4>交付周期可控</h4>
+        <p>标准化模块 + 场景化配置，常规配电监控项目可在 4–8 周内完成上线，节点可预期。</p>
+      </div>
+      <div class="edge">
+        <div class="edge__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.4h-4.4"/></svg></div>
+        <h4>长期运维不掉线</h4>
+        <p>提供远程值守、版本升级与点位变更服务，系统寿命周期内持续跟随现场变化演进。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2>有一个配电房、产线或园区，正等着被“看见”吗？</h2>
+        <p>把现场的设备清单和一次系统图发给我们，48 小时内提供一份包含点位规划、功能清单与实施周期的初步方案。</p>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a class="btn btn--primary" href="contact.html">提交需求
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="products.html">产品资料</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">
+          <img class="brand__logo brand__logo--footer" src="assets/img/logo.png" alt="汇能智能（温州）有限公司" width="180" height="40" loading="lazy" decoding="async">
+        </div>
+        <p class="footer-about">汇能智能（温州）有限公司<br>专注电气监控后台开发、电力数据采集与能源管理平台建设，为配电、光伏、园区与储能场景提供从方案到运维的一体化服务。</p>
+      </div>
+      <div class="footer-col">
+        <h5>产品</h5>
+        <ul>
+          <li><a href="products.html#scada">电气监控后台</a></li>
+          <li><a href="products.html#gateway">数据采集网关</a></li>
+          <li><a href="products.html#ems">系统总成</a></li>
+          <li><a href="products.html#custom">定制开发服务</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>方案</h5>
+        <ul>
+          <li><a href="solutions.html#power">智能配电房</a></li>
+          <li><a href="solutions.html#pv">光伏电站监控</a></li>
+          <li><a href="solutions.html#park">园区综合能源</a></li>
+          <li><a href="solutions.html#storage">储能电站监控</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>联系</h5>
+        <ul>
+          <li><a href="contact.html">需求沟通</a></li>
+          <li><a href="tel:15068293394">15068293394</a></li>
+          <li><a href="mailto:inifo@huinengkj.com">inifo@huinengkj.com</a></li>
+          <li><a href="about.html">关于我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <span>© 2026 汇能智能（温州）有限公司 · 保留所有权利</span>
+        <a class="beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026111753号-2</a>
+        <a class="beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=33038202005207" target="_blank" rel="noopener noreferrer"><img src="assets/img/gongan.png" width="14" height="14" alt="">浙公网安备33038202005207号</a>
+      </div>
+      <span>电气监控后台开发 · 工业软件与系统集成</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="返回顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/screen-carousel.js"></script>
+<script src="assets/js/work-flow.js"></script>
+</body>
+</html>

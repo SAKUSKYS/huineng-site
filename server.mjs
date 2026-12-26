@@ -1,0 +1,138 @@
+import { createServer } from 'node:http'
+import { extname, join, resolve } from 'node:path'
+import { readFileSync, readdirSync } from 'node:fs'
+import { isMainThread } from 'node:worker_threads'
+import { pathToFileURL } from 'node:url'
+import { createInbox } from './lib/inquiries.mjs'
+
+const site = join(import.meta.dirname, 'public')
+const pages = ['index.html', 'products.html', 'solutions.html', 'about.html', 'contact.html']
+const mime = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.webp': 'image/webp'
+}
+const headers = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer',
+  'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+}
+
+// Only known pages and public assets enter the HTTP lookup table. No URL maps to an OS filename.
+function readSite() {
+  const files = new Map()
+  function add(name) {
+    const type = mime[extname(name)]
+    if (type) files.set('/' + name, { type, bytes: readFileSync(join(site, name)) })
+  }
+  for (const name of pages) add(name)
+  function walk(dir) {
+    for (const entry of readdirSync(join(site, dir), { withFileTypes: true })) {
+      if (entry.name.startsWith('.') || entry.isSymbolicLink()) continue
+      const name = dir + '/' + entry.name
+      if (entry.isDirectory()) walk(name)
+      else if (entry.isFile()) add(name)
+    }
+  }
+  walk('assets')
+  files.set('/', files.get('/index.html'))
+  return files
+}
+
+function reply(res, code, body, type = 'application/json; charset=utf-8') {
+  const bytes = Buffer.isBuffer(body) ? body : Buffer.from(JSON.stringify(body))
+  res.writeHead(code, {
+    ...headers,
+    'Cache-Control': type.startsWith('application/json') ? 'no-store' : 'no-cache',
+    'Content-Type': type,
+    'Content-Length': bytes.length
+  })
+  res.end(bytes)
+}
+
+function validOrigin(req, publicOrigin) {
+  const { origin, 'sec-fetch-site': context } = req.headers
+  if (context && context !== 'same-origin' && context !== 'none') return false
+  if (!origin) return true
+  if (publicOrigin) return origin === publicOrigin
+  const host = req.headers.host?.toLowerCase()
+  return !!host && (origin === 'https://' + host || origin === 'http://' + host)
+}
+
+async function handleForm(req, res, inbox, publicOrigin) {
+  if (!validOrigin(req, publicOrigin)) return reply(res, 403, { error: '请在官网提交需求。' })
+  const type = req.headers['content-type']?.split(';')[0].trim().toLowerCase()
+  if (type !== 'application/json') return reply(res, 415, { error: '请使用官网表单提交。' })
+  const limit = 16 * 1024
+  function tooLarge() {
+    res.setHeader('Connection', 'close')
+    return reply(res, 413, { error: '表单过长，请缩短需求描述。' })
+  }
+  if (Number(req.headers['content-length']) > limit) return tooLarge()
+  const chunks = []
+  let length = 0
+  for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+    length += chunk.length
+    if (length > limit) return tooLarge()
+    chunks.push(chunk)
+  }
+  let data
+  try {
+    data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks)))
+  } catch {
+    return reply(res, 400, { error: '表单格式无效。' })
+  }
+  const { status, body } = inbox.submit(data)
+  reply(res, status, body)
+}
+
+export function createWebsite({
+  dataDir = process.env.DATA_DIR || join(import.meta.dirname, 'data'),
+  publicOrigin = process.env.PUBLIC_ORIGIN || ''
+} = {}) {
+  if (publicOrigin) {
+    const parsed = new URL(publicOrigin)
+    if (!['http:', 'https:'].includes(parsed.protocol) ||
+        ![parsed.origin, parsed.origin + '/'].includes(publicOrigin)) {
+      throw new Error('PUBLIC_ORIGIN 应为完整的官网来源地址，不带路径。')
+    }
+    publicOrigin = parsed.origin
+  }
+  const files = readSite()
+  const inbox = createInbox(resolve(dataDir, 'inquiries.sqlite3'))
+  const server = createServer({ headersTimeout: 10000, requestTimeout: 20000 }, (req, res) => {
+    const path = req.url.split('?')[0]
+    if (req.method === 'POST' && req.url === '/api/inquiries') {
+      handleForm(req, res, inbox, publicOrigin).catch(() => {
+        if (!res.headersSent && !res.destroyed) reply(res, 503, { error: '留言暂时无法保存，请稍后重试。' })
+      })
+      return
+    }
+    if (req.method === 'GET' || req.method === 'HEAD') {
+      if (path === '/api/health' || path === '/api/service-health') {
+        return reply(res, 200, { ok: true, role: 'website' })
+      }
+      const file = files.get(path)
+      if (file) return reply(res, 200, file.bytes, file.type)
+    }
+    reply(res, 404, { error: '页面不存在' })
+  })
+  server.once('close', () => inbox.close())
+  return server
+}
+
+if (isMainThread && process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const host = process.env.HOST || '127.0.0.1'
+  const port = Number(process.env.PORT || '3000')
+  if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('PORT 端口无效')
+  const server = createWebsite()
+  server.listen(port, host, () => {
+    const { port } = server.address()
+    console.log('汇能智能独立官网已启动  http://' + (host.includes(':') ? '[' + host + ']' : host) + ':' + port + '/')
+  })
+  function shutdown() {
+    server.close()
+  }
+  process.once('SIGTERM', shutdown)
+  process.once('SIGINT', shutdown)
+}

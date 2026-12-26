@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 370" fill="none" aria-hidden="true" focusable="false">
+  <g stroke-linecap="round" stroke-linejoin="round" font-family="Microsoft YaHei UI, Microsoft YaHei, PingFang SC, sans-serif">
+    <ellipse cx="292" cy="333" rx="251" ry="18" fill="#c0d9eb" opacity="0.23"/>
+    <ellipse cx="298" cy="334" rx="218" ry="12" fill="#c0d9eb" opacity="0.23"/>
+    <path d="M38 318h454l55-43H93z" fill="#eaf4fb" stroke="#c0d9eb" stroke-width="1.08" />
+    <path d="M38 318h454v5H38z" fill="#dcebf7" stroke="#cfe2f0" stroke-width="0.9" />
+    <path d="M492 318l55-43v5l-55 43z" fill="#d3e5f1" stroke="#c2d9ea" stroke-width="0.9" />
+    <path d="M51 316h121m139 0h176l52-41" fill="none" stroke="#fff" stroke-width="1.15" />
+    <path d="M30 207q37-28 73-31 39-4 77-30 25-13 53 4 25 15 51 18l98 8 90-6 65 33v37H30z" fill="#eff6fc" stroke="none" stroke-width="0" />
+    <path d="M30 209q52-34 94-34t70-28 56 15 96 17 109-9 62 25" fill="none" stroke="#d2e4f0" stroke-width="1.05" />
+    <path d="M44 223l34-10 69 2 80-16 50 8 72-9 91 10" fill="none" stroke="#dbebf5" stroke-width="0.9" />
+    <path d="M44 296h196l87-65h-190z" fill="#e5f1f9" stroke="#c8deed" stroke-width="0.88" />
+    <path d="M264 313h228l45-35H307z" fill="#deecf6" stroke="#c8deed" stroke-width="0.85" />
+    <path d="M52 291h185m-175-10h188m-141-40h196m-94 70h47m67-9h160" fill="none" stroke="#a9c5d9" stroke-width="0.8" />
+    <g transform="translate(105 176) scale(0.68)" ><path d="M17 54v19m61-18v17m85-18v18M16 71l145 2m-125-52v13m66-13v13m80-14v15" fill="none" stroke="#7299bc" stroke-width="1.55" /><path d="M0 59 38 16h170l-38 43z" fill="#a8c6e0" stroke="#548dbb" stroke-width="1.35" /><path d="M0 59h170v4H0z" fill="#8eafce" stroke="#638eb2" stroke-width="1" /><path d="M170 59l38-43v4l-38 43z" fill="#bdd2e6" stroke="#638eb2" stroke-width="1" /><path d="M6 56 40 19h162l-34 37z" fill="#c2d7e9" stroke="#759abd" stroke-width="0.92" /><path d="M17 45h162M29 32h162M61 19 28 56m59-37L54 56m59-37L80 56m59-37-33 37m59-37-33 37m59-37-33 37" fill="none" stroke="#5d88af" stroke-width="1.03" /><path d="M40 20h161M7 55h160" fill="none" stroke="#e2edf6" stroke-width="0.9" /></g>
+    <g transform="translate(59 216) scale(0.97)" ><path d="M17 54v19m61-18v17m85-18v18M16 71l145 2m-125-52v13m66-13v13m80-14v15" fill="none" stroke="#7299bc" stroke-width="1.55" /><path d="M0 59 38 16h170l-38 43z" fill="#a8c6e0" stroke="#548dbb" stroke-width="1.35" /><path d="M0 59h170v4H0z" fill="#8eafce" stroke="#638eb2" stroke-width="1" /><path d="M170 59l38-43v4l-38 43z" fill="#bdd2e6" stroke="#638eb2" stroke-width="1" /><path d="M6 56 40 19h162l-34 37z" fill="#c2d7e9" stroke="#759abd" stroke-width="0.92" /><path d="M17 45h162M29 32h162M61 19 28 56m59-37L54 56m59-37L80 56m59-37-33 37m59-37-33 37m59-37-33 37" fill="none" stroke="#5d88af" stroke-width="1.03" /><path d="M40 20h161M7 55h160" fill="none" stroke="#e2edf6" stroke-width="0.9" /></g>
+    <g transform="translate(90 264) scale(0.85)" ><path d="M17 54v19m61-18v17m85-18v18M16 71l145 2m-125-52v13m66-13v13m80-14v15" fill="none" stroke="#7299bc" stroke-width="1.55" /><path d="M0 59 38 16h170l-38 43z" fill="#a8c6e0" stroke="#548dbb" stroke-width="1.35" /><path d="M0 59h170v4H0z" fill="#8eafce" stroke="#638eb2" stroke-width="1" /><path d="M170 59l38-43v4l-38 43z" fill="#bdd2e6" stroke="#638eb2" stroke-width="1" /><path d="M6 56 40 19h162l-34 37z" fill="#c2d7e9" stroke="#759abd" stroke-width="0.92" /><path d="M17 45h162M29 32h162M61 19 28 56m59-37L54 56m59-37L80 56m59-37-33 37m59-37-33 37m59-37-33 37" fill="none" stroke="#5d88af" stroke-width="1.03" /><path d="M40 20h161M7 55h160" fill="none" stroke="#e2edf6" stroke-width="0.9" /></g>
+    <path d="M337 290h140l40-22H371z" fill="#d0e6f1" stroke="#bad5e5" stroke-width="0.88" />
+    <path d="M354 229l25 -17h126l-25 17z" fill="#f4faff" stroke="#87a9c4" stroke-width="1.22" />
+    <path d="M480 229l25 -17v59l-25 17z" fill="#cadfea" stroke="#87a9c4" stroke-width="1.22" />
+    <rect x="354" y="229" width="126" height="59" rx="2" fill="#fbfdff" stroke="#769bb9" stroke-width="1.32"/>
+    <path d="M358 236h118m-118 45h118" fill="none" stroke="#a9c5d9" stroke-width="1.04" />
+    <rect x="362.0" y="240" width="35.33" height="37" rx="1.1" fill="#edf6fb" stroke="#a9c5d9" stroke-width="1.1"/>
+    <rect x="367.0" y="247" width="25.33" height="10" rx="1" fill="#cfe4ed" stroke="#a9c5d9" stroke-width="0.8"/>
+    <circle cx="370.0" cy="252" r="1.55" fill="#309b9c" stroke="none" stroke-width="1.1"/>
+    <path d="M369.00 265h22.33m-22.33 4h22.33" fill="none" stroke="#a9c5d9" stroke-width="0.8" />
+    <rect x="399.33" y="240" width="35.33" height="37" rx="1.1" fill="#edf6fb" stroke="#a9c5d9" stroke-width="1.1"/>
+    <rect x="404.33" y="247" width="25.33" height="10" rx="1" fill="#cfe4ed" stroke="#a9c5d9" stroke-width="0.8"/>
+    <circle cx="407.33" cy="252" r="1.55" fill="#309b9c" stroke="none" stroke-width="1.1"/>
+    <path d="M406.33 265h22.33m-22.33 4h22.33" fill="none" stroke="#a9c5d9" stroke-width="0.8" />
+    <rect x="436.67" y="240" width="35.33" height="37" rx="1.1" fill="#edf6fb" stroke="#a9c5d9" stroke-width="1.1"/>
+    <rect x="441.67" y="247" width="25.33" height="10" rx="1" fill="#cfe4ed" stroke="#a9c5d9" stroke-width="0.8"/>
+    <circle cx="444.67" cy="252" r="1.55" fill="#309b9c" stroke="none" stroke-width="1.1"/>
+    <path d="M443.67 265h22.33m-22.33 4h22.33" fill="none" stroke="#a9c5d9" stroke-width="0.8" />
+    <path d="M348 291h135l25-17v3l-25 17H348z" fill="#d7e8f2" stroke="#a9c5d9" stroke-width="1" />
+    <path d="M365 300h86m-51 4h86" fill="none" stroke="#a9c5d9" stroke-width="0.76" />
+    <path d="M293 239q18 0 18-18v-42q0-9 9-9h10m110 53v-42q0-11-11-11h-8" fill="none" stroke="#309b9c" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <circle cx="293" cy="239" r="3.2" fill="#fbfdff" stroke="#309b9c" stroke-width="1.1"/>
+    <circle cx="440" cy="223" r="3.2" fill="#fbfdff" stroke="#309b9c" stroke-width="1.1"/>
+    <path d="M82 190v-25h21m-21 0v-18m-8 8 8-8 8 8" fill="none" stroke="#87a9c4" stroke-width="1.15" />
+    <path d="M83 185l13-12m7-6h21l14 10" fill="none" stroke="#548dbb" stroke-width="0.95" stroke-dasharray="2.5 4"/>
+    <ellipse cx="412" cy="173" rx="123" ry="15" fill="#adcce3" opacity="0.25"/>
+    <rect x="305" y="58" width="217" height="117" rx="6" fill="#c2d7e8" stroke="none" stroke-width="1.1"/>
+    <rect x="301" y="52" width="217" height="117" rx="6" fill="#fbfdff" stroke="#769bb9" stroke-width="1.4"/>
+    <rect x="303" y="54" width="213" height="26" rx="5" fill="#e4f0f8" stroke="none" stroke-width="1.1"/>
+    <circle cx="312" cy="67" r="2.1" fill="#309b9c" stroke="none" stroke-width="1.1"/>
+    <circle cx="319" cy="67" r="2.1" fill="#a8c5da" stroke="none" stroke-width="1.1"/>
+    <text x="329" y="71" text-anchor="start" fill="#365f81" font-size="12" font-weight="750">新能源多站监控</text>
+    <path d="M305 81h209m-127 4v79" fill="none" stroke="#a9c5d9" stroke-width="0.83" />
+    <rect x="309" y="87" width="72" height="69" rx="3" fill="#edf6fc" stroke="#daebf4" stroke-width="0.82"/>
+    <text x="316" y="100" text-anchor="start" fill="#365f81" font-size="8.7" font-weight="700">站点状态</text>
+    <rect x="314" y="107" width="62" height="13" rx="2" fill="#fbfdff" stroke="#d6e5ee" stroke-width="0.7"/>
+    <circle cx="320" cy="113.2" r="1.55" fill="#309b9c" stroke="none" stroke-width="1.1"/>
+    <text x="325" y="115.8" text-anchor="start" fill="#365f81" font-size="7.2" font-weight="650">屋顶光伏</text>
+    <rect x="314" y="122" width="62" height="13" rx="2" fill="#fbfdff" stroke="#d6e5ee" stroke-width="0.7"/>
+    <circle cx="320" cy="128.2" r="1.55" fill="#309b9c" stroke="none" stroke-width="1.1"/>
+    <text x="325" y="130.8" text-anchor="start" fill="#365f81" font-size="7.2" font-weight="650">地面光伏</text>
+    <rect x="314" y="137" width="62" height="13" rx="2" fill="#fbfdff" stroke="#d6e5ee" stroke-width="0.7"/>
+    <circle cx="320" cy="143.2" r="1.55" fill="#309b9c" stroke="none" stroke-width="1.1"/>
+    <text x="325" y="145.8" text-anchor="start" fill="#365f81" font-size="7.2" font-weight="650">工商业储能</text>
+    <rect x="392" y="87" width="118" height="69" rx="3" fill="#fbfdff" stroke="#d8e7f0" stroke-width="0.82"/>
+    <text x="398" y="100" text-anchor="start" fill="#365f81" font-size="8.7" font-weight="700">发电与充放电趋势</text>
+    <path d="M399 111h103m-103 11h103m-103 11h103m-103 13h103m-103-35v35" fill="none" stroke="#a9c5d9" stroke-width="0.78" />
+    <path d="M400 142l12-3 11 0 13-8 9 1 12-9 12 3 10-8 11 2 12-7" fill="none" stroke="#548dbb" stroke-width="1.4" />
+    <path d="M400 145l12-1 11-3 13 1 9-5 12 2 12-3 10 1 11-6 12 1" fill="none" stroke="#309b9c" stroke-width="1.27" />
+    <circle cx="486" cy="164" r="1.8" fill="#309b9c" stroke="none" stroke-width="1.1"/>
+  </g>
+</svg>

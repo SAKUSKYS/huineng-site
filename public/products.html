@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品中心 — 汇能智能（温州）有限公司</title>
+<meta name="description" content="汇能智能产品中心：HN-SCADA 电气监控后台系统、HN-WG 智能电力数据采集网关、HN-ZC 智能电气监控系统总成，以及面向存量现场的系统定制开发服务。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/mark-64.png">
+<link rel="apple-touch-icon" href="assets/img/mark-180.png">
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html" aria-label="汇能智能（温州）有限公司 首页">
+        <img class="brand__logo" src="assets/img/logo.png" alt="汇能智能（温州）有限公司" width="180" height="40" decoding="async">
+      </a>
+      <div class="nav__links" id="navLinks">
+        <a href="index.html">首页</a>
+        <a href="products.html" class="is-active">产品中心</a>
+        <a href="solutions.html">解决方案</a>
+        <a href="about.html">关于我们</a>
+        <a href="contact.html">联系我们</a>
+        <!-- 移动面板内的 CTA（桌面隐藏） -->
+        <!-- customer-login -->
+        <a class="nav__cta nav__cta--panel" href="contact.html">需求沟通</a>
+      </div>
+      <!-- 桌面顶栏 CTA（移动端隐藏） -->
+      <a class="nav__cta nav__cta--bar" href="contact.html">需求沟通
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero product-hero">
+  <div class="wrap product-hero__layout">
+    <div class="product-hero__content">
+      <div class="crumb"><a href="index.html">首页</a><i>/</i><span>产品中心</span></div>
+      <h1><span>三条产品线，</span><em>一套数据底座</em></h1>
+      <p>从现场采集、后台监控到能效分析，产品之间共享同一套点位模型与权限体系。可以先上一套后台，再按需扩展网关与能源模块，避免一次性过度投入。</p>
+      <nav class="product-hero__links" aria-label="跳转至产品和服务详情">
+        <a href="#scada">HN-SCADA 监控后台</a>
+        <a href="#gateway">HN-WG 采集网关</a>
+        <a href="#ems">HN-ZC 系统总成</a>
+        <a href="#custom">定制开发</a>
+      </nav>
+    </div>
+
+    <svg class="product-hero__diagram" viewBox="0 0 640 336" role="img" aria-labelledby="product-flow-title" aria-describedby="product-flow-description">
+      <title id="product-flow-title">现场仪表经 HN-WG 网关接入 HN-SCADA 后台</title>
+      <desc id="product-flow-description">左侧多功能电力仪表经现场规约将数据送至中部采集网关，再上送至右侧监控后台。下方括线标明 HN-ZC 系统总成包含现场仪表、采集网关和监控后台。</desc>
+      <defs>
+        <linearGradient id="product-flow-surface" x2=".8" y2="1">
+          <stop stop-color="#fff"/><stop offset="1" stop-color="#e5f0ff"/>
+        </linearGradient>
+        <linearGradient id="product-flow-screen" x2="0" y2="1">
+          <stop stop-color="#fff"/><stop offset="1" stop-color="#eaf4ff"/>
+        </linearGradient>
+        <linearGradient id="product-flow-route">
+          <stop stop-color="#5594e6"/><stop offset="1" stop-color="#1677e7"/>
+        </linearGradient>
+      </defs>
+
+      <g fill="none" stroke="#a1bddf" stroke-width="1" opacity=".55">
+        <path d="M13 207h614M13 233h614M94 35v31m0 150v7m216-188v73m0 101v14m224-188v24m0 150v14"/>
+        <path d="M19 70h12m-6-6v12m186 35h12m-6-6v12m175-50h12m-6-6v12m216 31h12m-6-6v12M26 258h12m-6-6v12m170 48h12m-6-6v12m402-33h12m-6-6v12"/>
+        <path d="M51 65H29v91H14m386-99h53v-8h57m89 153h27v-30" stroke-dasharray="3 5"/>
+      </g>
+
+      <image class="product-photo" href="assets/img/meter-front.webp" x="21" y="74" width="133" height="133"/>
+      <use class="product-photo" href="#gw-device" x="228" y="124"/>
+
+      <g stroke="#477db9" stroke-width="1.65" stroke-linejoin="round">
+        <rect x="452" y="71" width="157" height="108" rx="6" fill="#cadff8"/>
+        <rect x="445" y="72" width="157" height="108" rx="6" fill="url(#product-flow-surface)"/>
+        <rect x="452" y="79" width="143" height="89" rx="2" fill="url(#product-flow-screen)" stroke="#89aed8"/>
+        <path d="M452 92h143m-93 0v76m0-39h93" fill="none" stroke="#a2bde0" stroke-width="1"/>
+        <circle cx="459" cy="86" r="1.5" fill="#4d88d3" stroke="none"/><circle cx="465" cy="86" r="1.5" fill="#84a8d8" stroke="none"/><circle cx="471" cy="86" r="1.5" fill="#abc4e5" stroke="none"/>
+        <path d="M481 86h30m61 0h15m-74 14h34m-34 39h29" stroke="#91afd5" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M462 106h30m-25 0v13m10-13v13m10-13v13m-20 8v14m10-14v14m10-14v14m-25 0h30m-15 0v14" fill="none" stroke="#6699d5" stroke-width="1.4"/>
+        <path d="M464 119h6v8h-6zm10 0h6v8h-6zm10 0h6v8h-6z" fill="#f9fcff" stroke="#6795ca" stroke-width="1.2"/>
+        <path d="M515 119h72m-72-6h72m-72-6h72m-72 50h72m-72-6h72m-72-6h72" stroke="#c5d7ed" stroke-width="1"/>
+        <path d="m515 117 8-2 8 1 8-5 8 3 8-6 8 1 8-6 8 2 8-3" fill="none" stroke="#267ad9" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="m515 156 9-6 9 2 9-3 8 4 9-6 9 1 9-4 10 2" fill="none" stroke="#38a694" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="524" cy="174" r="1.6" fill="#6199d8" stroke="none"/>
+        <path d="M515 180h19l4 15h-27z" fill="url(#product-flow-surface)"/>
+        <path d="M506 194h39l9 7h-57z" fill="#f7fbff"/>
+        <path d="M497 201h57" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+
+      <g fill="none" stroke="url(#product-flow-route)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M153 154h25v11h47m-5-5 5 5-5 5m169-8h16v-29h30m-5-5 5 5-5 5"/>
+        <circle cx="154" cy="154" r="3.2" fill="#f3f8ff"/>
+        <circle cx="389" cy="162" r="3.2" fill="#f3f8ff"/>
+      </g>
+
+      <g fill="none" stroke="#749ac7" stroke-width="1.4" stroke-linecap="round">
+        <path d="M90 211v16m216-16v16m219-16v16"/>
+        <path d="M21 265v9q0 8 8 8H601q8 0 8-8v-9M315 282v10"/>
+        <circle cx="90" cy="227" r="2.1" fill="#f3f8ff"/><circle cx="306" cy="227" r="2.1" fill="#f3f8ff"/><circle cx="525" cy="227" r="2.1" fill="#f3f8ff"/>
+      </g>
+      <g class="product-hero__diagram-labels" fill="#234f80" font-size="19" font-weight="700" text-anchor="middle">
+        <text x="90" y="251">现场仪表</text>
+        <text x="306" y="251">采集网关</text>
+        <text x="525" y="251">监控后台</text>
+        <text x="315" y="315">HN-ZC 系统总成</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ 产品矩阵：软件 · 服务 · 硬件 ============ -->
+<section class="section section--alt product-matrix" id="matrix">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Product Matrix</div>
+      <h2><span>产品矩阵：</span><span>软件 · 服务 · 硬件</span></h2>
+      <p>三族共 15 个品类。软件由我们自主研发，服务涵盖现场勘查、交付和运维，硬件按项目选型集成。三者共用一套点位模型。</p>
+    </div>
+
+    <div class="mx-toolbar reveal">
+      <div class="mx-search">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <path d="m12.8 12.8 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <input type="search" id="mxFilter" placeholder="搜索产品、型号或参数，如 HN-WG / Modbus" autocomplete="off" aria-label="搜索产品、型号或参数">
+        <button class="mx-clear" type="button" id="mxClear" hidden>清空</button>
+      </div>
+      <div class="mx-tabs" role="group" aria-label="按族筛选">
+        <button type="button" class="is-on" data-mx-tab="all" aria-pressed="true">全部<span class="num">15</span></button>
+        <button type="button" data-mx-tab="sw" aria-pressed="false">软件<span class="num">5</span></button>
+        <button type="button" data-mx-tab="sv" aria-pressed="false">服务<span class="num">5</span></button>
+        <button type="button" data-mx-tab="hw" aria-pressed="false">硬件<span class="num">5</span></button>
+      </div>
+    </div>
+
+    <div class="mx-grid">
+      <!-- 软件族 -->
+      <article class="mx-fam mx-fam--sw reveal" data-mx-fam="sw">
+        <div class="mx-fam__head">
+          <h3>软件族</h3>
+          <span class="mx-fam__count">5 类</span>
+        </div>
+        <p class="mx-fam__lead">自研主体。本地部署、私有云、混合三种形态，同一套点位模型与权限体系。</p>
+        <ul class="mx-fam__list">
+                    <li class="mx-item" data-catalog-product="scada">
+            <a class="mx-item__link" href="products.html#detail/scada" data-catalog-link="scada">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">电气监控后台（SCADA）</span><span class="mx-item__model">HN-SCADA</span></div>
+                <p class="mx-item__meta">本地部署 · 双机热备 · IEC 61850 建模</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+                    <li class="mx-item" data-catalog-product="pv">
+            <a class="mx-item__link" href="products.html#detail/pv" data-catalog-link="pv">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">光伏电站监控</span><span class="mx-item__model">HN-PV</span></div>
+                <p class="mx-item__meta">逆变器监测 · 组串分析 · 发电量统计</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+                    <li class="mx-item" data-catalog-product="cloud">
+            <a class="mx-item__link" href="products.html#detail/cloud" data-catalog-link="cloud">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">运维云平台 / 远程值守</span><span class="mx-item__model">HN-Cloud</span></div>
+                <p class="mx-item__meta">多站集中 · 按点位计费 · 移动端告警推送</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+                    <li class="mx-item" data-catalog-product="storage">
+            <a class="mx-item__link" href="products.html#detail/storage" data-catalog-link="storage">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">储能电站监控</span><span class="mx-item__model">HN-EMS</span></div>
+                <p class="mx-item__meta">PCS / BMS 接入 · SOC 监视 · 充放电分析</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+                    <li class="mx-item" data-catalog-product="configuration">
+            <a class="mx-item__link" href="products.html#detail/configuration" data-catalog-link="configuration">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">组态设计器</span><span class="mx-item__model">HN-Config</span></div>
+                <p class="mx-item__meta">拖拽图元 · 一次系统图 · Web 端发布 · 移动巡检</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+        <a class="mx-fam__more" href="contact.html?subject=software-demo">获取软件演示实例
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <!-- 服务族 -->
+      <article class="mx-fam mx-fam--sv reveal" data-mx-fam="sv">
+        <div class="mx-fam__head">
+          <h3>服务族</h3>
+          <span class="mx-fam__count">5 类</span>
+        </div>
+        <p class="mx-fam__lead">远程 4 h 响应、到场 24 h。服务包按 SLA 与计费单位标注，报价可拆。</p>
+        <ul class="mx-fam__list">
+                    <li class="mx-item" data-catalog-product="survey">
+            <a class="mx-item__link" href="products.html#detail/survey" data-catalog-link="survey">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">现场勘查与方案设计</span><span class="mx-item__model">按项目</span></div>
+                <p class="mx-item__meta">点位表 · 拓扑图 · 选型清单 · 验收标准</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+                    <li class="mx-item" data-catalog-product="custom">
+            <a class="mx-item__link" href="products.html#detail/custom" data-catalog-link="custom">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">定制开发与交付</span><span class="mx-item__model">按人月 / 按项目</span></div>
+                <p class="mx-item__meta">私有规约解析 · 业务模块 · 三方接口对接</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+                    <li class="mx-item" data-catalog-product="commissioning">
+            <a class="mx-item__link" href="products.html#detail/commissioning" data-catalog-link="commissioning">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">联调投运与验收</span><span class="mx-item__model">标准 / 加急</span></div>
+                <p class="mx-item__meta">逐点比对 · 遥测精度核验 · 验收资料成册</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+                    <li class="mx-item" data-catalog-product="operations">
+            <a class="mx-item__link" href="products.html#detail/operations" data-catalog-link="operations">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">运维托管</span><span class="mx-item__model">A / B / C 级</span></div>
+                <p class="mx-item__meta">按点位·年计费 · 月度运行报告 · 版本升级</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+                    <li class="mx-item" data-catalog-product="retrofit">
+            <a class="mx-item__link" href="products.html#detail/retrofit" data-catalog-link="retrofit">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">老旧系统改造</span><span class="mx-item__model">分区分段施工</span></div>
+                <p class="mx-item__meta">保留可用硬件 · 并行运行期 · 单段停电窗口 ≤ 4 h</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+        <a class="mx-fam__more" href="contact.html">咨询服务包
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <!-- 硬件族 -->
+      <article class="mx-fam mx-fam--hw reveal" data-mx-fam="hw">
+        <div class="mx-fam__head">
+          <h3>硬件族</h3>
+          <span class="mx-fam__count">5 类</span>
+        </div>
+        <p class="mx-fam__lead">我们负责选型与集成，不自产硬件。按现场需求配套屏柜、采集网关、交换机、规约转换及纵向加密装置。</p>
+        <ul class="mx-fam__list">
+          <li class="mx-item" data-catalog-product="system">
+            <a class="mx-item__link" href="products.html#detail/system" data-catalog-link="system">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">HN-ZC 智能电气监控系统总成</span><span class="mx-item__model">成套交付</span></div>
+                <p class="mx-item__meta">屏柜、采集与监控后台整套交付 · 出厂预调试</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="mx-item" data-catalog-product="gateway">
+            <a class="mx-item__link" href="products.html#detail/gateway" data-catalog-link="gateway">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">HN-WG 智能采集网关</span><span class="mx-item__model">数据采集</span></div>
+                <p class="mx-item__meta">8×RS485 + 2×以太网 · Modbus-TCP 主站 · 缓存 30 天</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="mx-item" data-catalog-product="switch">
+            <a class="mx-item__link" href="products.html#detail/switch" data-catalog-link="switch">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">HN-JH 交换机</span><span class="mx-item__model">站内组网</span></div>
+                <p class="mx-item__meta">采集网关、监控主机与站内设备互联</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="mx-item" data-catalog-product="protocol-converter">
+            <a class="mx-item__link" href="products.html#detail/protocol-converter" data-catalog-link="protocol-converter">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">HN-GZ 规约转换装置</span><span class="mx-item__model">规约适配</span></div>
+                <p class="mx-item__meta">现场规约转换 · 点表映射 · 后台对接</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="mx-item" data-catalog-product="vertical-encryption">
+            <a class="mx-item__link" href="products.html#detail/vertical-encryption" data-catalog-link="vertical-encryption">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">HN-ZJ 纵向加密装置</span><span class="mx-item__model">纵向通信</span></div>
+                <p class="mx-item__meta">场站与上级中心之间的通信加密</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+        <a class="mx-fam__more" href="contact.html">索取选型清单
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+    </div>
+
+    <p class="catalog-visually-hidden" data-catalog-status role="status"></p>
+    <p class="mx-empty" id="mxEmpty" hidden>没有匹配的品类。换个关键词，或切回「全部」。</p>
+  </div>
+</section>
+
+<!-- ============ 产品详情 ============ -->
+<section class="section product-details" aria-label="产品与服务详情">
+  <div class="wrap">
+    <article class="pdetail" id="scada" aria-labelledby="scada-title">
+      <header class="pdetail__overview">
+        <div class="pdetail__intro">
+          <div class="pdetail__no">PRODUCT 01 / HN-SCADA</div>
+          <h2 id="scada-title">电气监控后台系统</h2>
+          <p>以实时数据库为核心，面向 10kV 及以下配电系统、工矿配电室与产线供配电的一体化监控后台。支持一次系统图组态、四遥数据采集、遥控操作、告警联动、历史曲线与运行报表。</p>
+          <a class="detail-jump" href="products.html#detail/scada" data-catalog-link="scada">查看产品详情 <span aria-hidden="true">→</span></a>
+        </div>
+        <aside class="pdetail__context">
+          <h3>常见痛点</h3>
+          <p hidden>投运多年的老后台画面卡顿、点位扩展困难，值班人员只能靠电话问现场；新系统又担心与既有设备规约不兼容。</p>
+          <ul class="pdetail__pains">
+            <li>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8 20h8m-4-3.5V20m-3-11v4m6-4v4"/></svg>
+              <span>后台画面卡顿，点位难扩展</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 5.5h4l2 5-2.3 1.6a11 11 0 0 0 4.7 4.5l1.6-2.4 5 2.1v3a1.4 1.4 0 0 1-1.6 1.3A15.4 15.4 0 0 1 3.4 7a1.4 1.4 0 0 1 1.1-1.5Z"/><path d="M15 4a6 6 0 0 1 5 5m-5-2a3 3 0 0 1 2 2"/></svg>
+              <span>值班只能靠电话确认现场</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 9 2-2 4-4 5 5-4 4-2 2m-3-4L9 8m-2 3L5 9m-1 4 5 5m-6-2 3 3-2 2m7-7 3 3"/><path d="m14 13 5 5m-1-4 1 4-4-1"/></svg>
+              <span>旧设备规约可能不兼容</span>
+            </li>
+          </ul>
+        </aside>
+      </header>
+
+      <div class="pdetail__features pdetail__features--core">
+        <h3 class="pdetail__heading">核心功能</h3>
+        <ul class="pdetail__grid">
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <rect class="paper" x="34" y="19" width="252" height="111" rx="5"/>
+              <path class="wire" d="M34 40h252 M86 62h146 M160 41v21 M100 62v46 M160 62v46 M220 62v46"/>
+              <path class="tag" d="M95 83h10v10H95z M155 83h10v10h-10z M215 83h10v10h-10z"/>
+              <circle class="point" cx="100" cy="62" r="3"/>
+              <circle class="point" cx="160" cy="62" r="3"/>
+              <circle class="point" cx="220" cy="62" r="3"/>
+              <circle class="point" cx="100" cy="108" r="3"/>
+              <circle class="point" cx="160" cy="108" r="3"/>
+              <circle class="neutral" cx="220" cy="108" r="3"/>
+              <text class="ink" x="83" y="33">一次系统图</text>
+              <text class="label" x="251" y="33">实时测点</text>
+              <text class="label" x="100" y="122">进线</text>
+              <text class="label" x="160" y="122">供电回路</text>
+              <text class="label" x="220" y="122">断线置灰</text>
+            </svg>
+            <h4>一次系统图组态</h4>
+            <p>提供断路器、隔离开关、变压器、母线等标准图元，画面上的开关状态、电流电压随实时点位自动刷新，断线时置灰。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <rect class="paper" x="24" y="32" width="94" height="78" rx="5"/>
+              <path class="soft-wire" d="M24 50h94"/>
+              <text class="ink" x="71" y="45">实时库</text>
+              <text class="label" x="47" y="66">I</text>
+              <text class="label" x="47" y="86">U</text>
+              <path class="wire" d="M62 65h37 M62 85h37"/>
+              <circle class="point" cx="99" cy="65" r="3"/>
+              <circle class="point" cx="99" cy="85" r="3"/>
+              <path class="wire" d="M125 71h61m-5-4 5 4-5 4"/>
+              <text class="label" x="155" y="60">归档</text>
+              <rect class="paper" x="194" y="32" width="101" height="78" rx="5"/>
+              <path class="soft-wire" d="M194 50h101"/>
+              <text class="ink" x="244.5" y="45">历史库</text>
+              <path class="soft-wire" d="M206 96h76m-76 0V61"/>
+              <path class="signal" d="M210 85l12-7 12 4 11-14 13 4 15-8"/>
+            </svg>
+            <h4>实时库与历史库</h4>
+            <p>秒级刷新的实时库承载全站测点，历史库按需配置存储周期，支持按时间、测点、事件类型组合检索与曲线叠加。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <rect class="paper" x="30" y="15" width="145" height="108" rx="5"/>
+              <path class="soft-wire" d="M30 33h145"/>
+              <text class="ink" x="102.5" y="28">告警队列</text>
+              <rect class="tag" x="41" y="38" width="49" height="17" rx="4"/>
+              <text class="label" x="65.5" y="50">紧急</text>
+              <rect class="tag" x="41" y="58" width="49" height="17" rx="4"/>
+              <text class="label" x="65.5" y="70">重要</text>
+              <rect class="tag" x="41" y="78" width="49" height="17" rx="4"/>
+              <text class="label" x="65.5" y="90">一般</text>
+              <rect class="tag" x="41" y="98" width="49" height="17" rx="4"/>
+              <text class="label" x="65.5" y="110">提示</text>
+              <circle class="warn" cx="103" cy="46" r="3"/>
+              <circle class="point" cx="103" cy="66" r="3"/>
+              <circle class="neutral" cx="103" cy="86" r="3"/>
+              <circle class="tag" cx="103" cy="106" r="3"/>
+              <path class="soft-wire" d="M111 46h47m-47 20h38m-38 20h31m-31 20h25"/>
+              <path class="wire" d="M175 72h23m0-36v69m0-69h19m-19 34h19m-19 35h19"/>
+              <rect class="tag" x="219" y="26" width="69" height="20" rx="5"/>
+              <text class="label" x="253.5" y="39">短信</text>
+              <rect class="tag" x="219" y="60" width="69" height="20" rx="5"/>
+              <text class="label" x="253.5" y="73">企业微信</text>
+              <rect class="tag" x="219" y="95" width="69" height="20" rx="5"/>
+              <text class="label" x="253.5" y="108">声光提示</text>
+            </svg>
+            <h4>四级告警与联动</h4>
+            <p>按紧急、重要、一般、提示分级，支持越限、变位、通信中断、定值越限等触发条件，可联动短信、企业微信与声光报警器。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <rect class="tag" x="24" y="38" width="65" height="20" rx="5"/>
+              <text class="label" x="56.5" y="51">发起操作</text>
+              <path class="wire" d="M91 48h30m-5-4 5 4-5 4"/>
+              <rect class="tag" x="124" y="38" width="72" height="20" rx="5"/>
+              <text class="label" x="160" y="51">双人确认</text>
+              <path class="wire" d="M198 48h23m-5-4 5 4-5 4"/>
+              <rect class="tag" x="225" y="38" width="71" height="20" rx="5"/>
+              <text class="label" x="260.5" y="51">执行留痕</text>
+              <rect class="paper" x="103" y="70" width="113" height="55" rx="5"/>
+              <path class="soft-wire" d="M103 88h113"/>
+              <text class="ink" x="159.5" y="83">操作票</text>
+              <path class="signal" d="M114 97l3 3 6-7"/>
+              <path class="signal" d="M114 110l3 3 6-7"/>
+              <path class="soft-wire" d="M130 99h72m-72 13h50"/>
+              <path class="soft-wire" d="M160 59v11 M260 60v38h-44"/>
+            </svg>
+            <h4>遥控操作与操作票</h4>
+            <p>遥控下发执行双人确认与操作权限校验，全过程写入操作日志；支持操作票模板、步骤勾选与事后追溯。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <rect class="paper" x="27" y="24" width="151" height="96" rx="5"/>
+              <path class="soft-wire" d="M27 42h151"/>
+              <text class="ink" x="102.5" y="37">测点趋势</text>
+              <path class="soft-wire" d="M39 105h127m-126 0V53m0 16h126m-126 17h126"/>
+              <path class="wire" d="M44 88l17-10 13 5 15-12 16 1 15-14 18 12 24-10"/>
+              <path class="signal" d="M44 96l17-5 14 4 14-8 16 2 15-3 18 1 24-7"/>
+              <path class="wire" d="M183 74h27m-5-4 5 4-5 4"/>
+              <rect class="paper" x="217" y="24" width="77" height="96" rx="5"/>
+              <path class="soft-wire" d="M217 42h77"/>
+              <text class="ink" x="255.5" y="37">电量报表</text>
+              <path class="soft-wire" d="M223 59h65m-65 14h65m-65 14h65m-65 14h65m-44-44v48m20-48v48"/>
+              <text class="label" x="257" y="114">Excel</text>
+            </svg>
+            <h4>报表与曲线</h4>
+            <p>日报、月报、电量报表与自定义模板导出 Excel；曲线支持多测点对比、区间统计与极值标注。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <rect class="paper" x="34" y="19" width="252" height="110" rx="5"/>
+              <path class="soft-wire" d="M34 37h252"/>
+              <text class="ink" x="160" y="32">按站点、间隔、功能授权</text>
+              <path class="soft-wire" d="M110 37v92m55-92v92m55-92v92m-186-69h252m-252 23h252m-252 23h252"/>
+              <text class="label" x="138" y="53">站点</text>
+              <text class="label" x="192" y="53">间隔</text>
+              <text class="label" x="251" y="53">功能</text>
+              <text class="label" x="68" y="76">调度</text>
+              <text class="label" x="68" y="99">值班</text>
+              <text class="label" x="68" y="121">检修</text>
+              <path class="signal" d="M134 71l3 3 6-7"/>
+              <path class="signal" d="M188 71l3 3 6-7"/>
+              <path class="signal" d="M247 71l3 3 6-7"/>
+              <path class="signal" d="M134 94l3 3 6-7"/>
+              <path class="signal" d="M188 94l3 3 6-7"/>
+              <path class="signal" d="M247 117l3 3 6-7"/>
+              <path class="soft-wire" d="M246 95h11 M134 118h11 M187 118h11"/>
+            </svg>
+            <h4>角色与权限</h4>
+            <p>按站点、间隔、功能模块三维度授权，调度、值班、检修、厂家各自看到该看的画面，越权操作有阻断与记录。</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pdetail__specs">
+        <h3 class="pdetail__heading" id="scada-specs">技术参数</h3>
+        <div class="pdetail__tables">
+          <table class="pdetail__table">
+            <caption>部署与规模</caption>
+            <tbody>
+              <tr><th scope="row">部署形态</th><td>本地服务器 / 虚拟化 / 边缘一体机；支持单机与双机热备</td></tr>
+              <tr><th scope="row">操作系统</th><td>Windows Server、主流 Linux 发行版</td></tr>
+              <tr><th scope="row">数据库</th><td>实时库 + 时序历史库，可选关系库存储配置与报表</td></tr>
+              <tr><th scope="row">测点规模</th><td>单站 5,000–50,000 点，多站可通过级联扩展</td></tr>
+            </tbody>
+          </table>
+          <table class="pdetail__table">
+            <caption>通信与访问</caption>
+            <tbody>
+              <tr><th scope="row">通信规约</th><td>Modbus RTU/TCP、IEC 60870-5-101/104、DL/T 645、IEC 61850、OPC UA/DA、MQTT</td></tr>
+              <tr><th scope="row">访问方式</th><td>Windows 客户端、浏览器 Web 端、移动端巡检（响应式 H5）</td></tr>
+              <tr><th scope="row">对外接口</th><td>REST API、WebSocket 实时推送、OPC UA Server、数据库只读视图</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <article class="pdetail" id="gateway" aria-labelledby="gateway-title">
+      <header class="pdetail__overview">
+        <div class="pdetail__intro">
+          <div class="pdetail__no">PRODUCT 02 / HN-WG</div>
+          <h2 id="gateway-title">智能电力数据采集网关</h2>
+          <p>面向存量改造与分布式场景的边缘网关。向下兼容多种现场总线与仪表规约，向上以 MQTT / HTTPS 与后台通信，本地完成数据清洗、越限判断与断网缓存。</p>
+          <a class="detail-jump" href="products.html#detail/gateway" data-catalog-link="gateway">查看产品详情 <span aria-hidden="true">→</span></a>
+        </div>
+        <aside class="pdetail__context">
+          <h3>常见痛点</h3>
+          <p hidden>现场设备品牌五花八门，协议版本各不相同；网络时好时坏，一旦断线就丢数据，事后无法复盘跳闸前的电流曲线。</p>
+          <ul class="pdetail__pains">
+            <li>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.25"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.25"/><path d="M10.5 7h5.2L18 9.3m0 0V6m0 3.3h-3M13.5 17H8.3L6 14.7m0 0V18m0-3.3h3"/></svg>
+              <span>设备品牌多，规约版本不一</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 9a13.8 13.8 0 0 1 17 0M6.6 12.4a8.7 8.7 0 0 1 10.8 0m-7.8 3a3.7 3.7 0 0 1 4.8 0m-2.4 3.2h.01M4 3l16 18"/></svg>
+              <span>网络不稳，断线就丢数据</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4.5V19.5h16M7 14l4-5 3 2 3-4m-.5 8 3 3m0-3-3 3"/></svg>
+              <span>跳闸前的电流曲线难复盘</span>
+            </li>
+          </ul>
+        </aside>
+      </header>
+
+      <div class="pdetail__features pdetail__features--core">
+        <h3 class="pdetail__heading">核心功能</h3>
+        <ul class="pdetail__grid pdetail__grid--four gateway-functions">
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <defs>
+                <image id="gw-device" href="assets/img/gateway-front.webp" width="160" height="80"/>
+              </defs>
+              <path class="wire" d="M84 30h8q5 0 5 5v74q0 5-5 5h-8m0-42h25m-5-4 5 4-5 4"/>
+              <circle class="point" cx="97" cy="72" r="3"/>
+              <rect class="tag" x="11" y="17" width="73" height="26" rx="6"/>
+              <rect class="tag" x="11" y="59" width="73" height="26" rx="6"/>
+              <rect class="tag" x="11" y="101" width="73" height="26" rx="6"/>
+              <text class="ink" x="47" y="34">Modbus</text>
+              <text class="ink" x="47" y="76">DL/T 645</text>
+              <text class="ink" x="47" y="118">IEC 104</text>
+              <use href="#gw-device" transform="translate(111 36) scale(.90)"/>
+              <path class="signal" d="M258 72h16m-5-4 5 4-5 4"/>
+              <g fill="#e5f3ff" stroke="#5082b4" stroke-width="1.5">
+                <path d="M279 59v22a14 5 0 0 0 28 0V59"/>
+                <ellipse cx="293" cy="59" rx="14" ry="5"/>
+                <path d="M279 66a14 5 0 0 0 28 0m-28 7a14 5 0 0 0 28 0" fill="none"/>
+              </g>
+              <text class="ink" x="293" y="104">后台</text>
+            </svg>
+            <h4>多规约并行采集</h4>
+            <p>多个串口与网口可同时运行不同规约，单台网关最多挂接数十台从站设备，采集周期可按设备重要性分别设置。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <use href="#gw-device" transform="translate(72 3) scale(1.1)"/>
+              <path class="soft-wire" d="M160 85v14"/>
+              <path class="wire" d="M19 100h83"/>
+              <path stroke="#c47b31" stroke-width="2" stroke-dasharray="4 4" d="M102 100h116"/>
+              <path class="signal" d="M218 100h83m-6-5 6 5-6 5"/>
+              <g class="point"><circle cx="31" cy="100" r="3"/><circle cx="60" cy="100" r="3"/><circle cx="89" cy="100" r="3"/></g>
+              <g fill="#fdf7ec" stroke="#c47b31" stroke-width="1.5">
+                <circle cx="126" cy="100" r="3"/><circle cx="160" cy="100" r="8"/><path d="M160 95v5l4 2"/><circle cx="194" cy="100" r="3"/>
+              </g>
+              <g fill="#238a8e"><circle cx="229" cy="100" r="3"/><circle cx="255" cy="100" r="3"/><circle cx="281" cy="100" r="3"/></g>
+              <text class="ink" x="60" y="128">在线采集</text>
+              <text class="ink" x="160" y="128">断网缓存</text>
+              <text class="ink" x="260" y="128">恢复补传</text>
+            </svg>
+            <h4>断网续传</h4>
+            <p>本地循环缓存 30 天带时标数据，链路恢复后按时间顺序补传，后台侧自动去重与插值，曲线不出现断点。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <path class="soft-wire" d="M20 14v36h140"/>
+              <path d="M21 29h139" stroke="#c47b31" stroke-dasharray="4 4" stroke-width="1.4"/>
+              <path class="signal" d="M22 43l22-6 19 4 22-8 15 4 16-21 20 19 20-4"/>
+              <circle class="warn" cx="116" cy="16" r="4"/>
+              <use href="#gw-device" transform="translate(10 53)"/>
+              <path class="wire" d="M171 91h15V40h17m-5-4 5 4-5 4m-12 47v12h17m-5-4 5 4-5 4"/>
+              <circle class="point" cx="186" cy="91" r="3"/>
+              <rect class="paper" x="208" y="21" width="99" height="38" rx="7"/>
+              <g stroke="#c46334" stroke-width="1.6">
+                <path fill="#ffdbb7" d="M221 45v-7a7 7 0 0 1 14 0v7z"/>
+                <path d="M219 48h18m-9-20v-3m-7 5-2-2m16 2 2-2"/>
+              </g>
+              <text class="ink" x="270" y="44">声光告警</text>
+              <rect class="paper" x="208" y="84" width="99" height="38" rx="7"/>
+              <g class="signal"><path d="M215 105h6l12-8m2 8h5"/><circle cx="221" cy="105" r="2"/><circle cx="235" cy="105" r="2"/></g>
+              <text class="ink" x="270" y="107">继电输出</text>
+            </svg>
+            <h4>边缘计算与联动</h4>
+            <p>就地完成越限判断、变化死区过滤与简单逻辑联动，网络中断期间仍可触发本地声光告警与继电器输出。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <rect x="11" y="37" width="79" height="56" rx="5" stroke="#4a769d" stroke-width="1.6" fill="#fff"/>
+              <path d="M16 43h69v6H16z" fill="#3174b8"/>
+              <rect x="16" y="52" width="17" height="34" fill="#dcecf8"/>
+              <path class="soft-wire" d="M39 57h13m6 0h9m6 0h10M39 64h44m-44 21h44"/>
+              <path class="signal" d="M40 79l10-6 8 4 10-9 7 5 7-3"/>
+              <path class="wire" d="M50 94v9m-16 0h32"/>
+              <text class="ink" x="50" y="121">运维终端</text>
+              <path class="wire" d="M98 62h56m-5-4 5 4-5 4"/>
+              <path class="signal" d="M154 81H98m5-4-5 4 5 4"/>
+              <text class="ink" x="126" y="51">点表下发</text>
+              <text class="ink" x="126" y="101">状态回读</text>
+              <use href="#gw-device" transform="translate(158 33) scale(.96)"/>
+              <text class="ink" x="235" y="121">现场网关</text>
+            </svg>
+            <h4>远程运维</h4>
+            <p>支持远程查看采集状态、下发点表配置与固件升级，减少为改一个点位跑一趟现场的往返成本。</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pdetail__specs">
+        <h3 class="pdetail__heading" id="gateway-specs">技术参数</h3>
+        <div class="pdetail__tables">
+          <table class="pdetail__table">
+            <caption>硬件与运行</caption>
+            <tbody>
+              <tr><th scope="row">硬件形态</th><td>导轨式工业级主机，无风扇设计，宽温工作</td></tr>
+              <tr><th scope="row">接口</th><td>多路 RS-485 / RS-232，双网口，可选 4G / WiFi 模块</td></tr>
+              <tr><th scope="row">本地存储</th><td>工业级存储介质，默认缓存 30 天带时标数据</td></tr>
+              <tr><th scope="row">可靠性</th><td>看门狗与自恢复机制，配置双备份，掉电不丢点表</td></tr>
+            </tbody>
+          </table>
+          <table class="pdetail__table">
+            <caption>通信与接入</caption>
+            <tbody>
+              <tr><th scope="row">下行规约</th><td>Modbus RTU/TCP、DL/T 645-1997/2007、IEC 104、OPC UA Client、厂家私有规约适配</td></tr>
+              <tr><th scope="row">上联方式</th><td>MQTT、HTTPS、IEC 104 主站模式</td></tr>
+              <tr><th scope="row">典型规模</th><td>单台接入 20–60 台从站设备、1,000–5,000 个测点</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <article class="pdetail" id="ems" aria-labelledby="ems-title">
+      <header class="pdetail__overview">
+        <div class="pdetail__intro">
+          <div class="pdetail__no">PRODUCT 03 / HN-ZC</div>
+          <h2 id="ems-title">智能电气监控系统总成</h2>
+          <p>面向需要“整套交付”的项目：屏柜、通信管理机、监控主机、交换与 UPS、上位机软件在厂内装配并预调试完成，现场只做外部接线与联调。对业主来说是一个责任方，对施工方来说是一批<span class="keep-phrase">到场即装的柜子。</span></p>
+          <a class="detail-jump" href="products.html#detail/system" data-catalog-link="system">查看产品详情 <span aria-hidden="true">→</span></a>
+        </div>
+        <aside class="pdetail__context">
+          <h3>适用场景</h3>
+          <p>不想自己攒柜子、担心多家供货互相推诿、现场工期紧没时间逐台调试的项目。一套总成，柜内所有连接在出厂前就做完了。</p>
+        </aside>
+      </header>
+
+      <div class="pdetail__features">
+        <h3 class="pdetail__heading">系统配套</h3>
+        <ul class="pdetail__grid system-functions">
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <g transform="translate(38 15)"><g transform="translate(0 0) scale(0.31599)" class="cabinet-photo">
+                          <!-- 五联柜原图的四角 (63,179) (596,184) (588,465) (70,488) 映射到正视矩形。 -->
+            <foreignObject x="4" y="7" width="530" height="298" style="overflow:hidden">
+              <div xmlns="http://www.w3.org/1999/xhtml" style="width:530px;height:298px;overflow:hidden">
+                <img src="assets/img/cabinet-front.png" alt="" style="display:block;width:650px;height:650px;max-width:none;transform-origin:0 0;transform:matrix3d(0.8783730151,-0.0085468536,0,-0.0001684073,-0.0198984178,0.9110945894,0,-0.0000895218,0,0,1,0,-51.7756831631,-162.5474797324,0,1)"/>
+              </div>
+            </foreignObject>
+                        </g></g>
+              <path class="wire" d="M34 16H24v97h10M20 20l8-8m-8 105 8-8M42 119v6h163v-8"/>
+              <text class="ink" x="12" y="70">高</text>
+              <rect x="111" y="116" width="25" height="17" rx="3" fill="#f0f8ff"/>
+              <text class="ink" x="123" y="130">宽</text>
+              <rect class="metal" x="229" y="16" width="30" height="95" rx="2"/>
+              <path class="soft-wire" d="M236 22v83m17-83v83M240 32h9m-9 5h9m-9 5h9"/>
+              <path class="wire" d="M229 117v7h30v-7"/>
+              <path class="signal" d="M244 16V9h47v15m-4-5 4 5 4-5"/>
+              <text class="ink" x="244" y="139">深</text>
+              <text class="label" x="289" y="40">出线</text>
+              <text class="label" x="289" y="55">方向</text>
+              <path class="soft-wire dash" d="M267 71h43v40h-43z"/>
+              <text class="label" x="289" y="87">安装</text>
+              <text class="label" x="289" y="102">空间</text>
+            </svg>
+            <h4>柜体定制</h4>
+            <p>标准 2200×800×600 屏柜，按间隔数量、进出线方式与安装空间调整尺寸与开孔。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <use href="#gw-device" transform="translate(9 28) scale(.89)"/>
+              <text class="ink" x="81" y="116">通信管理机</text>
+              <path class="wire" d="M151 65h21m-6-5 6 5-6 5"/>
+              <rect class="paper" x="178" y="16" width="129" height="112" rx="5"/>
+              <path class="soft-wire" d="M185 22v99m115-99v99"/>
+              <rect class="tag" x="191" y="24" width="103" height="28" rx="3"/>
+              <circle class="point" cx="200" cy="38" r="2.5"/>
+              <text class="ink" x="247" y="42">监控主机</text>
+              <rect class="tag" x="191" y="57" width="103" height="29" rx="3"/>
+              <text class="label" x="242" y="70">交换机 + 配线架</text>
+              <path stroke="#5784aa" stroke-width="4" stroke-dasharray="4 5" stroke-linecap="butt" d="M201 79h86"/>
+              <rect class="metal" x="191" y="91" width="103" height="29" rx="3"/>
+              <text class="ink" x="244" y="110">UPS</text>
+              <path class="signal" d="M203 98l-4 7h6l-4 7"/>
+            </svg>
+            <h4>硬件成套</h4>
+            <p>通信管理机、监控主机、交换机、UPS、配线架统一选型，接口数量按点表核算。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <text class="ink" x="81" y="23">厂内联调台</text>
+              <image href="assets/img/hn9200-a-thumb.png" x="12" y="29" width="140" height="93"/>
+              <path class="wire" d="M13 124h137M152 75h24m-5-5 5 5-5 5"/>
+              <rect class="paper" x="182" y="18" width="126" height="108" rx="6"/>
+              <path class="soft-wire" d="M182 45h126"/>
+              <text class="ink" x="245" y="36">调试记录</text>
+              <path class="signal" d="M194 61l4 4 8-9m-12 29 4 4 8-9m-12 29 4 4 8-9"/>
+              <text class="label" x="254" y="65">点表逐项校验</text>
+              <text class="label" x="254" y="89">规约通信联调</text>
+              <text class="label" x="254" y="113">监控画面预置</text>
+            </svg>
+            <h4>出厂预调试</h4>
+            <p>点表配置、规约联调、画面预置在厂内完成，出厂附调试记录。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <g transform="translate(213 13)"><clipPath id="install-panel"><rect width="88" height="117" rx="1"/></clipPath><g clip-path="url(#install-panel)"><image href="assets/img/cabinet-front.png" x="-71.12" y="-72.77" width="261.19" height="261.34" preserveAspectRatio="none"/></g></g>
+              <rect class="tag" x="14" y="32" width="80" height="27" rx="5"/>
+              <text class="ink" x="54" y="50">外部电源</text>
+              <rect class="tag" x="14" y="79" width="80" height="27" rx="5"/>
+              <text class="ink" x="54" y="97">通信线</text>
+              <text class="label" x="153" y="25">柜内预接</text>
+              <path class="wire" d="M95 45h112m-5-4 5 4-5 4"/>
+              <path class="signal" d="M95 92h112m-5-4 5 4-5 4"/>
+              <rect class="paper" x="133" y="37" width="37" height="16" rx="2"/>
+              <rect class="paper" x="133" y="84" width="37" height="16" rx="2"/>
+              <text class="label" x="151" y="50">01</text>
+              <text class="label" x="151" y="97">02</text>
+              <text class="label" x="109" y="129">到场只接外部线路</text>
+            </svg>
+            <h4>现场快装</h4>
+            <p>柜内线缆已预接并套标号管，到场只做外部电源与<span class="keep-phrase">通信接入。</span></p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <use href="#gw-device" transform="translate(9 38) scale(.72)"/>
+              <text class="label" x="67" y="112">采集网关</text>
+              <path class="wire" d="M126 69h20m-5-5 5 5-5 5"/>
+              <rect class="paper" x="152" y="16" width="155" height="101" rx="6"/>
+              <path class="wire" d="M159 99h140m-69 18v11m-28 0h56"/>
+              <text class="ink" x="198" y="36">HN-SCADA</text>
+              <path class="signal" d="M245 31l4 4 8-9"/>
+              <text class="label" x="280" y="36">已授权</text>
+              <path class="soft-wire" d="M164 46h131m-66 0v19m-51 0h103m-103 0v25m51-25v25m52-25v25"/>
+              <path class="wire" d="M171 71h14v11h-14zM222 71h14v11h-14zM274 71h14v11h-14z" fill="#e3f1ff"/>
+              <circle class="point" cx="229" cy="46" r="3"/>
+            </svg>
+            <h4>软件预装</h4>
+            <p>HN-SCADA 预装并完成授权，通电即可打开一次系统图。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <rect class="metal" x="30" y="22" width="120" height="113" rx="5"/>
+              <rect class="paper" x="25" y="17" width="120" height="113" rx="5"/>
+              <rect class="paper" x="20" y="12" width="120" height="113" rx="5"/>
+              <path class="soft-wire" d="M29 12v113"/>
+              <text class="ink" x="84" y="34">HN-ZC</text>
+              <g transform="translate(39 43) scale(.54)"><g transform="translate(0 0) scale(0.31599)" class="cabinet-photo">
+                          <!-- 五联柜原图的四角 (63,179) (596,184) (588,465) (70,488) 映射到正视矩形。 -->
+            <foreignObject x="4" y="7" width="530" height="298" style="overflow:hidden">
+              <div xmlns="http://www.w3.org/1999/xhtml" style="width:530px;height:298px;overflow:hidden">
+                <img src="assets/img/cabinet-front.png" alt="" style="display:block;width:650px;height:650px;max-width:none;transform-origin:0 0;transform:matrix3d(0.8783730151,-0.0085468536,0,-0.0001684073,-0.0198984178,0.9110945894,0,-0.0000895218,0,0,1,0,-51.7756831631,-162.5474797324,0,1)"/>
+              </div>
+            </foreignObject>
+                        </g></g>
+              <text class="label" x="84" y="114">图纸与记录</text>
+              <path class="wire" d="M150 72h25m-5-5 5 5-5 5"/>
+              <rect class="tag" x="181" y="19" width="124" height="27" rx="5"/>
+              <rect class="tag" x="181" y="59" width="124" height="27" rx="5"/>
+              <rect class="tag" x="181" y="99" width="124" height="27" rx="5"/>
+              <text class="ink" x="243" y="37">柜体 / 接线图</text>
+              <text class="ink" x="243" y="77">点表 / 调试记录</text>
+              <text class="ink" x="243" y="117">操作手册</text>
+            </svg>
+            <h4>交付资料</h4>
+            <p>柜体图、接线图、点表、调试记录与操作手册成册交付。</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pdetail__specs">
+        <h3 class="pdetail__heading" id="ems-specs">技术参数</h3>
+        <div class="pdetail__tables">
+          <table class="pdetail__table">
+            <caption>柜体与配置</caption>
+            <tbody>
+              <tr><th scope="row">柜体规格</th><td>2200×800×600（H×W×D）标准屏柜，可按间隔数定制</td></tr>
+              <tr><th scope="row">防护等级</th><td>IP54（室内），可选 IP65</td></tr>
+              <tr><th scope="row">供电</th><td>AC 220V 双路输入，含 UPS 后备 ≥30 min</td></tr>
+              <tr><th scope="row">单柜配置</th><td>通信管理机 1 台 + 监控主机 1–2 台 + 交换机 1–2 台</td></tr>
+            </tbody>
+          </table>
+          <table class="pdetail__table">
+            <caption>接入与交付</caption>
+            <tbody>
+              <tr><th scope="row">接入规模</th><td>单柜可接 200–600 台现场设备，按点位规模扩容</td></tr>
+              <tr><th scope="row">交付内容</th><td>柜体、硬件、软件、点表、接线图、调试记录、操作手册</td></tr>
+              <tr><th scope="row">交付周期</th><td>标准配置 3–4 周；含柜型定制 5–6 周</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <article class="pdetail" id="custom" aria-labelledby="custom-title">
+      <header class="pdetail__overview">
+        <div class="pdetail__intro">
+          <div class="pdetail__no">SERVICE 04 / CUSTOM</div>
+          <h2 id="custom-title">系统定制开发服务</h2>
+          <p>当标准产品覆盖不到你的工艺逻辑时，我们按项目做定制：私有规约适配、特殊联动策略、既有系统改造、与第三方平台的数据交换，都在一般项目范围内承接。</p>
+          <a class="detail-jump" href="products.html#detail/custom" data-catalog-link="custom">查看服务详情 <span aria-hidden="true">→</span></a>
+        </div>
+        <aside class="pdetail__context">
+          <h3>适用场景</h3>
+          <p>老系统仍在跑但无法扩展；现场有非标设备需要接进来；集团要求统一数据口径上报；需要在既有后台里增加一块业务模块。</p>
+        </aside>
+      </header>
+
+      <div class="pdetail__features">
+        <h3 class="pdetail__heading">定制能力</h3>
+        <ul class="pdetail__grid pdetail__grid--four">
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <rect class="paper" x="27" y="28" width="120" height="80" rx="5"/>
+              <path class="soft-wire" d="M27 46h120"/>
+              <text class="ink" x="87" y="41">现场原始报文</text>
+              <text class="label" x="87" y="63">地址  /  功能  /  数据</text>
+              <path class="soft-wire" d="M38 74h98m-66-23v47m33-47v47"/>
+              <path class="wire" d="M152 67h32m-5-4 5 4-5 4"/>
+              <text class="label" x="166" y="54">解析</text>
+              <rect class="paper" x="191" y="28" width="103" height="80" rx="5"/>
+              <path class="soft-wire" d="M191 46h103"/>
+              <text class="ink" x="242.5" y="41">统一点位</text>
+              <text class="label" x="240" y="66">测量值</text>
+              <text class="label" x="240" y="88">时间戳</text>
+              <path class="signal" d="M201 61l3 3 6-7"/>
+              <path class="signal" d="M201 83l3 3 6-7"/>
+            </svg>
+            <h4>私有规约适配</h4>
+            <p>针对厂家未公开或版本不一的通信协议，做报文分析与解析开发，形成稳定的采集通道。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <rect class="paper" x="29" y="22" width="262" height="92" rx="5"/>
+              <path class="soft-wire" d="M29 40h262"/>
+              <text class="ink" x="160" y="35">工单流转示意</text>
+              <rect class="tag" x="43" y="53" width="67" height="20" rx="5"/>
+              <text class="label" x="76.5" y="66">登记</text>
+              <rect class="tag" x="126" y="53" width="67" height="20" rx="5"/>
+              <text class="label" x="159.5" y="66">处理</text>
+              <rect class="tag" x="210" y="53" width="67" height="20" rx="5"/>
+              <text class="label" x="243.5" y="66">验收</text>
+              <path class="wire" d="M110 63h14m-5-4 5 4-5 4"/>
+              <path class="wire" d="M194 63h14m-5-4 5 4-5 4"/>
+              <path class="signal" d="M69 86l3 3 6-7"/>
+              <path class="signal" d="M154 86l3 3 6-7"/>
+              <path class="soft-wire" d="M239 87h12"/>
+              <text class="label" x="158" y="104">按现场业务步骤配置</text>
+            </svg>
+            <h4>业务模块开发</h4>
+            <p>按现场流程定制检修、工单、巡检与交接班模块。界面与交互可按需调整，包括看板配色、字段顺序和操作按钮布局。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <rect class="tag" x="26" y="58" width="77" height="20" rx="5"/>
+              <text class="label" x="64.5" y="71">原有硬件</text>
+              <path class="wire" d="M103 68h27m0-34v70m0-70h31m-31 70h31"/>
+              <rect class="tag" x="164" y="24" width="89" height="20" rx="5"/>
+              <text class="label" x="208.5" y="37">原有后台</text>
+              <rect class="tag" x="164" y="94" width="89" height="20" rx="5"/>
+              <text class="label" x="208.5" y="107">新后台</text>
+              <path class="signal" d="M253 34h23v70h-23"/>
+              <rect class="tag" x="181" y="59" width="70" height="20" rx="5"/>
+              <text class="label" x="216" y="72">逐点比对</text>
+              <circle class="point" cx="130" cy="68" r="3"/>
+              <text class="label" x="220" y="128">并行阶段确认后切换</text>
+            </svg>
+            <h4>老系统改造</h4>
+            <p>保留可用硬件，替换老化后台；通过并行运行期逐点比对数据，确保切换当天不出现监控盲区。</p>
+          </li>
+          <li class="pdetail__feature">
+            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+              <rect class="paper" x="21" y="34" width="91" height="71" rx="5"/>
+              <path class="soft-wire" d="M21 52h91"/>
+              <text class="ink" x="66.5" y="47">现场数据</text>
+              <path class="soft-wire" d="M30 62h65"/>
+              <path class="soft-wire" d="M30 70h54"/>
+              <path class="soft-wire" d="M30 78h69"/>
+              <path class="soft-wire" d="M30 86h43"/>
+              <path class="wire" d="M118 70h20m-5-4 5 4-5 4"/>
+              <rect class="paper" x="144" y="34" width="62" height="71" rx="5"/>
+              <rect class="tag" x="153" y="46" width="44" height="13" rx="5"/>
+              <rect class="tag" x="153" y="62" width="44" height="13" rx="5"/>
+              <rect class="tag" x="153" y="78" width="44" height="13" rx="5"/>
+              <text class="label" x="177" y="119">校验队列</text>
+              <path class="wire" d="M210 70h17m-5-4 5 4-5 4"/>
+              <rect class="paper" x="233" y="34" width="64" height="71" rx="5"/>
+              <path class="soft-wire" d="M233 52h64"/>
+              <text class="ink" x="265" y="47">集团平台</text>
+              <path class="signal" d="M249 59l3 3 6-7"/>
+              <path class="signal" d="M249 76l3 3 6-7"/>
+              <path class="soft-wire" d="M262 62h26m-26 17h26"/>
+            </svg>
+            <h4>数据交换与上报</h4>
+            <p>按上级平台或集团标准提供数据接口与推送任务，含断点重传、数据校验与对账日志。</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pdetail__specs">
+        <h3 class="pdetail__heading" id="custom-specs">服务范围</h3>
+        <div class="pdetail__tables pdetail__tables--single">
+          <table class="pdetail__table" aria-labelledby="custom-specs">
+            <tbody>
+              <tr><th scope="row">服务内容</th><td>需求梳理、方案设计、软件开发、现场联调、培训交付、运维支持</td></tr>
+              <tr><th scope="row">交付物</th><td>可运行系统、部署文档、点位表、接口文档、运维手册、培训记录</td></tr>
+              <tr><th scope="row">典型周期</th><td>标准配电监控 4–8 周；含定制模块的项目 8–16 周</td></tr>
+              <tr><th scope="row">协作方式</th><td>驻场勘查 + 远程开发 + 关键节点现场联调</td></tr>
+              <tr><th scope="row">质保与运维</th><td>交付后质保期内的缺陷修复，以及可选的年度运维服务</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section section--tight section--alt">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2><span>不确定该选哪一套？</span><span>把现场情况说清楚就够了</span></h2>
+        <p>提供设备清单、一次系统图或既有后台截图，我们会给出产品组合建议与预算区间。</p>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a class="btn btn--primary" href="contact.html">获取选型建议
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="solutions.html">查看解决方案</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="catalog-detail" data-catalog-detail hidden></main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">
+          <img class="brand__logo brand__logo--footer" src="assets/img/logo.png" alt="汇能智能（温州）有限公司" width="180" height="40" loading="lazy" decoding="async">
+        </div>
+        <p class="footer-about">汇能智能（温州）有限公司<br>专注电气监控后台开发、电力数据采集与能源管理平台建设，为配电、光伏、园区与储能场景提供从方案到运维的一体化服务。</p>
+      </div>
+      <div class="footer-col">
+        <h5>产品</h5>
+        <ul>
+          <li><a href="products.html#scada">电气监控后台</a></li>
+          <li><a href="products.html#gateway">数据采集网关</a></li>
+          <li><a href="products.html#ems">系统总成</a></li>
+          <li><a href="products.html#custom">定制开发服务</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>方案</h5>
+        <ul>
+          <li><a href="solutions.html#power">智能配电房</a></li>
+          <li><a href="solutions.html#pv">光伏电站监控</a></li>
+          <li><a href="solutions.html#park">园区综合能源</a></li>
+          <li><a href="solutions.html#storage">储能电站监控</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>联系</h5>
+        <ul>
+          <li><a href="contact.html">需求沟通</a></li>
+          <li><a href="tel:15068293394">15068293394</a></li>
+          <li><a href="mailto:inifo@huinengkj.com">inifo@huinengkj.com</a></li>
+          <li><a href="about.html">关于我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <span>© 2026 汇能智能（温州）有限公司 · 保留所有权利</span>
+        <a class="beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026111753号-2</a>
+        <a class="beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=33038202005207" target="_blank" rel="noopener noreferrer"><img src="assets/img/gongan.png" width="14" height="14" alt="">浙公网安备33038202005207号</a>
+      </div>
+      <span>电气监控后台开发 · 工业软件与系统集成</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="返回顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/catalog.js"></script>
+</body>
+</html>

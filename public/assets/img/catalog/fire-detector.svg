@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">电气火灾监控探测器</title>
+  <desc id="desc">导轨探测器接收剩余电流互感器信号。图示主机屏幕、运行和告警状态、端子与旁侧穿芯互感器。</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f2f8ff"/><stop offset=".58" stop-color="#f9fcfe"/><stop offset="1" stop-color="#edf6f8"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e5eff8"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#edf5fc"/><stop offset="1" stop-color="#b8d2e6"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e5f5f7"/><stop offset="1" stop-color="#c6e4eb"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#769ab9" stop-opacity=".31"/><stop offset="1" stop-color="#769ab9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gridMaskFill" cx=".52" cy=".46" r=".66">
+      <stop offset=".18" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridMask"><rect width="640" height="420" fill="url(#gridMaskFill)"/></mask>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0v25" fill="none" stroke="#c7dcee" stroke-width=".72"/>
+    </pattern>
+    <pattern id="vents" width="7" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3.2" cy="2.8" r="1.36" fill="#829db4"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="420" fill="url(#surface)"/>
+  <rect width="640" height="420" fill="url(#grid)" opacity=".83" mask="url(#gridMask)"/>
+  <path d="M28 46v-18h18m548 0h18v18m0 328v18h-18m-548 0H28v-18" stroke="#b9ccdf" stroke-width="1" fill="none"/>
+  <g font-family="Microsoft YaHei UI, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="330" cy="343" rx="222" ry="32" fill="url(#shadow)"/><path d="M102 289h237l23-18h-237z" fill="#d9e8f4" stroke="#9db8d0" stroke-width="1.1" /><path d="M102 289h237v12H102z" fill="url(#panel)" stroke="#9db8d0" stroke-width="1.1" /><path d="M280 244c80 4 52 104 141 91 28-4 43-30 62-48" fill="none" stroke="#228f93" stroke-width="3" /><path d="M117 116l24 -18h169l-24 18z" fill="url(#ceramic)" stroke="#779bb8" stroke-width="1.4" /><path d="M286 116l24 -18v174l-24 18z" fill="#d9e8f4" stroke="#779bb8" stroke-width="1.4" /><rect x="118" y="116" width="169" height="174" rx="5" fill="url(#ceramic)" stroke="#779bb8" stroke-width="1.6"/><rect x="127" y="125" width="150" height="30" rx="3" fill="#eff6fb" stroke="#9db8d0" stroke-width="1.25"/><text x="138" y="145" font-size="13" font-weight="700" text-anchor="start" fill="#375671">电气火灾监测</text><rect x="136" y="165" width="131" height="56" rx="4" fill="url(#glass)" stroke="#779bb8" stroke-width="1.25"/><text x="145" y="183" font-size="12" font-weight="650" text-anchor="start" fill="#234762">剩余电流</text><path d="M146 203h18l7-8 8 14 10-15 7 9h59" fill="none" stroke="#228f93" stroke-width="1.5" /><circle cx="145" cy="237" r="3" fill="#228f93" stroke="none" stroke-width="1"/><text x="154" y="241" font-size="9" font-weight="500" text-anchor="start" fill="#375671">运行</text><circle cx="193" cy="237" r="3" fill="#c98d51" stroke="none" stroke-width="1"/><text x="202" y="241" font-size="9" font-weight="500" text-anchor="start" fill="#375671">告警</text><rect x="135" y="258" width="136" height="21" rx="2" fill="#d9e8f4" stroke="#779bb8" stroke-width="1.25"/><circle cx="144" cy="268" r="3" fill="#fbfdff" stroke="#779bb8" stroke-width="0.85"/><path d="M142.3 268h3.4" fill="none" stroke="#779bb8" stroke-width="0.8" /><circle cx="160" cy="268" r="3" fill="#fbfdff" stroke="#779bb8" stroke-width="0.85"/><path d="M158.3 268h3.4" fill="none" stroke="#779bb8" stroke-width="0.8" /><circle cx="176" cy="268" r="3" fill="#fbfdff" stroke="#779bb8" stroke-width="0.85"/><path d="M174.3 268h3.4" fill="none" stroke="#779bb8" stroke-width="0.8" /><circle cx="192" cy="268" r="3" fill="#fbfdff" stroke="#779bb8" stroke-width="0.85"/><path d="M190.3 268h3.4" fill="none" stroke="#779bb8" stroke-width="0.8" /><circle cx="208" cy="268" r="3" fill="#fbfdff" stroke="#779bb8" stroke-width="0.85"/><path d="M206.3 268h3.4" fill="none" stroke="#779bb8" stroke-width="0.8" /><circle cx="224" cy="268" r="3" fill="#fbfdff" stroke="#779bb8" stroke-width="0.85"/><path d="M222.3 268h3.4" fill="none" stroke="#779bb8" stroke-width="0.8" /><circle cx="240" cy="268" r="3" fill="#fbfdff" stroke="#779bb8" stroke-width="0.85"/><path d="M238.3 268h3.4" fill="none" stroke="#779bb8" stroke-width="0.8" /><circle cx="256" cy="268" r="3" fill="#fbfdff" stroke="#779bb8" stroke-width="0.85"/><path d="M254.3 268h3.4" fill="none" stroke="#779bb8" stroke-width="0.8" /><path d="M420 98a87 87 0 1 1-36 157a87 87 0 0 1 36-157zM447 137a45 45 0 1 0 43 63a45 45 0 0 0-43-63z" fill="url(#panel)" stroke="#779bb8" stroke-width="1.65" fill-rule="evenodd"/><path d="M418 105a84 84 0 1 1-36 157a84 84 0 0 1 36-157zM446 141a45 45 0 1 0 43 63a45 45 0 0 0-43-63z" fill="url(#ceramic)" stroke="#779bb8" stroke-width="1.5" fill-rule="evenodd"/><path d="M445 226c8-31 19-43 24-69l7-24m-43 91c8-34 12-51 25-74" fill="none" stroke="#769fb8" stroke-width="6" /><path d="M395 121l22 31m69 75 34 25" fill="none" stroke="#9db8d0" stroke-width="1.1" /><rect x="482" y="240" width="32" height="24" rx="3" fill="#eff6fb" stroke="#779bb8" stroke-width="1.25"/><path d="M491 264v20m13-20v14" fill="none" stroke="#779bb8" stroke-width="2" /><path d="M185 132V76h-58" fill="none" stroke="#417bad" stroke-width="1.04" /><text x="125" y="68" font-size="15" font-weight="600" text-anchor="start" fill="#375671">探测器</text><path d="M484 124l35-48h40" fill="none" stroke="#417bad" stroke-width="1.04" /><text x="559" y="68" font-size="15" font-weight="600" text-anchor="end" fill="#375671">剩余电流互感器</text>
+  </g>
+</svg>

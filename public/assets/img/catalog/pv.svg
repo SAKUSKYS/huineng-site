@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="600" viewBox="0 0 760 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="汇能光伏电站监控示意，展示光伏阵列、逆变并网和日间发电曲线">
+  <defs>
+    <linearGradient id="solar-bg" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#08131f"/>
+      <stop offset="1" stop-color="#0e2538"/>
+    </linearGradient>
+    <radialGradient id="solar-glow" cx="32%" cy="44%" r="66%">
+      <stop stop-color="#1b73e0" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#1b73e0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="solar-module-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#377ce5"/>
+      <stop offset=".54" stop-color="#2158bb"/>
+      <stop offset="1" stop-color="#16397d"/>
+    </linearGradient>
+    <linearGradient id="solar-plot-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#3ddcff" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#1685d4" stop-opacity=".025"/>
+    </linearGradient>
+    <pattern id="solar-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#18374f" stroke-width=".7"/>
+    </pattern>
+    <g id="solar-module" stroke-linejoin="round">
+      <path d="M3 46h82l17-44v4L86 50H3z" fill="#122749" stroke="#3b6bb3"/>
+      <path d="M15 47v7m56-7v7" fill="none" stroke="#4074a8" stroke-width="2" stroke-linecap="round"/>
+      <path d="M0 45 17 1h86L86 45z" fill="url(#solar-module-fill)" stroke="#86baff" stroke-width="1.35"/>
+      <path d="M22 45 39 1m5 44L61 1m5 44L83 1M6 30h86M12 15h86" fill="none" stroke="#a1c8ff" stroke-opacity=".69" stroke-width=".9"/>
+      <path d="M2.5 42h82l15-39" fill="none" stroke="#75a3eb" stroke-opacity=".65"/>
+      <path d="M19 3.2h81" fill="none" stroke="#c4deff" stroke-opacity=".55"/>
+    </g>
+  </defs>
+
+  <rect width="760" height="600" rx="14" fill="url(#solar-bg)"/>
+  <rect width="760" height="600" rx="14" fill="url(#solar-grid)" opacity=".52"/>
+  <rect width="760" height="600" rx="14" fill="url(#solar-glow)"/>
+  <rect x=".5" y=".5" width="759" height="599" rx="13.5" fill="none" stroke="#1b425c"/>
+
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif">
+    <!-- Station header -->
+    <path d="M0 50h760" stroke="#173c54"/>
+    <circle cx="25" cy="25" r="4" fill="#2b4f68"/>
+    <circle cx="40" cy="25" r="4" fill="#2b4f68"/>
+    <circle cx="55" cy="25" r="4" fill="#2b4f68"/>
+    <path d="M73 15v20" stroke="#284e68"/>
+    <text x="88" y="30" font-size="16" font-weight="650" fill="#e5f3fc">光伏电站监控</text>
+    <text x="208" y="29" font-size="11" fill="#84abc8">汇能智能</text>
+    <text x="557" y="29" text-anchor="end" font-size="10" fill="#84abc8">界面示意</text>
+    <rect x="574" y="14" width="90" height="23" rx="11.5" fill="#0d302d" stroke="#277661"/>
+    <circle cx="587" cy="25.5" r="3" fill="#36dfa6"/>
+    <text x="598" y="29.5" font-size="11" fill="#a0edce">并网运行</text>
+    <text x="735" y="30" text-anchor="end" font-size="12" fill="#9abcd4" font-family="Consolas, monospace">14:30</text>
+
+    <!-- Key operating metrics -->
+    <g stroke="#1c415b" fill="#0c2235">
+      <rect x="26.5" y="64.5" width="225" height="78" rx="7"/>
+      <rect x="267.5" y="64.5" width="225" height="78" rx="7"/>
+      <rect x="508.5" y="64.5" width="225" height="78" rx="7"/>
+    </g>
+    <path d="M28 81v44m241-44v44m241-44v44" fill="none" stroke="#4d9cf5" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round"/>
+    <g font-size="12" fill="#9dbcd5">
+      <text x="44" y="89">装机容量</text>
+      <text x="285" y="89">实时发电功率</text>
+      <text x="526" y="89">今日累计发电量</text>
+    </g>
+    <g font-family="Consolas, monospace" font-size="27" font-weight="600" fill="#e8f5ff">
+      <text x="44" y="124">1.20<tspan font-size="13" font-weight="400" fill="#a8cbe5"> MWp</tspan></text>
+      <text x="285" y="124" fill="#7be8fb">762<tspan font-size="13" font-weight="400" fill="#a8cbe5"> kW</tspan></text>
+      <text x="526" y="124">5.44<tspan font-size="13" font-weight="400" fill="#a8cbe5"> MWh</tspan></text>
+    </g>
+
+    <!-- Photovoltaic array, inverter bank, and point of connection -->
+    <rect x="26.5" y="158.5" width="707" height="246" rx="8" fill="#0a1e2e" fill-opacity=".65" stroke="#1b415b"/>
+    <text x="43" y="183" font-size="13" font-weight="650" fill="#b8e3fe">光伏发电与并网</text>
+    <path d="M43 193h674" stroke="#14394f"/>
+
+    <path d="M49 347h338l23-21M71 350l15-14m54 14 15-14m54 14 15-14m54 14 15-14m54 14 15-14" fill="none" stroke="#265273" stroke-opacity=".58"/>
+    <g transform="translate(59 219)">
+      <use href="#solar-module"/>
+      <use href="#solar-module" x="108"/>
+      <use href="#solar-module" x="216"/>
+      <use href="#solar-module" x="9" y="63"/>
+      <use href="#solar-module" x="117" y="63"/>
+      <use href="#solar-module" x="225" y="63"/>
+    </g>
+    <path d="M377 214v-7m0 30v-7m-8-1-4 4m24-24-4 4m-20 0-4-4m32 24-4-4m-23-8h-6m33 0h-6" fill="none" stroke="#ffc879" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="377" cy="222" r="6" fill="#ffc879" fill-opacity=".12" stroke="#ffc879" stroke-width="1.2"/>
+
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M395 271h51m112 0h48" stroke="#1684b8" stroke-opacity=".34" stroke-width="6"/>
+      <path d="M395 271h51m112 0h48m-166-4 6 4-6 4m160-8 6 4-6 4" stroke="#57d9f6" stroke-width="1.7"/>
+    </g>
+    <text x="420" y="258" text-anchor="middle" font-size="10" fill="#a2c8e1">直流</text>
+    <text x="582" y="258" text-anchor="middle" font-size="10" fill="#a2c8e1">交流</text>
+
+    <rect x="455.5" y="229.5" width="96" height="83" rx="7" fill="#102e44" stroke="#4a92b5" stroke-width="1.2"/>
+    <path d="M466 242h75m-75 60h75" stroke="#234e68"/>
+    <rect x="470.5" y="250.5" width="66" height="33" rx="4" fill="#0a1e31" stroke="#326480"/>
+    <path d="M477 267h14m-13-5h5m2 0h5m7-8v25m7-12c2.5 0 3.5-7 6-7s3.5 14 6 14 3.5-14 6-14 3.5 7 6 7" fill="none" stroke="#67dcfc" stroke-width="1.65" stroke-linecap="round"/>
+    <circle cx="474" cy="294" r="2.3" fill="#36dfa6"/>
+    <path d="M484 294h14m26 0h10" stroke="#5d92af" stroke-width="1.2" stroke-linecap="round"/>
+
+    <rect x="620.5" y="229.5" width="92" height="83" rx="7" fill="#102b3e" stroke="#376d8c" stroke-width="1.2"/>
+    <g fill="none" stroke="#7bcbf0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M646 297l12-49 9-9 9 9 12 49m-41-43h40m-45 14h50m-44-14v5m38-5v5m-43 9v5m48-5v5m-34-23 22 41m-2-41-23 41m-5 6h40"/>
+    </g>
+
+    <g text-anchor="middle" font-weight="600" font-size="14" fill="#dbedfb">
+      <text x="222" y="369">光伏组件阵列</text>
+      <text x="504" y="369">组串式逆变器</text>
+      <text x="667" y="369">公共电网</text>
+    </g>
+    <g text-anchor="middle" font-size="10.5" fill="#8fb4d0">
+      <text x="222" y="387">直流侧 · 1.20 MWp</text>
+      <text x="504" y="387">设备在线 6 / 6</text>
+      <text x="667" y="387">10 kV 并网点</text>
+    </g>
+
+    <!-- Daytime generation and the afternoon projection -->
+    <rect x="26.5" y="419.5" width="707" height="154" rx="8" fill="#0a2031" stroke="#1b415b"/>
+    <text x="43" y="445" font-size="13" font-weight="650" fill="#b8e3fe">日间发电功率 · kW</text>
+    <path d="M552 441h20" stroke="#5ae2ff" stroke-width="2.3" stroke-linecap="round"/>
+    <text x="579" y="445" font-size="10.5" fill="#9fbfd6">实测</text>
+    <path d="M627 441h20" stroke="#7fa8f6" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
+    <text x="654" y="445" font-size="10.5" fill="#9fbfd6">预测</text>
+    <g stroke="#20455e" stroke-width=".8" fill="none">
+      <path d="M78 463h618m-618 18h618m-618 18h618m-618 18h618m-618 18h618"/>
+      <path d="M78 463v72m154-72v72m155-72v72m154-72v72m155-72v72" opacity=".57"/>
+    </g>
+    <g font-family="Consolas, monospace" font-size="10.5" fill="#8ab1ca" text-anchor="end">
+      <text x="70" y="467">1,000</text>
+      <text x="70" y="485">750</text>
+      <text x="70" y="503">500</text>
+      <text x="70" y="521">250</text>
+      <text x="70" y="539">0</text>
+    </g>
+    <g font-family="Consolas, monospace" font-size="10.5" fill="#8ab1ca" text-anchor="middle">
+      <text x="78" y="555">06:00</text>
+      <text x="232" y="555">09:00</text>
+      <text x="387" y="555">12:00</text>
+      <text x="541" y="555">15:00</text>
+      <text x="696" y="555">18:00</text>
+    </g>
+    <path d="M78 535C114 535 135 531 160 521S210 500 233 488C258 475 269 481 287 474S332 469 357 468C372 468 386 466 402 466C420 466 438 472 453 473S492 475 515 480V535Z" fill="url(#solar-plot-fill)"/>
+    <path d="M78 535C114 535 135 531 160 521S210 500 233 488C258 475 269 481 287 474S332 469 357 468C372 468 386 466 402 466C420 466 438 472 453 473S492 475 515 480" fill="none" stroke="#56e0fd" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M515 480C545 487 572 497 597 509S650 533 696 535" fill="none" stroke="#86aef7" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <path d="M515 482v53" stroke="#5ae2ff" stroke-opacity=".54" stroke-width="1" stroke-dasharray="3 4"/>
+    <circle cx="515" cy="480" r="7" fill="#56e0fd" opacity=".20"/>
+    <circle cx="515" cy="480" r="3.3" fill="#9af0ff"/>
+
+  </g>
+</svg>

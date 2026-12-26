@@ -1,0 +1,26 @@
+[Unit]
+Description=Huineng company website
+After=network.target
+
+[Service]
+Type=simple
+User=huineng-web
+Group=huineng-web
+WorkingDirectory=/opt/huineng-website
+ExecStart=/usr/bin/node /opt/huineng-website/server.mjs
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+Environment=PUBLIC_ORIGIN=https://www.huinengkj.com
+Environment=DATA_DIR=/var/lib/huineng-website
+StateDirectory=huineng-website
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

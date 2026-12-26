@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">HN-Cloud 运维云平台</title>
+  <desc id="desc">值守台展示多场站分布和在线情况，手机侧接收场站异常告警。地点与告警为界面示意。</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f2f8ff"/><stop offset=".58" stop-color="#f9fcfe"/><stop offset="1" stop-color="#edf6f8"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e5eff8"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#edf5fc"/><stop offset="1" stop-color="#b8d2e6"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e5f5f7"/><stop offset="1" stop-color="#c6e4eb"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#769ab9" stop-opacity=".31"/><stop offset="1" stop-color="#769ab9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gridMaskFill" cx=".52" cy=".46" r=".66">
+      <stop offset=".18" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridMask"><rect width="640" height="420" fill="url(#gridMaskFill)"/></mask>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0v25" fill="none" stroke="#c7dcee" stroke-width=".72"/>
+    </pattern>
+    <pattern id="vents" width="7" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3.2" cy="2.8" r="1.36" fill="#829db4"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="420" fill="url(#surface)"/>
+  <rect width="640" height="420" fill="url(#grid)" opacity=".83" mask="url(#gridMask)"/>
+  <path d="M28 46v-18h18m548 0h18v18m0 328v18h-18m-548 0H28v-18" stroke="#b9ccdf" stroke-width="1" fill="none"/>
+  <g font-family="Microsoft YaHei UI, Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="315" cy="377" rx="277" ry="28" fill="url(#shadow)"/><rect x="65" y="73" width="462" height="277" rx="13" fill="#b2c9de" stroke="none" stroke-width="1.25"/><rect x="59" y="66" width="462" height="277" rx="11" fill="#fbfdff" stroke="#7ea1bf" stroke-width="1.45"/><path d="M59 97h462" fill="none" stroke="#c1d4e5" stroke-width="1.05" /><rect x="60" y="67" width="460" height="29" rx="9" fill="#eff5fb" stroke="none" stroke-width="1.25"/><circle cx="73" cy="82" r="2.45" fill="#8db4d0" stroke="none" stroke-width="1"/><circle cx="84" cy="82" r="2.45" fill="#b3cadd" stroke="none" stroke-width="1"/><circle cx="95" cy="82" r="2.45" fill="#74b9bc" stroke="none" stroke-width="1"/><text x="112" y="87" font-size="14" font-weight="700" text-anchor="start" fill="#375671">HN-Cloud  多站运维</text><text x="508" y="87" font-size="11" font-weight="650" text-anchor="end" fill="#228f93">远程值守</text><rect x="76" y="114" width="112" height="208" rx="5" fill="#eff6fb" stroke="#d1e2ee" stroke-width="1.25"/><text x="89" y="137" font-size="13" font-weight="700" text-anchor="start" fill="#375671">接入场站</text><rect x="84" y="147" width="96" height="31" rx="3" fill="#fbfdff" stroke="#d8e6f1" stroke-width="0.8"/><circle cx="94" cy="162" r="3" fill="#228f93" stroke="none" stroke-width="1"/><text x="104" y="166" font-size="11" font-weight="600" text-anchor="start" fill="#375671">温州站</text><rect x="84" y="185" width="96" height="31" rx="3" fill="#fbfdff" stroke="#d8e6f1" stroke-width="0.8"/><circle cx="94" cy="200" r="3" fill="#228f93" stroke="none" stroke-width="1"/><text x="104" y="204" font-size="11" font-weight="600" text-anchor="start" fill="#375671">园区站</text><rect x="84" y="223" width="96" height="31" rx="3" fill="#fbfdff" stroke="#d8e6f1" stroke-width="0.8"/><circle cx="94" cy="238" r="3" fill="#c39353" stroke="none" stroke-width="1"/><text x="104" y="242" font-size="11" font-weight="600" text-anchor="start" fill="#375671">厂区站</text><rect x="84" y="261" width="96" height="31" rx="3" fill="#fbfdff" stroke="#d8e6f1" stroke-width="0.8"/><circle cx="94" cy="276" r="3" fill="#228f93" stroke="none" stroke-width="1"/><text x="104" y="280" font-size="11" font-weight="600" text-anchor="start" fill="#375671">储能站</text><rect x="200" y="114" width="303" height="208" rx="5" fill="#edf5fa" stroke="#d1e2ee" stroke-width="1.25"/><path d="M201 219c64-47 106 27 139 23s73-62 130-21l33 39v36c-66-50-90-23-124-15-62 15-90-37-119-21l-59 24z" fill="#daedf3" stroke="none" stroke-width="0" /><path d="M235 116l5 52 73 40 47-30 76 9 52-31m-286 73 47-11 64-10 36 47 73 32 29-60 34-24m-281 90 98-34 27-26 43-17m47-102-18 74 32 131" fill="none" stroke="#c2d8e8" stroke-width="2.2" /><path d="M216 199l49-64 48 3 34-13 27 62 78 18 25 78-65 28-46-28-71 14-72-36z" fill="none" stroke="#9cbfd8" stroke-width="1.15" stroke-dasharray="3 4"/><circle cx="252" cy="174" r="9" fill="#fbfdff" stroke="#228f93" stroke-width="1.6"/><circle cx="252" cy="174" r="3.5" fill="#228f93" stroke="none" stroke-width="1"/><text x="265" y="178" font-size="10" font-weight="650" text-anchor="start" fill="#375671">温州站</text><circle cx="317" cy="214" r="9" fill="#fbfdff" stroke="#228f93" stroke-width="1.6"/><circle cx="317" cy="214" r="3.5" fill="#228f93" stroke="none" stroke-width="1"/><text x="330" y="218" font-size="10" font-weight="650" text-anchor="start" fill="#375671">园区站</text><circle cx="374" cy="176" r="9" fill="#fbfdff" stroke="#c39353" stroke-width="1.6"/><circle cx="374" cy="176" r="3.5" fill="#c39353" stroke="none" stroke-width="1"/><text x="387" y="180" font-size="10" font-weight="650" text-anchor="start" fill="#375671">厂区站</text><circle cx="362" cy="269" r="9" fill="#fbfdff" stroke="#228f93" stroke-width="1.6"/><circle cx="362" cy="269" r="3.5" fill="#228f93" stroke="none" stroke-width="1"/><text x="375" y="273" font-size="10" font-weight="650" text-anchor="start" fill="#375671">储能站</text><rect x="445" y="149" width="104" height="204" rx="14" fill="url(#panel)" stroke="#779bb8" stroke-width="1.5"/><rect x="452" y="155" width="90" height="190" rx="10" fill="#fbfdff" stroke="#779bb8" stroke-width="1"/><path d="M478 163h38m-34 171h30" fill="none" stroke="#9db8d0" stroke-width="2" /><text x="461" y="184" font-size="12" font-weight="700" text-anchor="start" fill="#375671">移动告警</text><rect x="461" y="197" width="71" height="57" rx="5" fill="#fff5e9" stroke="#ead1b0" stroke-width="1"/><circle cx="470" cy="210" r="2.5" fill="#c58a45" stroke="none" stroke-width="1"/><text x="477" y="213" font-size="9" font-weight="700" text-anchor="start" fill="#8e6537">异常告警</text><text x="467" y="230" font-size="10" font-weight="650" text-anchor="start" fill="#375671">厂区站</text><text x="467" y="243" font-size="8" font-weight="500" text-anchor="start" fill="#375671">通信中断</text><rect x="461" y="265" width="71" height="31" rx="4" fill="#e1f3f2" stroke="#afcece" stroke-width="1.25"/><text x="497" y="285" font-size="9" font-weight="700" text-anchor="middle" fill="#228f93">查看事件</text>
+  </g>
+</svg>
