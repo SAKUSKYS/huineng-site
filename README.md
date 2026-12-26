@@ -1,8 +1,10 @@
 # 汇能智能独立官网
 
-**© 2026 SAKUSKY · 保留权利**　[许可范围](LICENSE) · [非商业条款](LICENSES/HSL-NC-1.0.md) · [商业条款](LICENSES/HSL-Commercial-1.0.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+项目协作　[SAKUSKY](https://github.com/SAKUSKYS) · [lidankkk](https://github.com/lidankkk)
 
-协作限于已授权的项目任务。非商业使用须有明确的版本声明，商业使用须另行书面授权。
+**© 2026 SAKUSKY · 非商业许可**　[许可范围](LICENSE) · [非商业条款](LICENSES/HSL-NC-1.0.md) · [商业条款](LICENSES/HSL-Commercial-1.0.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+
+自有代码及资料按 HSL-NC 1.0 授权个人学习、非商业研究和本地修改。商业使用、对外分发及生产部署须另行取得授权。第三方内容适用原许可。
 
 独立运行所需的是带内置 SQLite 的 Node.js 24 或更新版本。已在 Node.js 24 和 26 上测试。无需 npm 安装、编译、Python、监控平台或外部数据库。首页、产品中心、解决方案、关于我们、联系我们均包含在项目内。
 
