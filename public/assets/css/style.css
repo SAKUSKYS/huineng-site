@@ -1632,6 +1632,15 @@ body > :is(.hero,.page-hero),.page--enter > :not(.site-header,.to-top){
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
 
+/* 三族品类数不同，完整列表按列分配余量。筛选后保留紧凑的行高。 */
+.mx-grid:not(:has(.mx-item[hidden])) .mx-fam__list {
+  display: grid;
+}
+
+.mx-grid:not(:has(.mx-item[hidden])) .mx-item__link {
+  height: 100%;
+}
+
 .product-matrix .mx-item[data-catalog-product] {
   padding: 0;
 }

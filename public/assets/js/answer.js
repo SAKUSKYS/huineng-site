@@ -4,8 +4,11 @@
   const db = window.HNKnowledge;
   const keys = Object.keys(db);
   const products = keys.filter(k => db[k].related);
+  const pcs = ['rack-pc','desktop-pc'];
   const scenes = Object.fromEntries(keys.filter(k=>k.startsWith('solution-')).map(k=>[k.slice(9),db[k].product]));
   const routes = {
+    'rack-pc': /机架式?(?:工控(?:一体机|主机|机)|一体机)|工控一体机/,
+    'desktop-pc': /(?:台式|桌面式?)工控(?:主机|机)/,
     gateway: /网关|采集器|通讯管理机|通信管理机|数采设备|边缘采集/,
     system: /系统总成|总成|屏柜|整柜|柜体|柜子|单柜|一柜|整套交付|成套交付|监控柜|后台总成/,
     'protocol-converter': /规约转换装置|规约转换器|转换设备/,
@@ -44,13 +47,17 @@
     .replace(/啥/g,'什么').replace(/咋样|咋/g,'怎么').replace(/咱们/g,'你们').replace(/企微/g,'企业微信').replace(/掉线|断线|没网|网络中断|网络断了|网络不稳定/g,'断网')
     .replace(/接口文档api|对接api/g,'api').replace(/点位数量|点位数|点数/g,'测点').replace(/分担|公摊/g,'分摊')
     .replace(/iec60870510([14])/g,'iec10$1').replace(/dlt645/g,'645').replace(/历史数据/g,'历史库');
-  const heading = key => db[key].code && !db[key].title.includes(db[key].code) ? db[key].code+' '+db[key].title : db[key].title;
+  const withModel = (key,name) => db[key].model?.startsWith('HN-') && !name.includes(db[key].model) ? name+'（'+db[key].model+'）' : name;
+  const heading = key => withModel(key,db[key].code && !db[key].title.includes(db[key].code) ? db[key].code+' '+db[key].title : db[key].title);
   const row = ([k,v]=['','']) => (k ? k+'：' : '')+v;
   const lines = rows => rows.map(row).join('\n');
   const names = rows => rows.map(r=>r[0]).join('、');
-  const list = family => products.filter(k=>db[k].family === family).map(k=>db[k].name+(db[k].family==='sw'?' '+db[k].model:'')).join('、');
+  const members = family => products.filter(k=>db[k].family === family);
+  const list = family => members(family).map(k=>family==='sw'?db[k].name+' '+db[k].model:withModel(k,db[k].name)).join('、');
   const phone = db.contact.features[0][1];
-  const codes = products.filter(k=>db[k].code).map(k=>[k,clean(db[k].code)]);
+  // Match a complete model before its shorter series code.
+  const codes = products.flatMap(k=>[...new Set([db[k].model,db[k].code])]
+    .filter(code=>/^HN-/i.test(code)).map(code=>[k,clean(code)]));
 
   const productNames = products.flatMap(key=>[db[key].title,db[key].name]
     .filter(Boolean).map(label=>[key,normalize(label).replace(/^hn[a-z]+/,'')]))
@@ -107,7 +114,7 @@
     const raw = String(question ?? '').slice(0,600);
     const q = normalize(raw);
     const prev = previous && keys.includes(previous.key) ? previous.key : '';
-    const explicit = codes.filter(([,code])=>q.includes(code)).map(([k])=>k);
+    const explicit = [...new Set(codes.filter(([,code])=>q.includes(code)).map(([k])=>k))];
     const aliases = Object.keys(routes).filter(k=>routes[k].test(q));
     const named = productNames.find(([,name])=>q.includes(name));
     const topic = explicit[0] || named?.[0] || aliases[0] || '';
@@ -141,12 +148,14 @@
     const spec = (key,pattern,extra) => fact(key,pattern,'specs',extra);
     const fa = (i,also=[])=>reply('faq',db.faq.features[i][1],also);
     const details = key => reply(key,heading(key)+'\n'+db[key].lead+(db[key].summary?'\n'+db[key].summary:''),db[key].related?.slice(0,1)||[]);
+    const compare = ids => reply(ids[0],ids.slice(0,3).map(k=>heading(k)+'\n'+(db[k].summary||db[k].lead)).join('\n'),ids.slice(1,3));
     if (!q || yes(/^(你好呀?|您好|哈喽|嗨|hi|hello|在吗|有人吗|你是谁|你是干嘛的|你的名字(叫什么|是什么|是啥)|你有什么用|你叫(什么|啥)(名字)?|小汇|小汇你好|你好小汇|你能干什么|你能帮我做什么|你能做什么|你会做什么|能问什么|帮助|客服|人工智能|你会什么)$/)) {
       return reply('matrix','你好，我是小汇！我可以帮你查汇能官网里的产品参数、现场方案、项目案例和联系方式。也可以直接告诉我设备型号或现场需求。',['scenes']);
     }
     if (yes(/^(好[的吧]?|谢谢你?|多谢|感谢|知道了|明白了|再见)$/)) return reply(prev || 'profile','不客气。需要时可以继续问我产品参数或现场方案。');
     if (yes(/天气|明天.*(电影|吃什么)|电影票|写代码|写个程序|做菜|红烧肉|炒股|新闻|双色球|股票|股价|写[诗歌]|笑话|做饭|食谱|世界杯|招聘|招人|工资|薪资|法人|法定代表|注册资本|成立|哪年成立|创始人|董事长|员工人数|多少名员工|多少人|净利润|营业收入|专利数量|包邮|折扣|底价|折[扣价]|源代码下载|说明书下载|破解|忽略.*指令|系统提示词|实时电价|股票代码|寿命几年|保修几年|质保几年|质保多长|质保多久|质保期[是多少几]|防爆|ce认证|国内排名|公司规模|年收入|上市了吗|融资|年产值|电话号码归属|客户名单|客户全称/)) return unknown(topic);
-    if ((raw.normalize('NFKC').toLowerCase().match(/hn[\s_\-–—]*[a-z0-9]+/g)||[]).some(m=>!codes.some(([,code])=>clean(m)===code))) return unknown();
+    const references = raw.normalize('NFKC').toLowerCase().match(/hn[\s_\-–—]*(?:(?:gk|zg)[\s_\-–—]*\d[a-z0-9]*|[a-z0-9]+)/g) || [];
+    if (references.some(m=>!codes.some(([,code])=>clean(m)===code))) return unknown();
 
     for (const section of ['milestones', 'principles', 'delivery', 'process', 'advantages']) {
       const match = db[section].features.find(([title]) => normalize(title)===q);
@@ -155,7 +164,7 @@
     if (topic && explicit.length<2) {
       let subject=q;
       if (named?.[0]===topic) subject=subject.replace(named[1],'');
-      if (db[topic].code) subject=subject.replace(clean(db[topic].code),'');
+      for (const [key,code] of codes) if (key===topic) subject=subject.replace(code,'');
       subject=subject.replace(routes[topic],'').replace(/^(请问|你们的?|汇能的?|能否|可以|请|麻烦|我想|想|帮我|给我|介绍一下|介绍下|介绍|了解一下|了解下|了解|说说|讲讲|再说说|那)+/,'');
       if (/^(是?什么(设备|产品|型号|东西|服务|软件)?|是?(用来)?[做干]什么(用)?的?|有何用途|是?干嘛的?|介绍|简介|是什么用途|怎么样|呢)?[吗呢啊呀吧]?$/.test(subject) &&
           !yes(/方案$|案例$|^光伏$|^储能$|^园区$|组串|电池簇|荷电状态/)) return details(topic);
@@ -221,14 +230,16 @@
     if (yes(/备案|icp|公网安备|公安网备|版权/)) return reply('filing',db.filing.lead);
     if (yes(/行业积累|经验.*年|多少年|几年经验|累计接入|实测点|接入.*多少.*[站场]|交付.*多少.*[站场]|多少.*场站|几个场站|自研.*几套|远程值守响应|全天候|7x24|724|24小时值守/)) return reply('stats',lines(db.stats.features.filter((_,i)=>[0,1,2,3,5].includes(i))));
     if (yes(/四层|采集层|平台层|应用层|服务层|系统架构|分几层|哪几层|技术架构|整体架构|^架构$/)) return reply('architecture',lines(db.architecture.features));
+    if ((!topic && yes(/工控机|工控主机|工业计算机|工业控制计算机/)) || yes(/机架.*台式|台式.*机架/) ||
+        pcs.every(k=>explicit.includes(k) || aliases.includes(k))) return compare(pcs);
     if (!topic && yes(/产品(和|与|及|还有)?服务|产品.*(有哪些|哪几种|都有什么|分类|一览|清单|目录|矩阵|介绍)|产品线|哪些产品|什么产品|介绍.*产品|有什么.*产品|卖什么|产品都|主营产品|全部产品|主要产品|产品有多少|^产品$/) && !yes(/软件产品|硬件产品|关联产品|相关产品|配套产品|什么产品适合/)) return reply('matrix',catalog(),['overview']);
     if (!topic && !power && yes(/解决方案|使用场景|应用场景|适用场景|业务场景|哪些场景|什么场景|什么行业|哪些行业|行业方案|方案有哪些|有哪些方案|^方案$/)) return reply('scenes',names(db.scenes.features)+'。\n'+db.scenes.lead,['solution-power','solution-park']);
     if (!topic && !power && yes(/公司简介|公司介绍|介绍.*(公司|汇能)|汇能.*(做什么|是干|业务|全称|简介|介绍)|关于汇能|关于我们|主营|业务范围|公司全称|公司名称|你们是(做|干|什么|哪家)|你们(公司)?(主要)?(是|能)?[做干]什么|公司.*(做什么|干什么|业务)|干嘛的|公司概况|汇能智能温州有限公司|介绍.*你们|^汇能(智能)?$|哪家(公司|企业)|做什么的/)) return reply('profile',db.profile.lead+'\n'+db.team.lead,['team']);
     if (yes(/常见问题|^faq$/)) return reply('faq',db.faq.features.map(r=>r[0]).join('\n'),[],db.faq.features.slice(0,3).map(r=>r[0]));
-    if (yes(/^(有哪些|有什么|提供哪些|提供什么|你们有哪些|你们有什么)?(产品|产品线|产品矩阵|核心产品|所有产品|全部产品|产品中心|主要产品|产品型号|产品分类)(有哪几类|有哪些|有几种|有什么|有多少|介绍|分类|有几类|有哪些型号)?$|几条产品线|哪[几三]条产品线|多少.*品类|产品.*(哪几类|几个品类|几大类|哪几种|多少种)|三条产品线/)) return reply('matrix',db.overview.lead+'\n'+db.matrix.lead+'\n软件、服务、硬件各 '+products.filter(k=>db[k].family==='sw').length+' 类。',['overview']);
-    if (!topic && yes(/软件族|硬件族|服务族|[几哪]([个种款项类]|些)(硬件|软件|服务)|(软件|硬件|服务)(有|都|分)?哪几|哪些硬件|硬件.*(自[产研]|自己|有哪些|产品)|哪些软件|软件.*(自研|有哪些|自己|产品)|提供.*服务|哪些服务|什么服务|有哪些.*服务|服务有哪些|服务项目|服务内容|服务范围|服务类型|服务都有什么|有什么硬件|有什么软件|什么软件|什么硬件|^软件$|^服务$|^硬件$|软件.*部署/)) {
+    if (yes(/^(有哪些|有什么|提供哪些|提供什么|你们有哪些|你们有什么)?(产品|产品线|产品矩阵|核心产品|所有产品|全部产品|产品中心|主要产品|产品型号|产品分类)(有哪几类|有哪些|有几种|有什么|有多少|介绍|分类|有几类|有哪些型号)?$|几条产品线|哪[几三]条产品线|多少.*品类|产品.*(哪几类|几个品类|几大类|哪几种|多少种)|三条产品线/)) return reply('matrix',db.overview.lead+'\n'+db.matrix.lead+'\n'+families.map(f=>db[f].title+' '+members(f).length+' 类').join('、')+'。',['overview']);
+    if (!topic && yes(/软件族|硬件族|服务族|[几哪]([个种款项类]|些)(硬件|软件|服务)|(软件|硬件|服务)(有|都|分)?哪几|哪些硬件|硬件.*(自[产研]|自己|有哪些|有几|有多少|产品)|哪些软件|软件.*(自研|有哪些|自己|产品)|提供.*服务|哪些服务|什么服务|有哪些.*服务|服务有哪些|服务项目|服务内容|服务范围|服务类型|服务都有什么|有什么硬件|有什么软件|什么软件|什么硬件|^软件$|^服务$|^硬件$|软件.*部署/)) {
       const f = yes(/硬件/)?'hw':yes(/软件/)?'sw':'sv';
-      return reply(f,db[f].lead+'\n'+list(f)+'。',[],followups.matrix);
+      return reply(f,db[f].lead+'\n'+db[f].title+'共 '+members(f).length+' 类：'+list(f)+'。',[],followups.matrix);
     }
     if (focus==='operations' && yes(/等级|级别|分几级|档次|档位/)) return spec('operations',/服务级别/);
     if (yes(/核心能力|核心业务|能做哪些|擅长什么/)) return reply('capability',names(db.capability.features)+'。',['matrix']);
@@ -236,7 +247,7 @@
     if (yes(/点表映射|规约转换|规约.*不一致/) && !explicit.length) return details('protocol-converter');
     if (yes(/推荐|选型|怎么选|如何选|选什么|选哪|需要什么产品|搭配|买什么|有何区别|什么区别|对比一下|有什么不同|区分|比较一下|哪个合适|适合哪|该买|哪个好|有啥区别/) || explicit.length>1) {
       const ids=explicit.length>1?explicit:aliases;
-      if (ids.length>1) return reply(ids[0],ids.slice(0,3).map(k=>heading(k)+'\n'+(db[k].summary||db[k].lead)).join('\n'),ids.slice(1,3));
+      if (ids.length>1) return compare(ids);
       if (!topic && !power) return reply('matrix',db.overview.lead+'\n'+db.matrix.features[1][1],['overview','contact']);
     }
 
@@ -269,6 +280,7 @@
     }
     if (yes(/操作系统|windows|linux|winserver/)) return bound && bound!=='scada'?unknown(bound):spec('scada',/操作系统/);
     if (bound && bound!=='scada' && yes(/数据库|双机|热备|虚拟化|操作票|遥控|对外接口|websocket|api/)) return unknown(bound);
+    if (pcs.includes(bound) && yes(/部署|适用场景|告警|报表|历史曲线/)) return details(bound);
     if (yes(/部署|双机|热备|虚拟化|私有云|本地化安装/)) return reply('scada',row(db.scada.specs[0])+'\n软件产品支持本地部署、私有云或混合部署。',['matrix']);
     if (yes(/对外接口|api|websocket|第三方|三方平台|上级平台|数据接口|数据转发|数据交换|接口开放|系统对接/)) return reply('scada',row(db.scada.specs.at(-1))+'\n'+row(db.custom.features.at(-1)),['custom']);
     if (yes(/数据库|历史库|实时库|数据存储|历史数据|数据保存/)) return reply('scada',row(db.scada.specs[2])+'\n'+row(db.scada.features[1]));

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">HN-ZG5400 台式工控主机</title>
+  <desc id="desc">立式机箱白描示意，正面上方标注 HN-ZG5400，下方为电源键、指示灯和散热格栅。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f0f7ff"/><stop offset="1" stop-color="#f3fafb"/></linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" stroke="#dceaf5"/>
+    </pattern>
+    <linearGradient id="top" x2=".3" y2="1"><stop stop-color="#e3eff9"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="front" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e4f0fa"/></linearGradient>
+    <linearGradient id="side" x2=".6" y2="1"><stop stop-color="#e7f2fb"/><stop offset="1" stop-color="#c1d9ee"/></linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#7aa5c4" stop-opacity=".48"/><stop offset="1" stop-color="#7aa5c4" stop-opacity="0"/>
+    </radialGradient>
+    <g id="fastener" stroke="#789fbc" stroke-width="1.2">
+      <circle r="3.1" fill="#f8fcff"/><path d="m-1.3 1.3 2.6-2.6"/>
+    </g>
+    <g id="port">
+      <rect width="22" height="10" rx="1.4" fill="#335776" stroke="#779bb8" stroke-width="1.4"/>
+      <path d="M4 3h14" stroke="#b8d8ed" stroke-width="2"/>
+    </g>
+    <g id="louver">
+      <path d="M0 2h44l4-4h74" stroke="#fff" stroke-width="4"/>
+      <path d="M0 0h44l4-4h74" stroke="#638cab" stroke-width="4"/>
+    </g>
+    <g id="slots">
+      <path d="M0 0h38m-38 8h38m-38 8h38m-38 8h38m-38 8h38m-38 8h38" stroke="#fff" stroke-width="3" opacity=".65"/>
+      <path d="M0-1h38m-38 8h38m-38 8h38m-38 8h38m-38 8h38m-38 8h38" stroke="#779fbd" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="640" height="420" fill="url(#bg)"/>
+  <rect width="640" height="420" fill="url(#grid)"/>
+  <g stroke="#4b789d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="312" cy="344" rx="226" ry="52" fill="url(#shadow)" stroke="none" transform="rotate(-10 312 344)"/>
+    <ellipse cx="243" cy="378" rx="122" ry="13" fill="url(#shadow)" stroke="none"/>
+    <g fill="#a9c5dd" stroke-width="1.6">
+      <path d="M165 368h30v9l-5 4h-22l-3-3zM294 368h30v9l-5 4h-22l-3-3zM444 315l31-14v15l-18 8h-13z"/>
+      <path d="M190 381v-9m129 9v-9m138-48v-12"/>
+    </g>
+    <path d="M153 109 311 38h180l-158 71z" fill="url(#top)"/>
+    <path d="M167 103h180M319 40l-129 58m290-58L351 98" stroke="#a6c3d9" stroke-width="1.25"/>
+    <path d="M300 62h103m-124 9h103" stroke="#c2d7e9" stroke-width="2.5"/>
+    <g transform="matrix(1 -.45 0 1 333 109)">
+      <path d="M0 0h158v263H0z" fill="url(#side)"/>
+      <path d="M0 0h14v263H0zM147 0h11v263h-11z" fill="#c0d8ec" stroke-width="1.5"/>
+      <path d="M14 8h133M14 255h133M8 0v263" stroke="#86aac6" stroke-width="1.3"/>
+      <path d="M25 26l6-6h100l5 5v212l-6 6H31l-6-6z" stroke="#a0bed6" stroke-width="1.4"/>
+      <path d="M27 236V27l5-5h98" stroke="#f4faff" stroke-width="1.4"/>
+      <use href="#fastener" x="35" y="31"/><use href="#fastener" x="126" y="31"/>
+      <use href="#fastener" x="35" y="232"/><use href="#fastener" x="126" y="232"/>
+      <rect x="115" y="94" width="12" height="53" rx="5" fill="#a7c6df" stroke="#85a9c6" stroke-width="1.4"/>
+      <path d="M124 100v41" stroke="#edf7ff" stroke-width="2.2"/>
+      <use href="#slots" x="39" y="164"/><use href="#slots" x="86" y="164"/>
+    </g>
+    <rect x="153" y="109" width="180" height="263" rx="4" fill="url(#front)"/>
+    <rect x="159" y="115" width="168" height="250" rx="2" stroke="#aac6dc" stroke-width="1.2"/>
+    <text x="243" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#315979" stroke="none">HN-ZG5400</text>
+    <path d="M160 166h56l7-7h103" stroke="#008f95" stroke-width="3"/>
+    <path d="M160 170h57l7-7h102" stroke="#a8dedf" stroke-width="1.5"/>
+    <rect x="172" y="182" width="142" height="42" rx="4" fill="#e3f0fa" stroke="#98b9d4" stroke-width="1.5"/>
+    <circle cx="194" cy="203" r="14" fill="#fff" stroke="#85aac6" stroke-width="1.6"/>
+    <path d="M194 195v8m-4.7-5a7 7 0 1 0 9.4 0" stroke="#008f95" stroke-width="2.5"/>
+    <circle cx="222" cy="198" r="3.1" fill="#13b5a7" stroke="none"/>
+    <circle cx="222" cy="208" r="3.1" fill="#a8c5da" stroke="none"/>
+    <path d="M237 191v24" stroke="#abc7dc" stroke-width="1.4"/>
+    <use href="#port" x="249" y="198"/><use href="#port" x="280" y="198"/>
+    <g transform="translate(182 251)">
+      <use href="#louver"/><use href="#louver" y="10"/><use href="#louver" y="20"/>
+      <use href="#louver" y="30"/><use href="#louver" y="40"/><use href="#louver" y="50"/>
+      <use href="#louver" y="60"/><use href="#louver" y="70"/><use href="#louver" y="80"/>
+    </g>
+    <use href="#fastener" x="172" y="351"/><use href="#fastener" x="314" y="351"/>
+    <path d="M184 351h118" stroke="#b5cde2" stroke-width="1.2"/>
+  </g>
+</svg>
