@@ -1,0 +1,43 @@
+/* 同一套相机和道具坐标用于实时模型及其低功耗预览。 */
+.hn-mascot, .hn-mascot__lift {
+  display:block;
+  position:relative;
+  width:100%;
+  height:100%;
+  user-select:none;
+  pointer-events:none;
+  line-height:0;
+}
+.hn-mascot__lift {
+  filter:drop-shadow(0 3px 2px #13345c38) drop-shadow(1px 7px 6px #1856a426);
+}
+.hn-mascot__lift > :is(.hn-poster,canvas) {
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.hn-mascot__lift canvas + .hn-poster {visibility:hidden}
+.hn-prop {position:absolute;display:block;overflow:hidden}
+/* 模型视野 8×10。平板中心在 (0,-1.25)，圆角内缩给两侧手指留空间。 */
+.hn-tablet {
+  left:16.7%;top:50.9%;width:66.6%;height:23.2%;
+  border-radius:4% / 9%;
+  background:#07192c;
+  clip-path:polygon(0 0,100% 0,100% 75%,92% 77%,87% 92%,87% 100%,13% 100%,13% 92%,8% 77%,0 75%);
+}
+.hn-tablet .hn-screen-image {display:block;width:100%;height:100%;object-fit:contain}
+.hn-device {
+  left:22.2%;top:52%;width:55.6%;height:21%;
+  object-fit:fill;
+  clip-path:polygon(0 0,100% 0,100% 77%,90% 78%,84% 94%,84% 100%,16% 100%,16% 94%,10% 78%,0 77%);
+}
+@media (prefers-reduced-motion:no-preference){
+  .hn-mascot__lift {animation:hn-float 4.6s ease-in-out infinite}
+  .hn-prop {animation:hn-display-on .22s ease-out}
+  .hn-mascot__lift > .hn-poster:first-child {animation:hn-static-arrive .54s ease-out}
+}
+@keyframes hn-float {50%{transform:translateY(-3.6%)}}
+@keyframes hn-display-on {from{opacity:.32}}
+@keyframes hn-static-arrive {from{transform:rotate(-3deg) scale(.98)}}
