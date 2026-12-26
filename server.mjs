@@ -4,9 +4,10 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { isMainThread } from 'node:worker_threads'
 import { pathToFileURL } from 'node:url'
 import { createInbox } from './lib/inquiries.mjs'
+import { loadAndroidRelease } from './lib/android.mjs'
 
 const site = join(import.meta.dirname, 'public')
-const pages = ['index.html', 'products.html', 'solutions.html', 'about.html', 'contact.html']
+const pages = ['index.html', 'products.html', 'solutions.html', 'about.html', 'contact.html', 'download.html']
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
@@ -88,7 +89,12 @@ async function handleForm(req, res, inbox, publicOrigin) {
 
 export function createWebsite({
   dataDir = process.env.DATA_DIR || join(import.meta.dirname, 'data'),
-  publicOrigin = process.env.PUBLIC_ORIGIN || ''
+  publicOrigin = process.env.PUBLIC_ORIGIN || '',
+  android = {
+    file: process.env.ANDROID_APK_PATH,
+    version: process.env.ANDROID_APK_VERSION,
+    sha256: process.env.ANDROID_APK_SHA256
+  }
 } = {}) {
   if (publicOrigin) {
     const parsed = new URL(publicOrigin)
@@ -99,6 +105,7 @@ export function createWebsite({
     publicOrigin = parsed.origin
   }
   const files = readSite()
+  const release = loadAndroidRelease(android)
   const inbox = createInbox(resolve(dataDir, 'inquiries.sqlite3'))
   const server = createServer({ headersTimeout: 10000, requestTimeout: 20000 }, (req, res) => {
     const path = req.url.split('?')[0]
@@ -109,6 +116,13 @@ export function createWebsite({
       return
     }
     if (req.method === 'GET' || req.method === 'HEAD') {
+      if (path === '/api/downloads/android') {
+        return reply(res, 200, release?.info ?? { available: false })
+      }
+      if (release && path === release.info.url) {
+        res.setHeader('Content-Disposition', 'attachment; filename="huineng-' + release.info.version + '.apk"')
+        return reply(res, 200, release.bytes, 'application/vnd.android.package-archive')
+      }
       if (path === '/api/health' || path === '/api/service-health') {
         return reply(res, 200, { ok: true, role: 'website' })
       }

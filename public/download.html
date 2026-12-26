@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App 下载 — 汇能智能（温州）有限公司</title>
+<meta name="description" content="下载汇能智能 Android 客户端，连接企业站点，查看测点、设备和告警记录。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/assistant.css">
+<link rel="stylesheet" href="assets/css/mascot.css">
+<link rel="stylesheet" href="assets/css/robot-stage.css">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/mark-64.png">
+<link rel="apple-touch-icon" href="assets/img/mark-180.png">
+<link rel="stylesheet" href="assets/css/download.css">
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html" aria-label="汇能智能（温州）有限公司 首页">
+        <img class="brand__logo" src="assets/img/logo.png" alt="汇能智能（温州）有限公司" width="180" height="40" decoding="async">
+      </a>
+      <div class="nav__links" id="navLinks">
+        <a href="index.html">首页</a>
+        <a href="products.html">产品中心</a>
+        <a href="solutions.html">解决方案</a>
+        <a href="about.html">关于我们</a>
+        <a href="download.html" class="is-active">App 下载</a>
+        <a href="contact.html">联系我们</a>
+        <!-- 移动面板内的 CTA（桌面隐藏） -->
+        <!-- customer-login -->
+        <a class="nav__cta nav__cta--panel" href="contact.html#software-demo">填写需求</a>
+      </div>
+      <!-- 桌面顶栏 CTA（移动端隐藏） -->
+      <a class="nav__cta nav__cta--bar" href="contact.html#software-demo">填写需求
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="app-download">
+  <div class="wrap">
+    <section aria-labelledby="app-name">
+      <h1 id="app-name">汇能智能移动端</h1>
+      <p class="description">随时查看站点运行情况、测点读数与告警记录。</p>
+      <p id="android-status" role="status">正在查询 Android 版本…</p>
+      <a id="android-apk" class="btn btn--primary" download hidden>
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></svg>
+        下载 Android 安装包
+      </a>
+      <a id="app-contact" class="btn btn--primary" href="contact.html#software-demo">联系试用</a>
+      <details id="check-apk" hidden><summary>查看安装包校验值（SHA-256）</summary><code id="android-hash"></code></details>
+      <dl class="app-guide">
+        <div><dt>系统要求</dt><dd>Android 8.0 及以上</dd></div>
+        <div><dt>首次使用</dt><dd>扫码、选择服务器或输入站点地址，核对域名后连接。</dd></div>
+        <div><dt>日常登录</dt><dd>应用会记住站点，使用单位分配的账号登录即可。</dd></div>
+        <div><dt>更换站点</dt><dd>在「我的」中选择「切换站点」。内网站点需要连接所在网络。</dd></div>
+      </dl>
+    </section>
+    <figure class="app-preview"><img src="assets/img/android-preview.png" alt="配电房离线样例，展示测点概况和近期告警" width="390" height="844"></figure>
+  </div>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">
+          <img class="brand__logo brand__logo--footer" src="assets/img/logo.png" alt="汇能智能（温州）有限公司" width="180" height="40" loading="lazy" decoding="async">
+        </div>
+        <p class="footer-about">汇能智能（温州）有限公司<br>专注电气监控后台开发、电力数据采集与能源管理平台建设，为配电、光伏、园区与储能场景提供从方案到运维的一体化服务。</p>
+      </div>
+      <div class="footer-col">
+        <h5>产品</h5>
+        <ul>
+          <li><a href="products.html#scada">电气监控后台</a></li>
+          <li><a href="products.html#gateway">数据采集网关</a></li>
+          <li><a href="products.html#ems">系统总成</a></li>
+          <li><a href="products.html#custom">定制开发服务</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>方案</h5>
+        <ul>
+          <li><a href="solutions.html#power">智能配电房</a></li>
+          <li><a href="solutions.html#pv">光伏电站监控</a></li>
+          <li><a href="solutions.html#park">园区综合能源</a></li>
+          <li><a href="solutions.html#storage">储能电站监控</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>联系</h5>
+        <ul>
+          <li><a href="contact.html#software-demo">填写需求</a></li>
+          <li><a href="tel:15068293394">15068293394</a></li>
+          <li><a href="mailto:inifo@huinengkj.com">inifo@huinengkj.com</a></li>
+          <li><a href="about.html">关于我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <span>© 2026 汇能智能（温州）有限公司 · 保留所有权利</span>
+        <a class="beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026111753号-2</a>
+        <a class="beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=33038202005207" target="_blank" rel="noopener noreferrer"><img src="assets/img/gongan.png" width="14" height="14" alt="">浙公网安备33038202005207号</a>
+      </div>
+      <span>电气监控后台开发 · 工业软件与系统集成</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="返回顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script src="assets/js/main.js"></script>
+<script defer src="assets/js/knowledge.js"></script>
+<script defer src="assets/js/answer.js"></script>
+<script defer src="assets/js/fulltext.js"></script>
+<script defer src="assets/js/robot-3d.js"></script>
+<script defer src="assets/js/mascot.js"></script>
+<script defer src="assets/js/assistant.js"></script>
+<script src="assets/js/download.js"></script>
+</body>
+</html>

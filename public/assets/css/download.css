@@ -1,0 +1,35 @@
+.app-download {
+  padding-top:77px;
+  background:linear-gradient(110deg,#fff 14%,#f5f9ff 54%,#e3f0ff);
+  overflow:hidden;
+}
+.app-download [hidden] { display:none }
+.app-download .wrap {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  max-width:1110px;
+  padding-block:clamp(32px,5vh,76px);
+}
+.app-download h1 { font-size:clamp(36px,4.5vw,58px); font-weight:750; line-height:1.22; color:var(--ink); margin:0 0 16px }
+.app-download .description { font-size:18px; color:var(--text-2); line-height:1.8; margin-bottom:32px }
+.app-download .btn { min-height:50px; gap:10px; min-width:184px; justify-content:center }
+#android-status { font-size:14px; color:var(--brand-deep); margin:0 0 12px; font-weight:600 }
+#check-apk { color:var(--text-2); margin-top:14px; font-size:13px; cursor:pointer }
+#android-hash { display:block; max-width:34em; overflow-wrap:anywhere; font-size:12px; font-family:var(--mono) }
+.app-guide { margin-top:36px; padding-top:22px; border-top:1px solid var(--line) }
+.app-guide div { display:grid; grid-template-columns:6em 1fr; margin:12px 0; font-size:15px; line-height:1.65 }
+.app-guide dt { font-weight:650; color:var(--ink) }
+.app-guide dd { color:var(--text-2); margin:0 }
+.app-preview { margin:0; justify-self:center; width:clamp(236px,21vw,290px); padding:7px; border-radius:34px; background:#0b1625; box-shadow:0 28px 64px -24px #102e5480,0 0 0 2px #647487 }
+.app-preview img { display:block; width:100%; border-radius:27px; height:auto }
+@media (max-width:1220px) {
+  body .hn-help { display:none }
+}
+@media (max-width:760px) {
+  .app-download .wrap { grid-template-columns:1fr; gap:40px; padding-block:32px; padding-inline:24px }
+  .app-download .description { font-size:16px; margin-bottom:20px }
+  .app-guide { margin-top:24px; padding-top:14px }
+  .app-guide div { font-size:14px }
+  .app-download .btn { width:100% }
+}
