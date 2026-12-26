@@ -2,6 +2,7 @@
   "name": "huineng-website",
   "version": "1.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "description": "汇能智能独立官网",
   "type": "module",
   "main": "server.mjs",
