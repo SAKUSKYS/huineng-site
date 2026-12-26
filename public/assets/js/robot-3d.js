@@ -10,7 +10,9 @@
     varying vec4 pigment;
     void main(){
       p = (joint * vec4(position,1.)).xyz;
-      n = mat3(joint) * normal;
+      // 手臂沿骨骼方向伸缩，用逆转置修正非等比缩放下的受光。
+      mat3 basis = mat3(joint);
+      n = basis * (normal / vec3(dot(basis[0],basis[0]), dot(basis[1],basis[1]), dot(basis[2],basis[2])));
       pigment = material;
       gl_Position = vec4(p.x*.25,p.y*.20,-p.z*.1,1.);
     }`;
@@ -18,42 +20,58 @@
     precision highp float;
     varying vec3 n, p;
     varying vec4 pigment;
-    void main(){
+
+    float sq(float x) { return x*x; }
+    void main() {
       vec3 N = normalize(n);
       vec3 V = normalize(vec3(-p.xy*.035,1.));
       vec3 R = reflect(-V,N);
-      vec3 key = normalize(vec3(-.6,.76,.7));
-      float rim = pow(1.-clamp(dot(N,V),0.,1.),3.);
-      float wrap = smoothstep(-.78,1.,dot(N,key));
-      float sky = max(0.,N.y);
-      float edge = pow(max(dot(N,normalize(vec3(.85,.66,-.45))),0.),4.);
-      float surface = pigment.w;
+      vec3 L = normalize(vec3(-.60,.88,.62));
       vec3 base = pigment.rgb;
-      vec3 col = base * mix(vec3(.30,.39,.57),vec3(.97,.99,1.04),wrap);
-      col += vec3(.02,.06,.10)*sky + vec3(.045,.065,.12)*max(0.,-N.y);
-      // 顶部柔光箱、左侧长条灯、右侧冷色轮廓光。面罩反射更清晰。
-      float pane = smoothstep(.47,.66,R.y-.23*R.x) * smoothstep(-.65,.4,R.z);
-      float strip = exp(-110.*pow(abs(R.x+.74-.18*R.y),2.))*smoothstep(-.35,.35,R.y);
-      float spec = max(dot(R,key),0.);
-      if(surface>1.5){
-        col = base + vec3(.03,.10,.17)*sky + vec3(.22,.34,.49)*pane;
-        col += vec3(.0,.13,.21)*max(0.,-N.y);
-        col += vec3(.4,.57,.7)*rim;
-      }else{
-        col += vec3(.23,.60,.95)*(edge+.34*rim);
-        col += vec3(.25,.32,.41)*pane*surface;
+      float surface = pigment.w;
+      float facing = clamp(dot(N,V),0.,1.);
+      float sky = N.y*.5+.5;
+      float diffuse = smoothstep(-.57,1.,dot(N,L));
+      float fill = max(0.,dot(N,normalize(vec3(.87,.31,-.45))));
+      vec3 col;
+      if (surface < 0.) {
+        // 发光屏上的表情不随外部灯光变暗。
+        col = base*(.89+.11*facing);
+      } else if (surface > 2.5) {
+        // 只有深色玻璃反射清晰灯带。保留中间的黑位，提高表情对比度。
+        float window = smoothstep(.31,.37,R.y-.18*R.x)*smoothstep(-.38,.56,R.z);
+        float edge = pow(1.-facing,4.);
+        col = base + vec3(.035,.07,.105)*sky*sky;
+        col += vec3(.080,.126,.175)*window + vec3(.24,.33,.40)*edge;
+        col += vec3(.135,.16,.185)*exp(-80.*sq(R.x+.77-.12*R.y))*smoothstep(.0,.36,R.y);
+      } else {
+        // 大面积漫射光塑造喷涂外壳，金属件单独表现环境反射。
+        vec3 ambient = mix(vec3(.40,.44,.50),vec3(.59,.62,.67),sky);
+        col = base * (ambient + vec3(.46,.44,.42)*diffuse);
+        if (surface > 1.5) {
+          float band = exp(-17.*sq(R.y-.23+.28*R.x)) + .62*exp(-10.*sq(R.x+.55));
+          col = base*(.58+.40*sky+.28*diffuse+.38*band);
+          col += vec3(.20,.22,.24)*band + vec3(.16,.18,.2)*fill;
+        } else if (surface > .5) {
+          float sheen = pow(max(0.,dot(N,normalize(L+V))),12.);
+          // 柔和的顶光只勾出漆面倒角，避免把蓝漆照成白斑。
+          float bevel = smoothstep(.55,.98, N.y);
+          col += vec3(.060,.070,.078)*sheen + vec3(.110,.135,.148)*fill;
+          col += vec3(.090,.107,.118)*bevel*(1.-base.r);
+          // 左上方的柔光落在盔面上，亮度跨过平面连续变化。
+          float softLight = smoothstep(1.8,4.9,p.y-.38*p.x);
+          col += vec3(.042,.095,.104)*softLight*(1.-base.r);
+          // 压缩浅色漆面的亮部，保留手指和鞋面的细节。
+          vec3 highlight = max(col-vec3(.86),vec3(0.));
+          col -= highlight*highlight/(.14+highlight);
+        }
+        float neck = exp(-sq((p.y+.04)*2.25))*(1.-smoothstep(.76,1.7,p.z));
+        float hip = exp(-sq((p.y+2.61)*4.3))*(1.-smoothstep(.5,1.4,p.z));
+        col *= 1.-.34*neck-.315*hip;
       }
-      col += vec3(.92,.98,1.)*(.52*pow(spec,65.)+.078*pow(spec,7.)+.35*strip)*min(surface,1.);
-      col += vec3(.24,.8,1.)*.42*pow(max(0.,dot(R,normalize(vec3(.82,.16,.42)))),34.);
-      // 下巴到肩膀、躯干到髋部的环境遮蔽。
-      col *= 1.-.37*exp(-pow((abs(p.y+.03)*2.),2.))*smoothstep(2.,.7,p.z);
-      col *= 1.-.32*exp(-pow((abs(p.y+2.58)*4.),2.))*smoothstep(1.42,.5,p.z);
-      // 白瓷表面在高光处柔和过渡，保留手套与靴面的轮廓。
-      if(base.r>.85) col = min(col,vec3(.84,.88,.93)) + .16 * (1.-exp(-max(vec3(0.),col-vec3(.84,.88,.93))*4.));
-      if(surface<0.) col = base*(.8+.26*wrap)+vec3(.21,.36,.43)*rim;
       gl_FragColor = vec4(col,1.);
     }`;
-  // 变换按列存储，角度使用弧度。几何只做刚体变换。
+  // 变换按列存储，角度使用弧度。
   const { sin, cos, PI, hypot, abs, sign, min, max } = Math;
   function place(x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
     const a = cos(rx),
@@ -97,17 +115,18 @@
   const spin = (m, [x, y, z]) => [0, 1, 2].map((i) => m[i] * x + m[i + 4] * y + m[i + 8] * z);
   const pos = (m, p) => spin(m, p).map((v, i) => v + m[i + 12]);
 
-  const white = [0.938, 0.97, 1, 0.62],
-    silver = [0.57, 0.73, 0.9, 0.81],
-    graphite = [0.13, 0.2, 0.3, 0.68],
-    dark = [0.035, 0.068, 0.145, 0.6],
-    glass = [0.014, 0.047, 0.12, 2],
-    blue = [0.018, 0.32, 0.91, 0.94],
-    cobalt = [0.025, 0.18, 0.59, 0.84],
-    cyan = [0.0, 0.75, 1, 0.9],
-    lime = [0.42, 0.92, 0.045, 0.84],
-    led = [0.31, 1, 1, -1],
-    mint = [0.08, 1, 0.72, -1];
+  // 第四分量是材质编号。发光、橡胶、哑光烤漆、金属、玻璃分别对应 -1 到 3。
+  const white = [0.945, 0.955, 0.97, 1],
+    silver = [0.55, 0.6, 0.65, 2],
+    graphite = [0.15, 0.185, 0.235, 2],
+    dark = [0.068, 0.086, 0.115, 0],
+    glass = [0.018, 0.048, 0.085, 3],
+    blue = [0.044, 0.383, 0.761, 1],
+    cobalt = [0.065, 0.245, 0.46, 1],
+    cyan = [0.024, 0.646, 0.85, 1],
+    lime = [0.445, 0.807, 0.148, 1],
+    led = [0.46, 0.967, 1, -1],
+    mint = [0.13, 0.985, 0.736, -1];
   function geometry() {
     const vertices = [],
       indices = [],
@@ -177,6 +196,26 @@
         ];
       });
     }
+    // 旋转体的窄倒角在转动时形成一圈连续的金属切边。
+    function collar(at, radius, height, color) {
+      const half = height / 2,
+        bevel = min(half * 0.45, radius * 0.12);
+      const profile = [
+        [0, -half, 0, -1],
+        [radius - bevel, -half, 0, -1],
+        [radius, -half + bevel, 1, 0],
+        [radius, half - bevel, 1, 0],
+        [radius - bevel, half, 0, 1],
+        [0, half, 0, 1],
+      ];
+      grid(28, profile.length - 1, (i, j) => {
+        const [r, y, nx, ny] = profile[j];
+        const angle = (i * PI) / 14,
+          c = cos(angle),
+          s = sin(angle);
+        return [pos(at, [r * c, y, r * s]), spin(at, [nx * c, ny, nx * s]), color];
+      });
+    }
     // 管线和飘带沿样条放样，宽度、厚度和颜色沿路径连续变化。
     function rail(points, r, color, end = color, depth = 1) {
       const steps = (points.length - 1) * 8;
@@ -217,20 +256,25 @@
     }
 
     part('head', () => {
-      box(place(0, -0.03, -0.08), 4.65, 3.46, 3.1, 1.34, white);
+      box(place(0, -0.03, -0.08), 4.6, 3.44, 3.1, 1.03, white);
       // 加厚的蓝色头盔与前额 H 形双峰。
-      box(place(0, 0.65, 0.06), 4.65, 2.38, 2.88, 1.17, blue);
+      box(place(0, 0.65, 0.06), 4.65, 2.34, 2.84, 0.9, blue);
       for (const s of [-1, 1]) {
-        box(place(s * 0.99 + 0.08, 1.59, 0.46, 0, 0, -0.29), 1.18, 1.57, 2.16, 0.31, cobalt);
-        box(place(s * 0.99 + 0.12, 1.55, 0.864, 0, 0, -0.29), 1.14, 1.48, 1.86, 0.26, blue);
-        oval(place(s * 2.1, -0.18, -0.19), 0.45, 0.85, 0.79, graphite);
-        oval(place(s * 2.22, -0.17, -0.19), 0.42, 0.72, 0.69, blue);
-        oval(place(s * 2.33, -0.17, -0.19), 0.34, 0.52, 0.48, cyan);
+        box(place(s * 0.99 + 0.08, 1.59, 0.46, 0, 0, -0.29), 1.17, 1.56, 2.16, 0.16, cobalt);
+        box(place(s * 0.99 + 0.12, 1.55, 0.864, 0, 0, -0.29), 1.14, 1.48, 1.86, 0.14, blue);
+        // 耳侧转轴由深色密封圈、铝合金轮缘和蓝色端盖组成。
+        const axle = (offset, r, height, color) =>
+          collar(place(s * offset, -0.17, -0.19, 0, 0, PI / 2), r, height, color);
+        axle(2.26, 0.75, 0.34, dark);
+        axle(2.45, 0.676, 0.14, silver);
+        axle(2.54, 0.56, 0.18, blue);
+        axle(2.64, 0.31, 0.08, cobalt);
+        axle(2.68, 0.21, 0.055, cyan);
       }
-      box(place(0, 1.057, 1.28), 3.94, 1.14, 0.96, 0.37, blue, 0.052);
-      box(place(0, -0.2, 1.109), 4.41, 2.47, 1.49, 0.74, cobalt, 0.06);
-      box(place(0, -0.227, 1.18), 4.28, 2.35, 1.53, 0.74, dark, 0.066);
-      box(place(0, -0.24, 1.303), 4.1, 2.2, 1.58, 0.784, glass, 0.083);
+      box(place(0, 1.057, 1.28), 3.94, 1.14, 0.96, 0.27, blue, 0.052);
+      box(place(0, -0.2, 1.109), 4.43, 2.49, 1.49, 0.65, graphite, 0.06);
+      box(place(0, -0.227, 1.18), 4.27, 2.34, 1.53, 0.6, dark, 0.066);
+      box(place(0, -0.24, 1.303), 4.1, 2.2, 1.58, 0.585, glass, 0.083);
       // 小汇标志里的五块蓝色像素。
       [
         [2.02, 2.04],
@@ -239,7 +283,7 @@
         [2.31, 1.51],
         [2.78, 1.15],
       ].forEach(([x, y], i) => {
-        box(place(x, y, 0.55, 0, -0.31, -0.16), 0.41, 0.39, 0.39, 0.083, i === 3 ? blue : cyan);
+        box(place(x, y, 0.55, 0, -0.31, -0.16), 0.41, 0.39, 0.39, 0.041, i === 3 ? blue : cyan);
       });
       rail(
         [
@@ -301,11 +345,15 @@
       ),
     );
     part('chest', () => {
-      oval(place(0, 0.03, 0), 1.36, 1.43, 1.04, white);
-      oval(place(0, 1.41, 0), 0.736, 0.55, 0.69, graphite);
-      oval(place(0, 1.22, 0), 0.814, 0.266, 0.759, silver);
-      box(place(0, 0.14, 0.83), 1.99, 1.0, 0.53, 0.255, silver, 0.13);
-      box(place(0, 0.14, 0.91), 1.86, 0.87, 0.47, 0.23, glass, 0.12);
+      box(place(0, -0.1, -0.055), 2.43, 2.52, 1.9, 0.72, white, 0.048);
+      collar(place(0, 1.35, 0), 0.63, 0.58, graphite);
+      collar(place(0, 1.15, 0), 0.76, 0.125, silver);
+      collar(place(0, -1.34, 0), 0.86, 0.23, dark);
+      for (let slot = -1; slot <= 1; slot++) {
+        box(place(slot * 0.257, -0.63, 0.878), 0.166, 0.063, 0.052, 0.022, graphite);
+      }
+      box(place(0, 0.14, 0.83), 2.01, 1.02, 0.53, 0.174, graphite, 0.13);
+      box(place(0, 0.14, 0.91), 1.85, 0.86, 0.47, 0.137, glass, 0.12);
       for (let i = 0; i < 3; i++) {
         const x = -0.63 + 0.208 * i;
         box(
@@ -338,26 +386,19 @@
       );
       for (const s of [-1, 1]) {
         oval(place(s * 1.2, 0.65, -0.09), 0.54, 0.58, 0.59, graphite);
-        oval(place(s * 1.32, 0.78, 0.04), 0.53, 0.52, 0.6, blue);
-        rail(
-          [
-            [s * 1.18, 0.465, 0.51],
-            [s * 1.47, 0.49, 0.5],
-            [s * 1.78, 0.66, 0.28],
-          ],
-          0.042,
-          lime,
-        );
+        box(place(s * 1.32, 0.78, 0.025, 0, 0, -s * 0.24), 0.978, 0.832, 1.17, 0.225, blue);
+        box(place(s * 1.34, 0.633, 0.609, 0, 0, -s * 0.24), 0.49, 0.064, 0.036, 0.016, cyan);
       }
     });
     part('boot', () => {
-      box(place(0, 0.64, 0), 0.8, 1.16, 0.84, 0.34, graphite);
-      box(place(0, -0.16, 0), 1.17, 1.3, 1.21, 0.45, white);
-      box(place(0, 0.14, 0.18), 1.14, 0.77, 1.13, 0.31, blue);
-      box(place(0, -0.02, 0.69), 0.7, 0.083, 0.13, 0.041, lime);
-      box(place(0, -0.855, 0.27), 1.49, 0.43, 1.97, 0.21, cobalt);
-      box(place(0, -0.79, 0.27), 1.5, 0.28, 1.99, 0.138, blue);
-      box(place(0, -0.52, 0.32), 1.46, 0.6, 1.9, 0.3, white);
+      box(place(0, 0.64, 0), 0.8, 1.16, 0.84, 0.25, graphite);
+      collar(place(0, 0.684, 0), 0.506, 0.123, silver);
+      box(place(0, -0.16, 0), 1.17, 1.3, 1.21, 0.29, white);
+      box(place(0, 0.14, 0.18), 1.14, 0.77, 1.13, 0.18, blue);
+      box(place(0, 0.107, 0.75), 0.62, 0.08, 0.047, 0.018, cyan);
+      box(place(0, -0.855, 0.27), 1.49, 0.43, 1.97, 0.115, dark);
+      box(place(0, -0.79, 0.27), 1.5, 0.205, 1.99, 0.081, blue);
+      box(place(0, -0.52, 0.32), 1.46, 0.6, 1.9, 0.225, white);
       oval(place(0, -0.45, 0.42), 0.674, 0.52, 0.803, white);
       rail(
         [
@@ -371,13 +412,15 @@
     });
     part('upper', () => box(place(0, 0, 0), 0.55, 1.39, 0.58, 0.268, graphite));
     part('fore', () => {
-      box(place(0, 0, 0), 0.76, 1.19, 0.75, 0.37, white);
+      box(place(0, 0, 0), 0.76, 1.04, 0.75, 0.192, white);
+      collar(place(0, 0.49, 0), 0.355, 0.13, silver);
+      collar(place(0, -0.49, 0), 0.355, 0.1, graphite);
       box(place(0, 0.04, 0.36), 0.093, 0.58, 0.075, 0.037, lime);
     });
     part('joint', () => oval(place(0, 0, 0), 0.31, 0.32, 0.32, graphite));
     part('palm', () => oval(place(0, 0.21, 0.126), 0.48, 0.472, 0.38, white));
-    part('digit', () => box(place(0, 0.21, 0), 0.265, 0.6, 0.289, 0.131, white));
-    part('thumb', () => box(place(0, 0.13, 0), 0.3, 0.56, 0.327, 0.147, white));
+    part('digit', () => box(place(0, 0.21, 0), 0.255, 0.6, 0.289, 0.105, white));
+    part('thumb', () => box(place(0, 0.13, 0), 0.3, 0.56, 0.327, 0.107, white));
     part('pad', () => {
       box(place(0, 0, 0), 5.7, 2.67, 0.34, 0.16, silver);
       box(place(0, 0, 0.037), 5.61, 2.59, 0.34, 0.16, dark);
@@ -390,7 +433,7 @@
     });
     part('gateway', () => {
       box(place(0, 0, 0), 4.64, 2.23, 0.6, 0.14, graphite);
-      box(place(0, 0, 0.11), 4.57, 2.16, 0.55, 0.12, [0.27, 0.39, 0.54, 0.8]);
+      box(place(0, 0, 0.11), 4.57, 2.16, 0.55, 0.12, graphite);
     });
     return { vertices: new Float32Array(vertices), indices: new Uint32Array(indices), parts };
   }
