@@ -19,6 +19,11 @@
   var visible = !('IntersectionObserver' in window);
   var timer = 0;
   var touch = null;
+  var swiped = false;
+  viewport.addEventListener('click', function (event) {
+    if (event.detail && swiped) event.preventDefault();
+    swiped = false;
+  });
 
   function setSlide(index) {
     active = (index + panels.length) % panels.length;
@@ -32,7 +37,7 @@
   }
 
   function canPlay() {
-    return playing && visible && !hovered && !document.hidden &&
+    return !document.querySelector('.hn-viewer[open]') && playing && visible && !hovered && !document.hidden &&
       !carousel.contains(document.activeElement) &&
       !carousel.closest('.page:not(.is-active)');
   }
@@ -95,6 +100,7 @@
     if (!carousel.contains(event.relatedTarget)) window.setTimeout(schedule, 0);
   });
   document.addEventListener('visibilitychange', schedule);
+  document.addEventListener('close', schedule, true);
   motion.addEventListener('change', function () {
     if (motion.matches) {
       playing = false;
@@ -103,6 +109,7 @@
   });
 
   viewport.addEventListener('pointerdown', function (event) {
+    swiped = false;
     if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
     touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
   });
@@ -113,6 +120,7 @@
     var dy = event.clientY - touch.y;
     touch = null;
     if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+    swiped = true;
     setSlide(active + (dx < 0 ? 1 : -1));
     schedule();
   });

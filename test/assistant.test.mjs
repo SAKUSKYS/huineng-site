@@ -42,3 +42,28 @@ test('普通留言保留默认类型，软件演示带入预约类型，产品�
     assert.ok(window.HNFullText.search(item.code).some(row => row.href === item.href), key)
   }
 })
+
+test('首页、产品详情与小汇使用同一组站点截图', () => {
+  const noop = () => {}
+  const window = { addEventListener: noop, requestIdleCallback: noop }
+  const document = { addEventListener: noop, createElement: () => ({ addEventListener: noop }) }
+  runInNewContext(read('assets/js/mascot.js'), {
+    window, document, requestIdleCallback: noop, matchMedia: () => ({ matches: true, addEventListener: noop })
+  })
+  const home = read('index.html')
+  const catalog = read('assets/js/catalog.js')
+  for (const [product, scene, detail] of [
+    ['scada', 'distribution', 'display'], ['pv', 'solar', 'solar-monitor'],
+    ['storage', 'storage', 'storage-monitor'], ['park', 'park']
+  ]) {
+    assert.ok(catalog.includes("screen: '" + scene + "'"))
+    for (const name of [scene, detail].filter(Boolean)) {
+      const url = window.HNMascot.dashboard(product, name === detail).src
+      assert.equal(url, 'assets/img/screens/' + name + '.png')
+      const bytes = readFileSync(new URL('../public/' + url, import.meta.url))
+      assert.equal(bytes.toString('ascii', 1, 4), 'PNG')
+      assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [1440, 900])
+      if (name === scene && detail) assert.ok(home.includes('href="' + url + '" data-view-screen="' + product + '"'))
+    }
+  }
+})

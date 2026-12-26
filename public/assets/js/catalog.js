@@ -63,10 +63,11 @@
       ],
       related: ['switch', 'system', 'commissioning']
     },
-    scada: { source: 'scada', related: ['gateway', 'configuration', 'system'] },
+    scada: { source: 'scada', screen: 'distribution', caption: '配电房三维看板',
+      imageAlt: '配电房三维全景、开关柜测点与进线负荷趋势', related: ['gateway', 'configuration', 'system'] },
     pv: {
-      caption: '光伏电站监控界面示意',
-      imageAlt: '光伏阵列、逆变器与并网点的运行状态和日间发电曲线',
+      screen: 'solar', caption: '光伏电站监控',
+      imageAlt: '屋顶光伏阵列、逆变器测点和出力趋势',
       lead: '从全站发电功率逐级查看逆变器和组串数据。发现出力偏低时，可对照同一时段的电流曲线和设备告警，缩小现场排查范围。',
       specHeading: '监测内容', featureHeading: '核心功能',
       specs: [['接入设备', '逆变器、汇流箱、并网电表'], ['实时数据', '组串电流、逆变器功率、并网功率'], ['电量统计', '日、月及累计发电量'], ['监测层级', '电站、逆变器、组串']],
@@ -85,8 +86,8 @@
       related: ['gateway', 'operations']
     },
     storage: {
-      caption: '储能电站监控界面示意',
-      imageAlt: '电池簇、储能变流器与并网点的能量流向、荷电状态和充放电功率曲线',
+      screen: 'storage', caption: '储能电站监控',
+      imageAlt: '储能电池舱、变流器测点与荷电状态',
       lead: '在同一画面查看储能变流器（PCS）和电池管理系统（BMS）的运行数据。对照充放电计划、实际功率和电池荷电状态，核查各时段的运行情况。',
       specHeading: '监测内容', featureHeading: '核心功能',
       specs: [['接入设备', '储能变流器、电池管理系统、并网电表'], ['电池状态', '荷电状态（SOC）、电压、温度'], ['功率监测', '充电功率、放电功率、并网功率'], ['电量统计', '分时段充电量与放电量']],
@@ -219,11 +220,11 @@
     const entriesBySlug = new Map(entries.map(entry => [entry.slug, entry]));
     // 园区是方案专属详情，不额外增加产品矩阵的品类和筛选计数。
     entriesBySlug.set('park', {
-      slug: 'park', family: 'sw', model: '园区管理', context: [],
+      slug: 'park', screen: 'park', family: 'sw', model: '园区管理', context: [],
       name: '园区综合能源管理', title: '园区综合能源管理',
       lead: '将园区的电表、水表和充电桩关联到楼栋与租户。每期账单分列租户用量和公共分摊，物业可以从账单追溯到计量点和原始读数。',
-      imageAlt: '园区综合能源管理界面，展示分户计量、公共能耗分摊、租户账单及用能趋势',
-      caption: '园区综合能源管理界面示意',
+      imageAlt: '园区用能分析与能耗统计',
+      caption: '园区用能分析',
       specHeading: '管理范围', featureHeading: '核心功能',
       specs: [
         ['计量对象', '分户电表、水表、公共空调和充电桩'],
@@ -410,13 +411,22 @@
 
     const figure = node('figure', 'catalog-detail__figure');
     const image = node('img', 'catalog-detail__image');
-    if (entry.slug === 'pv' || entry.slug === 'storage') image.classList.add('catalog-detail__image--screen');
-    image.src = window.huinengCatalogImages?.[entry.slug] || 'assets/img/catalog/' + entry.slug + '.svg';
+    if (entry.screen) image.classList.add('catalog-detail__image--screen');
+    image.src = entry.screen ? 'assets/img/screens/' + entry.screen + '.png'
+      : window.huinengCatalogImages?.[entry.slug] || 'assets/img/catalog/' + entry.slug + '.svg';
     image.alt = entry.imageAlt || entry.title + '绘描';
-    image.width = 640;
-    image.height = 420;
+    image.width = entry.screen ? 1440 : 640;
+    image.height = entry.screen ? 900 : 420;
     image.decoding = 'async';
-    figure.append(image);
+    if (entry.screen) {
+      const open = node('a', 'catalog-screen');
+      open.href = image.src;
+      open.dataset.viewScreen = entry.slug;
+      open.setAttribute('aria-label', '放大查看' + entry.caption);
+      open.setAttribute('aria-haspopup', 'dialog');
+      open.append(image);
+      figure.append(open);
+    } else figure.append(image);
     const caption = entry.caption ?? (entry.family === 'sv' ? '服务场景示意' : '产品绘描示意');
     if (caption) figure.append(node('figcaption', '', caption));
 

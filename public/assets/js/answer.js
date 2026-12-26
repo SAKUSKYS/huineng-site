@@ -287,7 +287,7 @@
     if (yes(/需量|碳排|峰谷|能效基线|分项计量|节能/)) return fact('capability',/能源与需量/,'features',['solution-park']);
     if (yes(/售后保障|质保|保修/)) return spec('custom',/质保/);
     if (yes(/联调|验收/) && !topic && !power && !yes(/验收标准/)) return details('commissioning');
-    if (yes(/软件大屏|示例数据|大屏.*(看|什么|演示)|监控大屏|示意图|大屏示意|首页.*(演示|大屏|轮播)/)) return reply('screens','首页大屏可切换查看'+names(db.screens.features)+'。画面里的数值用于演示。',['form']);
+    if (yes(/软件大屏|示例数据|大屏.*(看|什么|演示)|监控大屏|示意图|大屏示意|首页.*(演示|大屏|轮播)/)) return reply('screens','首页大屏可切换查看'+names(db.screens.features)+'。点击图片可放大，切换查看监控数据。截图中的测点由网关生成。',['form']);
     if (yes(/电池簇|电池状态|电池.*(温度|电压|数据)|soc|荷电/)) return spec('storage',/电池状态/,['solution-storage']);
     if (yes(/充放电计划|执行偏差|核对.*计划|计划.*核对/)) return fact('storage',/计划核对/,'features',['solution-storage']);
     if (yes(/组串|离散率|发电.*(下降|低|少|异常)|出力偏低|异常支路/)) return reply('pv',db['solution-pv'].lead+'\n'+row(db.pv.features[1]),['solution-pv']);

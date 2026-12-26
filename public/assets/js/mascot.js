@@ -1,34 +1,17 @@
 (function () {
   'use strict';
 
-  const parkDiagram = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156"><rect width="360" height="156" fill="#06192c"/><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M157 18V112" stroke="#234868" stroke-width="1.5"/><g><path d="M15 110H146" stroke="#65dfff"/>
-       <path d="M25 108V57H60V108M60 108V23H102V108M102 108V70H134V108" fill="#163678" stroke="#95caff"/>
-       <path d="M36 70H47M36 86H47M72 39H90M72 55H90M72 71H90M115 84H123" stroke="#63edff"/>
-       <path d="M76 107V91H86V107" stroke="#ad96ff"/></g>
-       <g transform="translate(252 65) rotate(-90)" stroke-width="21" stroke-linecap="butt">
-         <circle r="40" stroke="#173e5c"/>
-         <circle r="40" pathLength="100" stroke="#a99aff" stroke-dasharray="46 54"/>
-         <circle r="40" pathLength="100" stroke="#30e5ec" stroke-dasharray="31 69" stroke-dashoffset="-48"/>
-         <circle r="40" pathLength="100" stroke="#4889ff" stroke-dasharray="17 83" stroke-dashoffset="-81"/></g></g><g font-family="Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="#d4eeff"><text x="81" y="140">分户计量</text><text x="256" y="140">园区用能分布</text></g></svg>`;
-  // 从首页现有轮播读取整幅 SVG。分别在 img 内渲染，避免渐变、图案和 use 的 id 互相干扰。
+  // 首页、产品中心和小汇共用同一组平台截图。
   const screens = { scada: 'distribution', pv: 'solar', storage: 'storage', park: 'park' };
-  const urls = new Map();
-  function screenUrl(id) {
+  const details = { scada: 'display', pv: 'solar-monitor', storage: 'storage-monitor' };
+  function screenUrl(id, detail = false) {
     if (!Object.hasOwn(screens, id)) return '';
-    if (urls.has(id)) return urls.get(id);
-    const name = screens[id];
-    const original = document.querySelector('.screen__panel[id$="screen-panel-' + name + '"] .hero__svg');
-    const source =
-      id === 'park' ? parkDiagram : original && new XMLSerializer().serializeToString(original);
-    const url = source
-      ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source)
-      : 'assets/img/screens/' + name + '.svg';
-    urls.set(id, url);
-    return url;
+    const file = detail && details[id] || screens[id];
+    return 'assets/img/screens/' + file + '.png';
   }
-  function dashboard(id) {
+  function dashboard(id, detail = false) {
     const img = document.createElement('img');
-    img.src = screenUrl(id);
+    img.src = screenUrl(id, detail);
     img.alt = '';
     img.draggable = false;
     img.className = 'hn-screen-image';

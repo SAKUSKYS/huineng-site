@@ -425,6 +425,7 @@
   viewer.innerHTML = `
     <div class="hn-viewer-bar">
       <strong id="hn-viewer-title"></strong>
+      <button type="button" class="hn-view-alternate" hidden></button>
       <button type="button" data-scale="-1" aria-label="缩小画面">−</button>
       <button type="button" data-scale="0" aria-label="恢复适合窗口的大小">100%</button>
       <button type="button" data-scale="1" aria-label="放大画面">+</button>
@@ -447,19 +448,39 @@
     canvas.scrollLeft = canvas.scrollWidth * x - canvas.clientWidth / 2;
     canvas.scrollTop = canvas.scrollHeight * y - canvas.clientHeight / 2;
   }
-  function enlarge(id) {
-    const title = {scada:'配电站综合监控', pv:'光伏电站监控', storage:'储能电站监控', park:'园区能源管理'}[id];
-    if (!title || viewer.open) return;
-    clearTimeout(idleTimer);
-    const img = HNMascot.dashboard(id);
-    img.alt = title + '示意画面';
+  const alternate = viewer.querySelector('.hn-view-alternate');
+  const views = {
+    scada: ['配电房', '三维看板', '监控大屏'],
+    pv: ['光伏电站', '三维看板', '光伏监控'],
+    storage: ['储能电站', '三维看板', '储能监控'],
+    park: ['园区', '用能分析']
+  };
+  function renderScreen(id, detail) {
+    const [site, first, second] = views[id];
+    const img = HNMascot.dashboard(id, detail);
+    const title = site + ' · ' + (detail ? second : first);
+    img.alt = title + '界面截图';
     viewer.querySelector('strong').textContent = title;
-    viewer.style.setProperty('--ratio', id === 'park' ? '360 / 156' : '760 / 600');
-    viewer.classList.toggle('is-park', id === 'park');
+    alternate.hidden = !second;
+    alternate.textContent = second ? (detail ? first : second) : '';
+    alternate.onclick = () => renderScreen(id, !detail);
     canvas.replaceChildren(img);
-    viewer.showModal();
+    if (!viewer.open) viewer.showModal();
     zoomTo(0);
+    canvas.scrollTo(0, 0);
   }
+  function enlarge(id) {
+    if (!Object.hasOwn(views, id) || viewer.open) return;
+    clearTimeout(idleTimer);
+    renderScreen(id, false);
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-view-screen]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey || !viewer.showModal) return;
+    event.preventDefault();
+    enlarge(link.dataset.viewScreen);
+  });
   viewer.addEventListener('click', event => {
     const scale = event.target.closest('[data-scale]');
     if (scale) {
