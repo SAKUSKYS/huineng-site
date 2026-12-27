@@ -111,6 +111,12 @@ document.querySelectorAll('[data-screen-carousel]').forEach(function (carousel) 
     if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
     touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
   });
+  // 横滑由轮播处理，阻止浏览器的惯性滚动吞掉紧接着的放大点击。
+  viewport.addEventListener('touchmove', function (event) {
+    if (!touch || !event.cancelable || event.touches.length !== 1) return;
+    var point = event.touches[0];
+    if (Math.abs(point.clientX - touch.x) > Math.abs(point.clientY - touch.y) * 1.25) event.preventDefault();
+  }, { passive: false });
   viewport.addEventListener('pointercancel', function () { touch = null; });
   viewport.addEventListener('pointerup', function (event) {
     if (!touch || touch.id !== event.pointerId) return;

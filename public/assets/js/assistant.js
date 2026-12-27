@@ -10,6 +10,8 @@
     search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
     close: 'M6 6l12 12M6 18L18 6',
     arrow: 'M5 12h14m-6-6 6 6-6 6',
+    previous: 'M15 5l-7 7 7 7',
+    next: 'M9 5l7 7-7 7',
     send: 'M12 20V4m-7 7 7-7 7 7',
     chat: 'M21 12a8.5 8.5 0 0 1-9 8.5 11 11 0 0 1-4.2-.85L3 21l1.3-4.6A8.2 8.2 0 0 1 3 12a9 8.5 0 0 1 18 0ZM8 12h.2m3.7 0h.2m3.7 0h.2',
     trash: 'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
@@ -425,7 +427,12 @@
   viewer.setAttribute('aria-labelledby', 'hn-viewer-title');
   viewer.innerHTML = `
     <div class="hn-viewer-bar">
-      <strong id="hn-viewer-title"></strong>
+      <strong id="hn-viewer-title" aria-live="polite" aria-atomic="true"></strong>
+      <div class="hn-view-nav" role="group" aria-label="切换监控场景" hidden>
+        <button type="button" class="hn-view-prev" aria-label="上一张大屏" aria-keyshortcuts="ArrowLeft">${icon('previous')}</button>
+        <div class="hn-view-sites"></div>
+        <button type="button" class="hn-view-next" aria-label="下一张大屏" aria-keyshortcuts="ArrowRight">${icon('next')}</button>
+      </div>
       <button type="button" class="hn-view-alternate" hidden></button>
       <button type="button" data-scale="-1" aria-label="缩小画面">−</button>
       <button type="button" data-scale="0" aria-label="恢复适合窗口的大小">100%</button>
@@ -450,6 +457,9 @@
     canvas.scrollTop = canvas.scrollHeight * y - canvas.clientHeight / 2;
   }
   const alternate = viewer.querySelector('.hn-view-alternate');
+  const navigation = viewer.querySelector('.hn-view-nav');
+  const sites = viewer.querySelector('.hn-view-sites');
+  let gallery = null, swipe = null;
   const views = {
     scada: ['配电房', '三维看板', '监控大屏'],
     pv: ['光伏电站', '三维看板', '光伏监控'],
@@ -457,6 +467,12 @@
     park: ['园区', '用能分析']
   };
   function renderScreen(id, detail) {
+    if (gallery) {
+      gallery.detail = detail;
+      Array.from(sites.children).forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === gallery.index));
+      });
+    }
     const [site, first, second] = views[id];
     const img = HNMascot.dashboard(id, detail);
     const title = site + ' · ' + (detail ? second : first);
@@ -470,17 +486,66 @@
     zoomTo(0);
     canvas.scrollTo(0, 0);
   }
-  function enlarge(id, detail = false) {
+  function selectScene(index) {
+    if (!gallery) return;
+    const count = gallery.links.length;
+    const next = (index + count) % count;
+    if (next === gallery.index) return;
+    gallery.index = next;
+    renderScreen(gallery.links[next].dataset.viewScreen, gallery.detail);
+  }
+  function stepScene(direction) {
+    if (gallery) selectScene(gallery.index + direction);
+  }
+  navigation.querySelector('.hn-view-prev').onclick = () => stepScene(-1);
+  navigation.querySelector('.hn-view-next').onclick = () => stepScene(1);
+
+  function enlarge(id, detail = false, source = null) {
     if (!Object.hasOwn(views, id) || viewer.open) return;
     clearTimeout(idleTimer);
+    // 只为一屏总览启用场景切换，顺序与详情页轮播一致。
+    const carousel = source?.closest('.catalog-detail [data-screen-carousel]');
+    if (detail && carousel) {
+      const links = Array.from(carousel.querySelectorAll('a[data-view-detail]'));
+      gallery = { links, index: links.indexOf(source), detail };
+      links.forEach((link, i) => {
+        const button = append(sites, 'button', '', views[link.dataset.viewScreen][0]);
+        button.type = 'button';
+        button.onclick = () => selectScene(i);
+      });
+      navigation.hidden = false;
+    }
     renderScreen(id, detail);
   }
+
+  // 整图时横滑换场景。放大细节时保留浏览器的双向滚动和双指缩放。
+  canvas.addEventListener('touchstart', event => {
+    swipe = gallery && !zoom && event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  canvas.addEventListener('touchmove', event => {
+    if (!swipe || zoom || !event.cancelable || event.touches.length !== 1) return;
+    const { clientX, clientY } = event.touches[0];
+    if (Math.abs(clientX - swipe.clientX) > Math.abs(clientY - swipe.clientY) * 1.25) event.preventDefault();
+  }, { passive: false });
+  canvas.addEventListener('touchcancel', () => { swipe = null; });
+  canvas.addEventListener('touchend', event => {
+    const start = swipe;
+    swipe = null;
+    if (!start || zoom || event.touches.length) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+    if (event.cancelable) event.preventDefault();
+    stepScene(dx < 0 ? 1 : -1);
+  }, { passive: false });
+
   document.addEventListener('click', event => {
     const link = event.target.closest('a[data-view-screen]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
         event.shiftKey || event.altKey || !viewer.showModal) return;
     event.preventDefault();
-    enlarge(link.dataset.viewScreen, link.hasAttribute('data-view-detail'));
+    enlarge(link.dataset.viewScreen, link.hasAttribute('data-view-detail'), link);
   });
   viewer.addEventListener('click', event => {
     const scale = event.target.closest('[data-scale]');
@@ -492,10 +557,27 @@
   });
   viewer.addEventListener('close', () => {
     canvas.replaceChildren();
+    swipe = null;
+    if (gallery) {
+      const link = gallery.links[gallery.index];
+      const slide = link.closest('[role="tabpanel"]');
+      if (link.isConnected && slide && !slide.classList.contains('is-active')) {
+        // 交还焦点时让轮播自身更新选项、播放计时与无障碍状态。
+        document.getElementById(slide.getAttribute('aria-labelledby'))?.click();
+        link.focus({ preventScroll: true });
+      }
+      sites.replaceChildren();
+      navigation.hidden = true;
+      gallery = null;
+    }
     if (panel.hidden) idle();
   });
   viewer.addEventListener('keydown', event => {
-    if (['+','=','-','0'].includes(event.key) && !event.ctrlKey && !event.metaKey) {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+    if (gallery && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+      event.preventDefault();
+      stepScene(event.key === 'ArrowLeft' ? -1 : 1);
+    } else if (['+','=','-','0'].includes(event.key)) {
       event.preventDefault();
       zoomTo(event.key === '0' ? 0 : zoom + (event.key === '-' ? -1 : 1));
     }
