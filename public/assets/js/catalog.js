@@ -88,7 +88,13 @@
       related: ['scada', 'rack-pc', 'switch']
     },
     scada: { source: 'scada', screen: 'distribution', caption: '配电房三维看板',
-      imageAlt: '配电房三维全景、开关柜测点与进线负荷趋势', related: ['gateway', 'configuration', 'system'] },
+      imageAlt: '配电房三维全景、开关柜测点与进线负荷趋势', related: ['gateway', 'screen-overview', 'configuration', 'system'] },
+    'screen-overview': {
+      source: 'screen-overview', screen: 'display', detailOf: 'scada',
+      caption: '配电房监控大屏 · 点击放大后可切换三维看板',
+      imageAlt: '配电房一次系统图、进线负荷曲线和告警记录',
+      related: ['scada', 'rack-pc', 'configuration']
+    },
     pv: {
       screen: 'solar', caption: '光伏电站监控',
       imageAlt: '屋顶光伏阵列、逆变器测点和出力趋势',
@@ -126,8 +132,8 @@
     configuration: {
       lead: '用于配置配电监控画面，将电气图元、现场测点与一次系统图组合成可发布的操作界面。',
       specs: [['编辑方式', '拖拽图元'], ['典型画面', '一次系统图'], ['发布方式', 'Web 端发布'], ['配套场景', '移动巡检']],
-      features: [['一次图组态', '用现场母线、开关、变压器对应的图元绘制并组织监控画面。'], ['一屏总览', '把重点回路、负荷趋势和当前告警放在同一屏，用颜色标出异常状态。'], ['画面发布', '按值班大屏、桌面和手机的显示尺寸调整布局，通过 Web 端发布，供值守和移动巡检使用。']],
-      related: ['scada', 'custom']
+      features: [['一次图组态', '用现场母线、开关、变压器对应的图元绘制并组织监控画面。'], ['画面布局', '按值班习惯安排重点回路、负荷趋势和告警的位置，用颜色标出异常状态。'], ['画面发布', '按值班大屏、桌面和手机的显示尺寸调整布局，通过 Web 端发布，供值守和移动巡检使用。']],
+      related: ['scada', 'screen-overview', 'custom']
     },
     survey: {
       lead: '面向新建与改造项目，在设备选型和联调前梳理现场现状、测点需求、通信拓扑及交付边界。',
@@ -470,8 +476,9 @@
     if (entry.screen) {
       const open = node('a', 'catalog-screen');
       open.href = image.src;
-      open.dataset.viewScreen = entry.slug;
-      open.setAttribute('aria-label', '放大查看' + entry.caption);
+      open.dataset.viewScreen = entry.detailOf || entry.slug;
+      if (entry.detailOf) open.dataset.viewDetail = '';
+      open.setAttribute('aria-label', '放大查看' + (entry.detailOf ? entry.code : entry.caption));
       open.setAttribute('aria-haspopup', 'dialog');
       open.append(image);
       figure.append(open);

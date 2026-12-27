@@ -168,7 +168,7 @@
         <ul><li>分项计量</li><li>需量预警</li><li>能效基线</li><li>碳排核算</li></ul>
       </a>
 
-      <a class="cap reveal" id="screen-overview" href="assets/img/screens/display.png" data-view-screen="scada" data-view-detail aria-haspopup="dialog" aria-label="一屏总览，放大查看配电房监控大屏">
+      <a class="cap reveal" id="screen-overview" href="products.html#detail/screen-overview" aria-label="查看一屏总览详情">
         <div class="cap__top">
           <div class="cap__ico">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M9.5 9v11"/><path d="M13 13h5M13 16.5h3"/></svg>
@@ -176,7 +176,7 @@
           <h3>一屏总览</h3>
           <span class="cap__arrow" aria-hidden="true">→</span>
         </div>
-        <p>值班室的大屏不是把数据堆满，而是让人三秒内看懂——该关注的指标放大、异常用颜色跳出来、正常的部分安静退后。同一块版面在值班大屏、桌面与手机上都能一眼读到重点。</p>
+        <p>把重点回路、负荷曲线和当前告警放在同一屏。异常回路用颜色和文字标明，值班人员可以对照告警时间，查看当时的负荷变化。</p>
         <ul><li>一屏总览</li><li>指标聚焦</li><li>状态配色</li><li>多端适配</li></ul>
       </a>
 
@@ -212,8 +212,8 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="eyebrow">Products</div>
-      <h2 class="product-section-title"><span>三条产品线，</span><span>从软件到机架工控一体机</span></h2>
-      <p>采集网关把现场数据送到机架工控一体机，监控后台在主机上运行。值班人员可以查看设备状态、处理告警、回看历史曲线。</p>
+      <h2 class="product-section-title"><span>四条产品线，</span><span>从现场采集到监控大屏</span></h2>
+      <p>采集网关将现场数据送到机架工控一体机，监控后台在主机上运行。监控大屏集中展示各回路的状态、负荷和告警。</p>
     </div>
 
     <div class="fam-entry reveal">
@@ -222,7 +222,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m8.5 12 2-2.5 2 3 2-2.5 2 2"/></svg>
         </span>
         <span class="fam-entry__txt">
-          <b>软件族</b><span>5 类 · 自研平台</span>
+          <b>软件族</b><span>6 类 · 自研平台</span>
         </span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
@@ -373,6 +373,26 @@
         </ul>
       </div>
     </article>
+
+    <article class="product product--flip reveal">
+      <div class="product__visual product__visual--screen">
+        <a href="products.html#detail/screen-overview" aria-label="查看一屏总览详情">
+          <img src="assets/img/screens/display.png" width="1440" height="900" loading="lazy" alt="配电房监控大屏，集中显示回路状态、进线负荷与告警">
+        </a>
+      </div>
+      <div class="product__body">
+        <span class="product__tag">一屏总览</span>
+        <h3>监控大屏</h3>
+        <p>交接班时，值班人员可以在同一屏上查看哪些回路正在运行、负荷何时达到峰值，以及当班发生了哪些告警。</p>
+        <a class="detail-jump" href="products.html#detail/screen-overview">查看产品详情 <span aria-hidden="true">→</span></a>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>在一次系统图上查看开关分合和回路状态</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>对照进线负荷曲线与当前功率，找出用电高峰</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>按告警时间和设备名称核对异常回路</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>按值班大屏、桌面和手机的显示尺寸调整布局</li>
+        </ul>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -382,7 +402,7 @@
     <div class="stats reveal">
       <div class="stats__item"><b data-count="30" data-suffix="+">0+</b><span>累计接入场站与配电房</span></div>
       <div class="stats__item"><b data-count="2" data-suffix="万+">2万+</b><span>实测点数量</span></div>
-      <div class="stats__item"><b data-count="17" data-suffix=" 类">17 类</b><span>产品矩阵品类覆盖</span></div>
+      <div class="stats__item"><b data-count="18" data-suffix=" 类">18 类</b><span>产品矩阵品类覆盖</span></div>
       <div class="stats__item"><b data-count="4" data-suffix=" 小时">0 小时</b><span>常规故障远程响应时限</span></div>
     </div>
   </div>
@@ -1021,6 +1041,7 @@
           <li><a href="products.html#scada">电气监控后台</a></li>
           <li><a href="products.html#gateway">数据采集网关</a></li>
           <li><a href="products.html#detail/rack-pc">机架工控一体机</a></li>
+          <li><a href="products.html#detail/screen-overview">监控大屏</a></li>
           <li><a href="products.html#custom">定制开发服务</a></li>
         </ul>
       </div>

@@ -24,7 +24,8 @@
     park: /园区|分户|租户|物业|公共能耗|公共用电|分摊|换租|退租|水表|充电桩|对账|光储充|商业综合体/,
     storage: /储能|电池簇|变流器|充放电|荷电状态|soc|pcs|bms|^ems(是|的|有|能|$)/,
     pv: /光伏|太阳能|逆变器|组串|方阵|汇流箱|发电量|并网功率|^pv(是|的|有|能|$)/,
-    scada: /scada|监控后台|电气后台|监控软件|监控平台|后台系统|后台软件|^后台|上位机软件/
+    scada: /scada|监控后台|电气后台|监控软件|监控平台|后台系统|后台软件|^后台|上位机软件/,
+    'screen-overview': /一屏总览|监控大屏/
   };
   const followups = {
     gateway: ['网关能接多少台设备？','断网后数据会丢吗？','网关支持哪些协议？'],
@@ -198,8 +199,10 @@
     if (yes(/现场需求沟通|怎么沟通需求|如何沟通需求/)) return reply('consult',db.consult.lead,['form','contact']);
     if (yes(/^(项目数据|项目统计|场站接入与交付)$/)) return reply('stats',lines(db.stats.features.slice(4)),['cases']);
     if (yes(/^(实施步骤|实施流程)$/)) return reply('process',lines(db.process.features),['delivery']);
-    if (!topic && yes(/一屏总览/)) return reply('screen-overview','点击首页的「一屏总览」可以放大查看配电房监控大屏，核对回路状态、负荷和告警。用上方按钮可切换到三维看板。',['screens']);
-    if (yes(/三条产品线|有哪几条产品线|几条产品线/)) return reply('overview',names(db.overview.features)+'。\n'+db.overview.lead,['matrix']);
+    if (yes(/产品线/)) return reply('overview',db.overview.title+'分别是'+names(db.overview.features)+'。\n'+db.overview.lead,['matrix','screen-overview']);
+    if (topic==='screen-overview' && !yes(/首页.*(监控大屏|轮播)/) && yes(/查看|看看|想看|看一下|打开|在哪|跳转|放大|预览|演示|怎么用|看什么/)) {
+      return reply(topic,db[topic].lead+'\n打开「一屏总览」详情页，点击配电房监控大屏可以放大画面或切换三维看板。',['scada']);
+    }
     if (yes(/产品种类|产品类别/)) return reply('matrix',catalog(),['overview']);
     if (yes(/案例|实际项目|客户实例|做过.*项目|项目经验|项目实例|成功项目|汽车零部件|抄表工时|故障发现|告警到达|个屋顶|栋厂房|分布式光伏集群|客户名称|项目业绩/)) {
       const i = yes(/光伏|屋顶|新能源|故障发现/)?2:yes(/园区|租户|计量|抄表|厂房/)?1:yes(/汽车|制造|告警|配电|工厂|厂区/)?0:-1;
@@ -233,11 +236,11 @@
     if (yes(/四层|采集层|平台层|应用层|服务层|系统架构|分几层|哪几层|技术架构|整体架构|^架构$/)) return reply('architecture',lines(db.architecture.features));
     if ((!topic && yes(/工控机|工控主机|工业计算机|工业控制计算机/)) || yes(/机架.*台式|台式.*机架/) ||
         pcs.every(k=>explicit.includes(k) || aliases.includes(k))) return compare(pcs);
-    if (!topic && yes(/产品(和|与|及|还有)?服务|产品.*(有哪些|哪几种|都有什么|分类|一览|清单|目录|矩阵|介绍)|产品线|哪些产品|什么产品|介绍.*产品|有什么.*产品|卖什么|产品都|主营产品|全部产品|主要产品|产品有多少|^产品$/) && !yes(/软件产品|硬件产品|关联产品|相关产品|配套产品|什么产品适合/)) return reply('matrix',catalog(),['overview']);
+    if (!topic && yes(/产品(和|与|及|还有)?服务|产品.*(有哪些|哪几种|都有什么|分类|一览|清单|目录|矩阵|介绍)|哪些产品|什么产品|介绍.*产品|有什么.*产品|卖什么|产品都|主营产品|全部产品|主要产品|产品有多少|^产品$/) && !yes(/软件产品|硬件产品|关联产品|相关产品|配套产品|什么产品适合/)) return reply('matrix',catalog(),['overview']);
     if (!topic && !power && yes(/解决方案|使用场景|应用场景|适用场景|业务场景|哪些场景|什么场景|什么行业|哪些行业|行业方案|方案有哪些|有哪些方案|^方案$/)) return reply('scenes',names(db.scenes.features)+'。\n'+db.scenes.lead,['solution-power','solution-park']);
     if (!topic && !power && yes(/公司简介|公司介绍|介绍.*(公司|汇能)|汇能.*(做什么|是干|业务|全称|简介|介绍)|关于汇能|关于我们|主营|业务范围|公司全称|公司名称|你们是(做|干|什么|哪家)|你们(公司)?(主要)?(是|能)?[做干]什么|公司.*(做什么|干什么|业务)|干嘛的|公司概况|汇能智能温州有限公司|介绍.*你们|^汇能(智能)?$|哪家(公司|企业)|做什么的/)) return reply('profile',db.profile.lead+'\n'+db.team.lead,['team']);
     if (yes(/常见问题|^faq$/)) return reply('faq',db.faq.features.map(r=>r[0]).join('\n'),[],db.faq.features.slice(0,3).map(r=>r[0]));
-    if (yes(/^(有哪些|有什么|提供哪些|提供什么|你们有哪些|你们有什么)?(产品|产品线|产品矩阵|核心产品|所有产品|全部产品|产品中心|主要产品|产品型号|产品分类)(有哪几类|有哪些|有几种|有什么|有多少|介绍|分类|有几类|有哪些型号)?$|几条产品线|哪[几三]条产品线|多少.*品类|产品.*(哪几类|几个品类|几大类|哪几种|多少种)|三条产品线/)) return reply('matrix',db.overview.lead+'\n'+db.matrix.lead+'\n'+families.map(f=>db[f].title+' '+members(f).length+' 类').join('、')+'。',['overview']);
+    if (yes(/^(有哪些|有什么|提供哪些|提供什么|你们有哪些|你们有什么)?(产品|产品矩阵|核心产品|所有产品|全部产品|产品中心|主要产品|产品型号|产品分类)(有哪几类|有哪些|有几种|有什么|有多少|介绍|分类|有几类|有哪些型号)?$|多少.*品类|产品.*(哪几类|几个品类|几大类|哪几种|多少种)/)) return reply('matrix',db.overview.lead+'\n'+db.matrix.lead+'\n'+families.map(f=>db[f].title+' '+members(f).length+' 类').join('、')+'。',['overview']);
     if (!topic && yes(/软件族|硬件族|服务族|[几哪]([个种款项类]|些)(硬件|软件|服务)|(软件|硬件|服务)(有|都|分)?哪几|哪些硬件|硬件.*(自[产研]|自己|有哪些|有几|有多少|产品)|哪些软件|软件.*(自研|有哪些|自己|产品)|提供.*服务|哪些服务|什么服务|有哪些.*服务|服务有哪些|服务项目|服务内容|服务范围|服务类型|服务都有什么|有什么硬件|有什么软件|什么软件|什么硬件|^软件$|^服务$|^硬件$|软件.*部署/)) {
       const f = yes(/硬件/)?'hw':yes(/软件/)?'sw':'sv';
       return reply(f,db[f].lead+'\n'+db[f].title+'共 '+members(f).length+' 类：'+list(f)+'。',[],followups.matrix);
@@ -300,7 +303,7 @@
     if (yes(/需量|碳排|峰谷|能效基线|分项计量|节能/)) return fact('capability',/能源与需量/,'features',['solution-park']);
     if (yes(/售后保障|质保|保修/)) return spec('custom',/质保/);
     if (yes(/联调|验收/) && !topic && !power && !yes(/验收标准/)) return details('commissioning');
-    if (yes(/软件大屏|示例数据|大屏.*(看|什么|演示)|监控大屏|示意图|大屏示意|首页.*(演示|大屏|轮播)/)) return reply('screens','首页大屏可切换查看'+names(db.screens.features)+'。点击图片可放大，切换查看监控数据。截图中的测点由网关生成。',['form']);
+    if ((topic!=='screen-overview' || yes(/首页/)) && yes(/软件大屏|示例数据|大屏.*(看|什么|演示)|示意图|大屏示意|首页.*(演示|大屏|轮播)/)) return reply('screens','首页大屏可切换查看'+names(db.screens.features)+'。点击图片可放大，切换查看监控数据。截图中的测点由网关生成。',['form']);
     if (yes(/电池簇|电池状态|电池.*(温度|电压|数据)|soc|荷电/)) return spec('storage',/电池状态/,['solution-storage']);
     if (yes(/充放电计划|执行偏差|核对.*计划|计划.*核对/)) return fact('storage',/计划核对/,'features',['solution-storage']);
     if (yes(/组串|离散率|发电.*(下降|低|少|异常)|出力偏低|异常支路/)) return reply('pv',db['solution-pv'].lead+'\n'+row(db.pv.features[1]),['solution-pv']);

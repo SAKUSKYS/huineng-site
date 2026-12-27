@@ -298,6 +298,7 @@
     const display = /展示|想看|看看|看下|看一看|看一下|拿出|拿个|拿起|拿来|拿取|举|托|演示一下|换成|切到|切换|来个|换个/.test(q);
     const kind = /光伏|太阳能|HN-?PV/i.test(q) ? 'pv' : /储能|电池|HN-?EMS/i.test(q) ? 'storage'
       : /园区|分户/.test(q) ? 'park' : /配电|电气|SCADA/i.test(q) ? 'scada' : '';
+    if (/一屏总览/.test(q) || (!kind && /监控大屏/.test(q) && !/手上|手里|手中|拿|托|举|换成|切换/.test(q))) return null;
     const current = recommendations.find(item => item[0] === context?.key);
     const explicit = /后台|大屏|看板|界面|屏幕|平台/.test(q);
     const another = /^(?:请|再|帮我|给我|小汇)*(?:换一款|换一个|下一个|换个后台|换一款后台|下一个后台)[吧呀]?$/.test(q);
@@ -578,6 +579,7 @@
   const demo = document.querySelector('.screen__demo');
   const lead = document.querySelector('.hero__lead');
   const actions = document.querySelector('.hero__actions');
+  const productHighlights = document.querySelectorAll('#products .product-section-title, #products .product__visual--screen');
   function placeDock() {
     if (!controls || !demo || !panel.hidden || drag) return;
     const area = help.getBoundingClientRect();
@@ -594,6 +596,13 @@
         const y = peek ? (gap <= innerHeight * .64 ? gap : text.top - 10) : Math.max(middle, text.bottom + 80);
         dy = Math.round(Math.max(innerHeight * .34, y) - middle);
       }
+      for (const item of productHighlights) {
+        const box = item.getBoundingClientRect();
+        if (box.top >= middle + 80 || box.bottom <= middle - 80) continue;
+        peek = true;
+        const above = item.matches('h2') || box.top + box.bottom > innerHeight;
+        dy = Math.round((above ? box.top - 30 : box.bottom + 36) - middle);
+      }
     }
     dock.classList.toggle('is-peek', peek);
     if (row.width && area.left < row.right && area.right > row.left &&
@@ -607,17 +616,27 @@
   // 窄屏产品导航经过悬浮入口时，把头像收进导航与示意图之间的留白。
   const productLinks = document.querySelector('.product-hero__links');
   if (productLinks) {
+    const detail = document.querySelector('[data-catalog-detail]');
     function avoidProductLinks() {
       const links = productLinks.getBoundingClientRect();
       const middle = innerHeight / 2;
       const near = phone.matches && links.width > 0 && links.top < middle + 90 && links.bottom > middle - 90;
-      dock.classList.toggle('is-peek', near);
-      if (near) help.style.setProperty('--hn-dock-y', Math.round(links.bottom + 28 - middle) + 'px');
+      const action = phone.matches && !links.width && !help.classList.contains('is-left') && detail?.querySelector('.catalog-screen')
+        ? detail.querySelector('.catalog-detail__intro .btn')?.getBoundingClientRect()
+        : null;
+      // 手机详情页将入口收至咨询按钮旁，避免遮住正文和大屏。
+      const beside = action && Math.abs(action.top - middle) < 138;
+      dock.classList.toggle('is-peek', near || Boolean(beside));
+      const y = near ? links.bottom + 28 : beside ? action.top + action.height / 2 : middle;
+      if (y !== middle) help.style.setProperty('--hn-dock-y', Math.round(y - middle) + 'px');
       else help.style.removeProperty('--hn-dock-y');
     }
     window.addEventListener('scroll', avoidProductLinks, {passive:true});
     window.addEventListener('resize', avoidProductLinks);
-    new ResizeObserver(avoidProductLinks).observe(productLinks);
+    const observer = new ResizeObserver(avoidProductLinks);
+    observer.observe(productLinks);
+    if (detail) observer.observe(detail);
+    avoidProductLinks();
   }
   if (controls && demo) {
     window.addEventListener('scroll', placeDock, {passive:true});

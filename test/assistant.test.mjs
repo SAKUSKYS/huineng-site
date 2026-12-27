@@ -92,25 +92,44 @@ test('硬件目录与分族计数一致，工控机选型同时给出两款产�
   }
 })
 
-test('首页产品线主推机架工控一体机，硬件目录保留完整的系统总成详情', () => {
+test('四条产品线包含机架工控一体机与监控大屏，硬件目录保留完整的系统总成详情', () => {
   const { HNAnswer: { ask }, HNKnowledge: db } = loadAssistant()
-  const overview = ask('三条产品线是什么？').text
-  assert.match(overview, /机架工控一体机/)
-  assert.doesNotMatch(overview, /总成/)
+  assert.equal(db.overview.features.length, 4)
+  for (const query of ['四条产品线是什么？', '有哪些产品线？', '产品线有几条？']) {
+    const overview = ask(query)
+    assert.equal(overview.links[0].href, 'index.html#products')
+    assert.match(overview.text, /四条产品线.*监控后台.*采集网关.*机架工控一体机.*监控大屏/)
+    assert.doesNotMatch(overview.text, /总成/)
+  }
+  assert.equal(Object.values(db).filter(item => item.family === 'sw').length, 6)
+  assert.match(ask('产品有几类？').text, /18 个品类[\s\S]*软件族 6 类/)
   assert.equal(db['rack-pc'].specs[0][1], 'HN-GK9800')
   assert.equal(db.system.href, 'products.html#detail/system')
   assert.match(ask('HN-ZC 屏柜尺寸是多少？').text, /2200×800×600/)
   assert.match(ask('HN-ZC 的交付周期').text, /3–4 周/)
 })
 
-test('一屏总览指向监控大屏，组态设计器仍有独立入口', () => {
-  const { HNAnswer: { ask }, HNFullText: { search } } = loadAssistant()
-  assert.equal(ask('查看一屏总览').links[0].href, 'index.html#screen-overview')
-  assert.equal(search('一屏总览')[0].href, 'index.html#screen-overview')
+test('一屏总览先进入独立详情页，预览和组态设计器各有入口', () => {
+  const { HNAnswer: { ask }, HNFullText: { search }, HNKnowledge: db } = loadAssistant()
+  const url = 'products.html#detail/screen-overview'
+  const screen = db['screen-overview']
+  assert.equal(screen.href, url)
+  assert.equal(screen.family, 'sw')
+  assert.ok(screen.features.length && screen.specs.length)
+  for (const query of ['一屏总览', '监控大屏']) {
+    assert.equal(ask('查看' + query).links[0].href, url)
+    assert.equal(search(query)[0].href, url)
+  }
   assert.equal(ask('组态设计器').links[0].href, 'products.html#detail/configuration')
+  assert.equal(ask('首页监控大屏如何切换？').links[0].href, 'index.html#software-demo')
   const link = read('index.html').match(/<a [^>]*id="screen-overview"[^>]*>/)[0]
-  assert.ok(link.includes('href="assets/img/screens/display.png"'))
-  assert.ok(link.includes('data-view-screen="scada"') && link.includes('data-view-detail'))
+  assert.ok(link.includes('href="' + url + '"'))
+  assert.doesNotMatch(link, /data-view-|aria-haspopup/)
+  const products = read('products.html')
+  assert.ok(products.includes('href="#screen-overview"'))
+  assert.match(products, /<article [^>]*id="screen-overview"[\s\S]*?data-catalog-link="screen-overview"/)
+  const flow = products.match(/<ol class="product-hero__diagram"[\s\S]*?<\/ol>/)[0]
+  assert.match(flow, /catalog\/rack-pc\.svg[\s\S]*screens\/display\.png/)
 })
 
 test('首页、产品详情与小汇使用同一组站点截图', () => {

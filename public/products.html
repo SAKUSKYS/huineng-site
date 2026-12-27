@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>产品中心 — 汇能智能（温州）有限公司</title>
-<meta name="description" content="汇能智能产品中心：HN-SCADA 电气监控后台系统、HN-WG 智能电力数据采集网关、HN-GK9800 机架工控一体机，以及面向存量现场的系统定制开发服务。">
+<meta name="description" content="汇能智能产品中心：HN-SCADA 电气监控后台系统、HN-WG 智能电力数据采集网关、HN-GK9800 机架工控一体机、监控大屏（一屏总览），以及面向存量现场的系统定制开发服务。">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/assistant.css">
 <link rel="stylesheet" href="assets/css/mascot.css">
@@ -45,82 +45,53 @@
   <div class="wrap product-hero__layout">
     <div class="product-hero__content">
       <div class="crumb"><a href="index.html">首页</a><i>/</i><span>产品中心</span></div>
-      <h1><span>三条产品线，</span><em>一套数据底座</em></h1>
-      <p>HN-WG 网关采集现场仪表数据，<span class="keep-phrase">HN-SCADA</span> 监控后台在 <span class="keep-phrase">HN-GK9800</span> 机架工控一体机上运行。站点已有主机或网关时，可先核对接口和软件兼容性，再决定哪些设备可以沿用。</p>
+      <h1><span>四条产品线，</span><em>一套数据底座</em></h1>
+      <p>HN-WG 网关采集现场仪表数据，<span class="keep-phrase">HN-GK9800</span> 机架工控一体机运行 <span class="keep-phrase">HN-SCADA</span> 监控后台。值班人员在监控大屏上就能看到回路状态、负荷趋势和告警记录。</p>
       <nav class="product-hero__links" aria-label="跳转至产品和服务详情">
         <a href="#scada">HN-SCADA 监控后台</a>
         <a href="#gateway">HN-WG 采集网关</a>
         <a href="#rack-pc">HN-GK 机架工控一体机</a>
-        <a href="#custom">定制开发</a>
+        <a href="#screen-overview">监控大屏</a>
       </nav>
     </div>
 
-    <svg class="product-hero__diagram" viewBox="0 0 640 336" role="img" aria-labelledby="product-flow-title" aria-describedby="product-flow-description">
-      <title id="product-flow-title">现场仪表经 HN-WG 网关接入 HN-GK 机架工控一体机</title>
-      <desc id="product-flow-description">采集网关读取现场仪表数据，上传至 HN-GK9800 机架工控一体机，由主机上的 HN-SCADA 后台显示运行状态。</desc>
-      <defs>
-        <linearGradient id="product-flow-surface" x2=".8" y2="1">
-          <stop stop-color="#fff"/><stop offset="1" stop-color="#e5f0ff"/>
-        </linearGradient>
-        <linearGradient id="product-flow-screen" x2="0" y2="1">
-          <stop stop-color="#fff"/><stop offset="1" stop-color="#eaf4ff"/>
-        </linearGradient>
-        <clipPath id="product-flow-rack">
-          <path d="M430 144h8l29-33h116l29 33h8v60h-190z"/>
-        </clipPath>
-        <linearGradient id="product-flow-route">
-          <stop stop-color="#5594e6"/><stop offset="1" stop-color="#1677e7"/>
-        </linearGradient>
-      </defs>
-
-      <g fill="none" stroke="#a1bddf" stroke-width="1" opacity=".55">
-        <path d="M13 207h614M13 233h614M94 35v31m0 150v7m216-188v73m0 101v14m224-188v24m0 150v14"/>
-        <path d="M19 70h12m-6-6v12m186 35h12m-6-6v12m175-50h12m-6-6v12m216 31h12m-6-6v12M26 258h12m-6-6v12m170 48h12m-6-6v12m402-33h12m-6-6v12"/>
-        <path d="M51 65H29v91H14m386-99h53v-8h57m89 153h27v-30" stroke-dasharray="3 5"/>
-      </g>
-
-      <image class="product-photo" href="assets/img/meter-front.webp" x="21" y="74" width="133" height="133"/>
-      <use class="product-photo" href="#gw-device" x="228" y="124"/>
-
-      <g transform="translate(109 -47) scale(.79)" stroke="#477db9" stroke-width="1.65" stroke-linejoin="round">
-        <rect x="452" y="71" width="157" height="108" rx="6" fill="#cadff8"/>
-        <rect x="445" y="72" width="157" height="108" rx="6" fill="url(#product-flow-surface)"/>
-        <rect x="452" y="79" width="143" height="89" rx="2" fill="url(#product-flow-screen)" stroke="#89aed8"/>
-        <path d="M452 92h143m-93 0v76m0-39h93" fill="none" stroke="#a2bde0" stroke-width="1"/>
-        <circle cx="459" cy="86" r="1.5" fill="#4d88d3" stroke="none"/><circle cx="465" cy="86" r="1.5" fill="#84a8d8" stroke="none"/><circle cx="471" cy="86" r="1.5" fill="#abc4e5" stroke="none"/>
-        <path d="M481 86h30m61 0h15m-74 14h34m-34 39h29" stroke="#91afd5" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M462 106h30m-25 0v13m10-13v13m10-13v13m-20 8v14m10-14v14m10-14v14m-25 0h30m-15 0v14" fill="none" stroke="#6699d5" stroke-width="1.4"/>
-        <path d="M464 119h6v8h-6zm10 0h6v8h-6zm10 0h6v8h-6z" fill="#f9fcff" stroke="#6795ca" stroke-width="1.2"/>
-        <path d="M515 119h72m-72-6h72m-72-6h72m-72 50h72m-72-6h72m-72-6h72" stroke="#c5d7ed" stroke-width="1"/>
-        <path d="m515 117 8-2 8 1 8-5 8 3 8-6 8 1 8-6 8 2 8-3" fill="none" stroke="#267ad9" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="m515 156 9-6 9 2 9-3 8 4 9-6 9 1 9-4 10 2" fill="none" stroke="#38a694" stroke-width="1.6" stroke-linecap="round"/>
-        <circle cx="524" cy="174" r="1.6" fill="#6199d8" stroke="none"/>
-        <path d="M515 180h19l4 15h-27z" fill="url(#product-flow-surface)"/>
-        <path d="M506 194h39l9 7h-57z" fill="#f7fbff"/>
-      </g>
-      <image clip-path="url(#product-flow-rack)" href="assets/img/catalog/rack-pc.svg" x="421" y="90" width="208" height="136.5"/>
-
-      <g fill="none" stroke="url(#product-flow-route)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M153 154h25v11h47m-5-5 5 5-5 5m169-8h14v-18h25m-5-5 5 5-5 5"/>
-        <circle cx="154" cy="154" r="3.2" fill="#f3f8ff"/>
-        <circle cx="389" cy="162" r="3.2" fill="#f3f8ff"/>
-      </g>
-
-      <g fill="none" stroke="#749ac7" stroke-width="1.4" stroke-linecap="round">
-        <path d="M90 211v16m216-16v16m219-16v16"/>
-        <circle cx="90" cy="227" r="2.1" fill="#f3f8ff"/><circle cx="306" cy="227" r="2.1" fill="#f3f8ff"/><circle cx="525" cy="227" r="2.1" fill="#f3f8ff"/>
-      </g>
-      <g class="product-hero__diagram-labels" fill="#234f80" font-size="19" font-weight="700" text-anchor="middle">
-        <text x="90" y="251">现场仪表</text>
-        <text x="306" y="251">HN-WG 采集网关</text>
-        <text x="525" y="251">HN-GK 机架工控一体机</text>
-        <g font-size=".85em" font-weight="500" fill="#49688c">
-          <text x="90" y="282">测量电流与电压</text>
-          <text x="306" y="282">解析并上传数据</text>
-          <text x="525" y="282">运行 HN-SCADA 后台</text>
-        </g>
-      </g>
-    </svg>
+    <ol class="product-hero__diagram" aria-label="现场数据从仪表到监控大屏的传输过程">
+      <li>
+        <div class="product-flow__device">
+          <img class="product-photo" src="assets/img/meter-front.webp" alt="" width="133" height="133">
+        </div>
+        <strong>现场仪表</strong>
+        <span>测量电流与电压</span>
+      </li>
+      <li>
+        <div class="product-flow__device">
+          <img class="product-photo" src="assets/img/gateway-front.webp" alt="" width="160" height="80">
+        </div>
+        <strong>HN-WG 采集网关</strong>
+        <span>解析并上传数据</span>
+      </li>
+      <li>
+        <div class="product-flow__device">
+          <svg viewBox="0 0 208 115" aria-hidden="true">
+            <clipPath id="product-flow-rack">
+              <path d="M9 54h8l29-33h116l29 33h8v60H9z"/>
+            </clipPath>
+            <image clip-path="url(#product-flow-rack)" href="assets/img/catalog/rack-pc.svg" width="208" height="136.5"/>
+          </svg>
+        </div>
+        <strong>HN-GK 机架工控一体机</strong>
+        <span>运行 HN-SCADA 后台</span>
+      </li>
+      <li>
+        <a class="product-flow__screen" href="products.html#detail/screen-overview" data-catalog-link="screen-overview" aria-label="查看监控大屏的一屏总览详情">
+          <div class="product-flow__device">
+            <img src="assets/img/screens/display.png" width="1440" height="900" alt="">
+          </div>
+          <strong>监控大屏</strong>
+          <span>查看负荷与告警</span>
+        </a>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -130,7 +101,7 @@
     <div class="sec-head reveal">
       <div class="eyebrow">Product Matrix</div>
       <h2><span>产品矩阵：</span><span>软件 · 服务 · 硬件</span></h2>
-      <p>三族共 17 个品类。软件由我们自主研发，服务涵盖现场勘查、交付和运维，硬件按项目选型集成。三者共用一套点位模型。</p>
+      <p>三族共 18 个品类。软件由我们自主研发，服务涵盖现场勘查、交付和运维，硬件按项目选型集成。三者共用一套点位模型。</p>
     </div>
 
     <div class="mx-toolbar reveal">
@@ -143,8 +114,8 @@
         <button class="mx-clear" type="button" id="mxClear" hidden>清空</button>
       </div>
       <div class="mx-tabs" role="group" aria-label="按族筛选">
-        <button type="button" class="is-on" data-mx-tab="all" aria-pressed="true">全部<span class="num">17</span></button>
-        <button type="button" data-mx-tab="sw" aria-pressed="false">软件<span class="num">5</span></button>
+        <button type="button" class="is-on" data-mx-tab="all" aria-pressed="true">全部<span class="num">18</span></button>
+        <button type="button" data-mx-tab="sw" aria-pressed="false">软件<span class="num">6</span></button>
         <button type="button" data-mx-tab="sv" aria-pressed="false">服务<span class="num">5</span></button>
         <button type="button" data-mx-tab="hw" aria-pressed="false">硬件<span class="num">7</span></button>
       </div>
@@ -155,7 +126,7 @@
       <article class="mx-fam mx-fam--sw reveal" data-mx-fam="sw">
         <div class="mx-fam__head">
           <h3>软件族</h3>
-          <span class="mx-fam__count">5 类</span>
+          <span class="mx-fam__count">6 类</span>
         </div>
         <p class="mx-fam__lead">自研主体。本地部署、私有云、混合三种形态，同一套点位模型与权限体系。</p>
         <ul class="mx-fam__list">
@@ -164,6 +135,15 @@
               <div class="mx-item__body">
                 <div class="mx-item__top"><span class="mx-item__name">电气监控后台（SCADA）</span><span class="mx-item__model">HN-SCADA</span></div>
                 <p class="mx-item__meta">本地部署 · 双机热备 · IEC 61850 建模</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="mx-item" data-catalog-product="screen-overview">
+            <a class="mx-item__link" href="products.html#detail/screen-overview" data-catalog-link="screen-overview">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">一屏总览</span><span class="mx-item__model">监控大屏</span></div>
+                <p class="mx-item__meta">回路状态 · 负荷趋势 · 告警记录</p>
               </div>
               <span class="mx-item__arrow" aria-hidden="true">→</span>
             </a>
@@ -689,21 +669,21 @@
     </article>
 
     <article class="pdetail" id="rack-pc" aria-labelledby="rack-pc-title">
-      <header class="pdetail__overview pdetail__overview--rack">
+      <header class="pdetail__overview pdetail__overview--illustrated">
         <div class="pdetail__intro">
           <div class="pdetail__no">PRODUCT 03 / HN-GK</div>
           <h2 id="rack-pc-title">机架工控一体机</h2>
           <p>HN-GK9800 是一款机架式工控机，可与采集网关、交换机同柜安装。搭配 HN-SCADA 后台，可集中记录设备状态、告警和历史曲线。</p>
           <a class="detail-jump" href="products.html#detail/rack-pc" data-catalog-link="rack-pc">查看产品详情 <span aria-hidden="true">→</span></a>
         </div>
-        <img class="rack-photo" src="assets/img/catalog/rack-pc.svg" width="640" height="420" loading="lazy" alt="HN-GK9800 机架工控一体机正面外观">
+        <img class="pdetail__image rack-photo" src="assets/img/catalog/rack-pc.svg" width="640" height="420" loading="lazy" alt="HN-GK9800 机架工控一体机正面外观">
         <aside class="pdetail__context">
           <h3>适用场景</h3>
           <p>适合需要集中安装监控主机的配电房、工厂和新能源场站，可用于新建监控屏柜或更换原有主机。</p>
         </aside>
       </header>
 
-      <div class="rack-planning">
+      <div class="pdetail__planning">
         <div class="pdetail__features">
           <h3 class="pdetail__heading">项目应用</h3>
           <ul class="pdetail__grid">
@@ -731,10 +711,55 @@
       </div>
     </article>
 
+    <article class="pdetail" id="screen-overview" aria-labelledby="screen-overview-title">
+      <header class="pdetail__overview pdetail__overview--illustrated">
+        <div class="pdetail__intro">
+          <div class="pdetail__no">PRODUCT 04 / 监控大屏</div>
+          <h2 id="screen-overview-title">一屏总览</h2>
+          <p>把一次系统图、进线负荷和告警记录放在同一张监控大屏上。值班人员先看异常发生在哪个回路，再对照同一时段的负荷曲线，判断需要优先检查的设备。</p>
+          <a class="detail-jump" href="products.html#detail/screen-overview" data-catalog-link="screen-overview">查看产品详情 <span aria-hidden="true">→</span></a>
+        </div>
+        <a class="pdetail__image" href="products.html#detail/screen-overview" data-catalog-link="screen-overview" aria-label="查看一屏总览详情">
+          <img src="assets/img/screens/display.png" width="1440" height="900" loading="lazy" alt="配电房监控大屏，集中显示回路状态、进线负荷与告警">
+        </a>
+        <aside class="pdetail__context">
+          <h3>适用场景</h3>
+          <p>配电房看开关状态和进线负荷，光伏电站看发电功率，储能电站看电池荷电状态和充放电功率。</p>
+        </aside>
+      </header>
+
+      <div class="pdetail__planning">
+        <div class="pdetail__features">
+          <h3 class="pdetail__heading">核心功能</h3>
+          <ul class="pdetail__grid">
+            <li class="pdetail__feature">
+              <h4>异常定位</h4>
+              <p>用颜色和文字标出越限、跳闸或通信中断的回路，结合告警时间核对设备状态。</p>
+            </li>
+            <li class="pdetail__feature">
+              <h4>趋势对照</h4>
+              <p>将实时读数与历史曲线放在一起，查看负荷从何时开始变化、峰值持续了多久。</p>
+            </li>
+          </ul>
+        </div>
+        <div class="pdetail__specs">
+          <h3 class="pdetail__heading" id="screen-overview-specs">画面内容</h3>
+          <table class="pdetail__table" aria-labelledby="screen-overview-specs">
+            <tbody>
+              <tr><th scope="row">一次系统图</th><td>进线、母线、开关及各出线回路的运行状态</td></tr>
+              <tr><th scope="row">负荷趋势</th><td>电流、电压、功率及分时变化曲线</td></tr>
+              <tr><th scope="row">告警记录</th><td>发生时间、设备名称、异常类型和告警等级</td></tr>
+              <tr><th scope="row">显示终端</th><td>值班室大屏、桌面工作站和移动端，按屏幕尺寸调整布局</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
     <article class="pdetail" id="custom" aria-labelledby="custom-title">
       <header class="pdetail__overview">
         <div class="pdetail__intro">
-          <div class="pdetail__no">SERVICE 04 / CUSTOM</div>
+          <div class="pdetail__no">SERVICE 05 / CUSTOM</div>
           <h2 id="custom-title">系统定制开发服务</h2>
           <p>当标准产品覆盖不到你的工艺逻辑时，我们按项目做定制：私有规约适配、特殊联动策略、既有系统改造、与第三方平台的数据交换，都在一般项目范围内承接。</p>
           <a class="detail-jump" href="products.html#detail/custom" data-catalog-link="custom">查看服务详情 <span aria-hidden="true">→</span></a>
@@ -889,6 +914,7 @@
           <li><a href="products.html#scada">电气监控后台</a></li>
           <li><a href="products.html#gateway">数据采集网关</a></li>
           <li><a href="products.html#detail/rack-pc">机架工控一体机</a></li>
+          <li><a href="products.html#detail/screen-overview">监控大屏</a></li>
           <li><a href="products.html#custom">定制开发服务</a></li>
         </ul>
       </div>

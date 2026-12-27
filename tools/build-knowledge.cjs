@@ -128,8 +128,7 @@ add('team','团队构成','about#team',get(one(about,'#team'),'p'));
 add('milestones','发展历程','about#milestones',get(one(about,'#milestones'),'p'),pairs(about,'.milestone-carousel__tab','.milestone-carousel__title','.milestone-carousel__copy'));
 add('principles','六条原则','about#principles','',pairs(about,'.value','h4','p').map(([k,v])=>[k.replace(/^\d+\s*/,'').trim(),v]));
 add('capability','核心能力','index#capability',get(one(index,'#capability'),'p')||docs.matrix.lead,all(index,'.cap').map(n=>[get(n,'h3'),get(n,'p')+list(n,'li').join('、')]));
-const screenOverview = one(index,'#screen-overview');
-add('screen-overview',get(screenOverview,'h3'),'index#screen-overview',get(screenOverview,'p'));
+assert.equal(one(index,'#screen-overview').attr.href,docs['screen-overview'].href);
 add('advantages','选择汇能','index#advantages','',pairs(index,'.edge','h4','p'));
 add('stats','项目数据','index#stats','',[...pairs(one(index,'.hero__metrics'),'div','span','b'),...pairs(index,'.stats__item','span','b')]);
 const legal = get(index,'.footer-legal');
@@ -140,7 +139,7 @@ add('delivery','交付流程','index#delivery','',pairs(index,'.flow__step','h4'
 add('process','实施步骤','solutions#process','',pairs(solutions,'.flow__step','h4','p'));
 add('cases','项目案例','index#cases',get(one(index,'#cases'),'p'),all(index,'.case__body').map(n=>[get(n,'h3'),get(n,'p')+' '+pairs(one(n,'.case__kpi'),'div','span','b').map(r=>r.join(' ')).join('、')+'。']));
 add('architecture','四层架构','index#about','',pairs(one(index,'.home-about-card__caption'),'div','dt','dd').map(([k,v])=>[k.replace(/^\d+/,''),v]));
-add('overview',all(one(index,'#products'),'.product__body').length===3?'三条产品线':'产品与服务','index#products',get(one(index,'#products'),'p'),all(one(index,'#products'),'.product__body').map(n=>[get(n,'h3'),get(n,'p')+list(n,'li').join('。')]));
+add('overview',get(one(index,'.product-section-title'),'span').replace(/，$/,''),'index#products',get(one(index,'#products'),'p'),all(one(index,'#products'),'.product__body').map(n=>[get(n,'h3'),get(n,'p')+list(n,'li').join('。')]));
 add('scenes',all(index,'.sol').length===4?'四类解决方案':'解决方案',one(index,'#solutions')?'index#solutions':'solutions',get(one(index,'#solutions'),'p')||get(one(solutions,'.page-hero'),'p'),all(index,'.sol').map(n=>[get(n,'h3'),get(n,'p')+list(one(n,'.sol__pills'),'span').join('、')]));
 // Use the actual gallery images and descriptive text instead of indexing sample readings.
 const screens = new Map();
@@ -173,7 +172,7 @@ for (const [key,d] of Object.entries(docs)) {
 assert.equal(Object.keys(definitions).length,Object.values(docs).filter(d=>d.family).length,'Missing catalog entry');
 assert(docs.faq.features.length >= 4);
 assert.deepEqual(all(one(index,'#products'),'.product__body').map(n=>one(n,'.detail-jump').attr.href),
-  ['scada','gateway','rack-pc'].map(key=>docs[key].href));
+  ['scada','gateway','rack-pc','screen-overview'].map(key=>docs[key].href));
 assert.equal(docs.architecture.features.length,4);
 assert.equal(docs.cases.features.length,3);
 assert.equal(screenRows.length,screens.size);
@@ -206,9 +205,10 @@ function collect(page, root) {
     const {tag,attr={},children} = node;
     const id = attr.id || '';
     if (['header','script','style','template','noscript'].includes(tag) || ['mxEmpty','mxClear','toTop'].includes(id)) return;
-    const key = attr['data-catalog-product'] || (page === 'products' && sources.get(id));
+    const key = attr['data-catalog-product'] || (page === 'products' && sources.get(id)) ||
+      (page === 'index' && id === 'screen-overview' && id);
     const boundary = key || tag === 'section' || tag === 'footer' ||
-      (id && (tag === 'article' || /^(?:software-demo|screen-overview|team|contact-details|faq-\d+)$/.test(id)));
+      (id && (tag === 'article' || /^(?:software-demo|team|contact-details|faq-\d+)$/.test(id)));
     if (boundary) group = {words:[], headings:[], samples:[]};
     if (group) {
       if (tag === 'sample') { group.samples.push(txt(node)); return; }
