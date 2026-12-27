@@ -66,19 +66,7 @@
     'rack-pc': {
       imageAlt: '汇能智能 HN-GK9800 机架工控一体机，前面板带双侧把手、门锁和通风格栅',
       caption: 'HN-GK9800 机架工控一体机外观示意',
-      lead: 'HN-GK9800 是一款机架式工控机，可与采集网关、交换机同柜安装。搭配 HN-SCADA 后台，可集中记录设备状态、告警和历史曲线。',
-      specHeading: '选型要点',
-      featureHeading: '项目应用',
-      specs: [
-        ['产品型号', 'HN-GK9800'],
-        ['机柜空间', '核对安装宽度、可用高度和柜内深度，预留走线与散热空间'],
-        ['主机配置', '按监控点数、采集周期和历史数据保存时长确定处理器、内存与存储容量'],
-        ['现场接线', '核对柜内供电、站内网络和本地维护所需的接口']
-      ],
-      features: [
-        ['监控屏柜集成', '与采集网关、交换机一起装入屏柜，交付前可按点位表逐项核对后台读数。'],
-        ['既有机柜改造', '更换主机前，先核对安装位置和接线，再确认原有监控软件、项目文件与新主机的兼容性。']
-      ],
+      source: 'rack-pc',
       related: ['system', 'scada', 'desktop-pc']
     },
     'desktop-pc': {
@@ -166,7 +154,32 @@
       features: [['存量设备复用', '核对仍可运行的设备和规约，将可复用的硬件纳入新方案。'], ['平稳切换', '通过并行运行及逐点比对核验数据，再按施工安排分段切换。']],
       related: ['custom', 'gateway', 'survey']
     },
-    system: { source: 'ems', caption: '', imageAlt: 'HN-ZC 智能电气监控系统总成，五联屏柜正面实物', related: ['gateway', 'scada', 'commissioning'] }
+    system: {
+      imageAlt: 'HN-ZC 智能电气监控系统总成，五联屏柜正面实物',
+      caption: '',
+      lead: '面向需要“整套交付”的项目：屏柜、通信管理机、监控主机、交换与 UPS、上位机软件在厂内装配并预调试完成，现场只做外部接线与联调。对业主来说是一个责任方，对施工方来说是一批到场即装的柜子。',
+      context: ['适用场景', '不想自己攒柜子、担心多家供货互相推诿、现场工期紧没时间逐台调试的项目。一套总成，柜内所有连接在出厂前就做完了。'],
+      specHeading: '技术参数',
+      featureHeading: '系统配套',
+      specs: [
+        ['柜体规格', '2200×800×600（H×W×D）标准屏柜，可按间隔数定制'],
+        ['防护等级', 'IP54（室内），可选 IP65'],
+        ['供电', 'AC 220V 双路输入，含 UPS 后备 ≥30 min'],
+        ['单柜配置', '通信管理机 1 台 + 监控主机 1–2 台 + 交换机 1–2 台'],
+        ['接入规模', '单柜可接 200–600 台现场设备，按点位规模扩容'],
+        ['交付内容', '柜体、硬件、软件、点表、接线图、调试记录、操作手册'],
+        ['交付周期', '标准配置 3–4 周；含柜型定制 5–6 周']
+      ],
+      features: [
+        ['柜体定制', '标准 2200×800×600 屏柜，按间隔数量、进出线方式与安装空间调整尺寸与开孔。'],
+        ['硬件成套', '通信管理机、监控主机、交换机、UPS、配线架统一选型，接口数量按点表核算。'],
+        ['出厂预调试', '点表配置、规约联调、画面预置在厂内完成，出厂附调试记录。'],
+        ['现场快装', '柜内线缆已预接并套标号管，到场只做外部电源与通信接入。'],
+        ['软件预装', 'HN-SCADA 预装并完成授权，通电即可打开一次系统图。'],
+        ['交付资料', '柜体图、接线图、点表、调试记录与操作手册成册交付。']
+      ],
+      related: ['gateway', 'scada', 'commissioning']
+    }
   };
 
   const familyNames = { hw: '硬件', sw: '软件', sv: '服务' };
@@ -528,7 +541,11 @@
   getCatalog(scope);
   let activeSlug = null;
   let lastHash = null;
-  const slugFromLocation = () => location.hash.startsWith('#detail/') ? location.hash.slice('#detail/'.length) || 'unknown' : null;
+  function slugFromLocation() {
+    // 旧的第三栏书签仍然对应系统总成。
+    if (/^#ems(?:-title|-specs)?$/.test(location.hash)) return 'system';
+    return location.hash.startsWith('#detail/') ? location.hash.slice('#detail/'.length) || 'unknown' : null;
+  }
 
   function catalogLinks() {
     return Array.from(scope.querySelectorAll('[data-catalog-link]'));

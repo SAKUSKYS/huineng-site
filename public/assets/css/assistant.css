@@ -320,7 +320,7 @@ html:has(.hn-viewer[open]){overflow:hidden}
 .hn-viewer-bar .hn-view-alternate[hidden]{display:none}
 @media(max-width:470px){
   .hn-viewer-bar{gap:1px;padding:0 4px}
-  .hn-viewer-bar strong{font-size:12px;max-width:8em}
+  .hn-viewer-bar strong{font-size:12px;max-width:10em;text-wrap:balance}
   .hn-viewer-bar .hn-view-alternate{font-size:12px;padding:0 6px}
   .hn-viewer-bar button{width:28px}
   .hn-viewer-bar [data-scale="0"]{width:39px;font-size:12px}

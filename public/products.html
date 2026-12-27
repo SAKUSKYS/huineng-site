@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>产品中心 — 汇能智能（温州）有限公司</title>
-<meta name="description" content="汇能智能产品中心：HN-SCADA 电气监控后台系统、HN-WG 智能电力数据采集网关、HN-ZC 智能电气监控系统总成，以及面向存量现场的系统定制开发服务。">
+<meta name="description" content="汇能智能产品中心：HN-SCADA 电气监控后台系统、HN-WG 智能电力数据采集网关、HN-GK9800 机架工控一体机，以及面向存量现场的系统定制开发服务。">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/assistant.css">
 <link rel="stylesheet" href="assets/css/mascot.css">
@@ -46,18 +46,18 @@
     <div class="product-hero__content">
       <div class="crumb"><a href="index.html">首页</a><i>/</i><span>产品中心</span></div>
       <h1><span>三条产品线，</span><em>一套数据底座</em></h1>
-      <p>从现场采集、后台监控到能效分析，产品之间共享同一套点位模型与权限体系。可以先上一套后台，再按需扩展网关与能源模块，避免一次性过度投入。</p>
+      <p>HN-WG 网关采集现场仪表数据，<span class="keep-phrase">HN-SCADA</span> 监控后台在 <span class="keep-phrase">HN-GK9800</span> 机架工控一体机上运行。站点已有主机或网关时，可先核对接口和软件兼容性，再决定哪些设备可以沿用。</p>
       <nav class="product-hero__links" aria-label="跳转至产品和服务详情">
         <a href="#scada">HN-SCADA 监控后台</a>
         <a href="#gateway">HN-WG 采集网关</a>
-        <a href="#ems">HN-ZC 系统总成</a>
+        <a href="#rack-pc">HN-GK 机架工控一体机</a>
         <a href="#custom">定制开发</a>
       </nav>
     </div>
 
     <svg class="product-hero__diagram" viewBox="0 0 640 336" role="img" aria-labelledby="product-flow-title" aria-describedby="product-flow-description">
-      <title id="product-flow-title">现场仪表经 HN-WG 网关接入 HN-SCADA 后台</title>
-      <desc id="product-flow-description">左侧多功能电力仪表经现场规约将数据送至中部采集网关，再上送至右侧监控后台。下方括线标明 HN-ZC 系统总成包含现场仪表、采集网关和监控后台。</desc>
+      <title id="product-flow-title">现场仪表经 HN-WG 网关接入 HN-GK 机架工控一体机</title>
+      <desc id="product-flow-description">采集网关读取现场仪表数据，上传至 HN-GK9800 机架工控一体机，由主机上的 HN-SCADA 后台显示运行状态。</desc>
       <defs>
         <linearGradient id="product-flow-surface" x2=".8" y2="1">
           <stop stop-color="#fff"/><stop offset="1" stop-color="#e5f0ff"/>
@@ -65,6 +65,9 @@
         <linearGradient id="product-flow-screen" x2="0" y2="1">
           <stop stop-color="#fff"/><stop offset="1" stop-color="#eaf4ff"/>
         </linearGradient>
+        <clipPath id="product-flow-rack">
+          <path d="M430 144h8l29-33h116l29 33h8v60h-190z"/>
+        </clipPath>
         <linearGradient id="product-flow-route">
           <stop stop-color="#5594e6"/><stop offset="1" stop-color="#1677e7"/>
         </linearGradient>
@@ -79,7 +82,7 @@
       <image class="product-photo" href="assets/img/meter-front.webp" x="21" y="74" width="133" height="133"/>
       <use class="product-photo" href="#gw-device" x="228" y="124"/>
 
-      <g stroke="#477db9" stroke-width="1.65" stroke-linejoin="round">
+      <g transform="translate(109 -47) scale(.79)" stroke="#477db9" stroke-width="1.65" stroke-linejoin="round">
         <rect x="452" y="71" width="157" height="108" rx="6" fill="#cadff8"/>
         <rect x="445" y="72" width="157" height="108" rx="6" fill="url(#product-flow-surface)"/>
         <rect x="452" y="79" width="143" height="89" rx="2" fill="url(#product-flow-screen)" stroke="#89aed8"/>
@@ -94,25 +97,28 @@
         <circle cx="524" cy="174" r="1.6" fill="#6199d8" stroke="none"/>
         <path d="M515 180h19l4 15h-27z" fill="url(#product-flow-surface)"/>
         <path d="M506 194h39l9 7h-57z" fill="#f7fbff"/>
-        <path d="M497 201h57" stroke-width="2.4" stroke-linecap="round"/>
       </g>
+      <image clip-path="url(#product-flow-rack)" href="assets/img/catalog/rack-pc.svg" x="421" y="90" width="208" height="136.5"/>
 
       <g fill="none" stroke="url(#product-flow-route)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M153 154h25v11h47m-5-5 5 5-5 5m169-8h16v-29h30m-5-5 5 5-5 5"/>
+        <path d="M153 154h25v11h47m-5-5 5 5-5 5m169-8h14v-18h25m-5-5 5 5-5 5"/>
         <circle cx="154" cy="154" r="3.2" fill="#f3f8ff"/>
         <circle cx="389" cy="162" r="3.2" fill="#f3f8ff"/>
       </g>
 
       <g fill="none" stroke="#749ac7" stroke-width="1.4" stroke-linecap="round">
         <path d="M90 211v16m216-16v16m219-16v16"/>
-        <path d="M21 265v9q0 8 8 8H601q8 0 8-8v-9M315 282v10"/>
         <circle cx="90" cy="227" r="2.1" fill="#f3f8ff"/><circle cx="306" cy="227" r="2.1" fill="#f3f8ff"/><circle cx="525" cy="227" r="2.1" fill="#f3f8ff"/>
       </g>
       <g class="product-hero__diagram-labels" fill="#234f80" font-size="19" font-weight="700" text-anchor="middle">
         <text x="90" y="251">现场仪表</text>
-        <text x="306" y="251">采集网关</text>
-        <text x="525" y="251">监控后台</text>
-        <text x="315" y="315">HN-ZC 系统总成</text>
+        <text x="306" y="251">HN-WG 采集网关</text>
+        <text x="525" y="251">HN-GK 机架工控一体机</text>
+        <g font-size=".85em" font-weight="500" fill="#49688c">
+          <text x="90" y="282">测量电流与电压</text>
+          <text x="306" y="282">解析并上传数据</text>
+          <text x="525" y="282">运行 HN-SCADA 后台</text>
+        </g>
       </g>
     </svg>
   </div>
@@ -682,171 +688,43 @@
       </div>
     </article>
 
-    <article class="pdetail" id="ems" aria-labelledby="ems-title">
-      <header class="pdetail__overview">
+    <article class="pdetail" id="rack-pc" aria-labelledby="rack-pc-title">
+      <header class="pdetail__overview pdetail__overview--rack">
         <div class="pdetail__intro">
-          <div class="pdetail__no">PRODUCT 03 / HN-ZC</div>
-          <h2 id="ems-title">智能电气监控系统总成</h2>
-          <p>面向需要“整套交付”的项目：屏柜、通信管理机、监控主机、交换与 UPS、上位机软件在厂内装配并预调试完成，现场只做外部接线与联调。对业主来说是一个责任方，对施工方来说是一批<span class="keep-phrase">到场即装的柜子。</span></p>
-          <a class="detail-jump" href="products.html#detail/system" data-catalog-link="system">查看产品详情 <span aria-hidden="true">→</span></a>
+          <div class="pdetail__no">PRODUCT 03 / HN-GK</div>
+          <h2 id="rack-pc-title">机架工控一体机</h2>
+          <p>HN-GK9800 是一款机架式工控机，可与采集网关、交换机同柜安装。搭配 HN-SCADA 后台，可集中记录设备状态、告警和历史曲线。</p>
+          <a class="detail-jump" href="products.html#detail/rack-pc" data-catalog-link="rack-pc">查看产品详情 <span aria-hidden="true">→</span></a>
         </div>
+        <img class="rack-photo" src="assets/img/catalog/rack-pc.svg" width="640" height="420" loading="lazy" alt="HN-GK9800 机架工控一体机正面外观">
         <aside class="pdetail__context">
           <h3>适用场景</h3>
-          <p>不想自己攒柜子、担心多家供货互相推诿、现场工期紧没时间逐台调试的项目。一套总成，柜内所有连接在出厂前就做完了。</p>
+          <p>适合需要集中安装监控主机的配电房、工厂和新能源场站，可用于新建监控屏柜或更换原有主机。</p>
         </aside>
       </header>
 
-      <div class="pdetail__features">
-        <h3 class="pdetail__heading">系统配套</h3>
-        <ul class="pdetail__grid system-functions">
-          <li class="pdetail__feature">
-            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
-              <g transform="translate(38 15)"><g transform="translate(0 0) scale(0.31599)" class="cabinet-photo">
-                          <!-- 五联柜原图的四角 (63,179) (596,184) (588,465) (70,488) 映射到正视矩形。 -->
-            <foreignObject x="4" y="7" width="530" height="298" style="overflow:hidden">
-              <div xmlns="http://www.w3.org/1999/xhtml" style="width:530px;height:298px;overflow:hidden">
-                <img src="assets/img/cabinet-front.png" alt="" style="display:block;width:650px;height:650px;max-width:none;transform-origin:0 0;transform:matrix3d(0.8783730151,-0.0085468536,0,-0.0001684073,-0.0198984178,0.9110945894,0,-0.0000895218,0,0,1,0,-51.7756831631,-162.5474797324,0,1)"/>
-              </div>
-            </foreignObject>
-                        </g></g>
-              <path class="wire" d="M34 16H24v97h10M20 20l8-8m-8 105 8-8M42 119v6h163v-8"/>
-              <text class="ink" x="12" y="70">高</text>
-              <rect x="111" y="116" width="25" height="17" rx="3" fill="#f0f8ff"/>
-              <text class="ink" x="123" y="130">宽</text>
-              <rect class="metal" x="229" y="16" width="30" height="95" rx="2"/>
-              <path class="soft-wire" d="M236 22v83m17-83v83M240 32h9m-9 5h9m-9 5h9"/>
-              <path class="wire" d="M229 117v7h30v-7"/>
-              <path class="signal" d="M244 16V9h47v15m-4-5 4 5 4-5"/>
-              <text class="ink" x="244" y="139">深</text>
-              <text class="label" x="289" y="40">出线</text>
-              <text class="label" x="289" y="55">方向</text>
-              <path class="soft-wire dash" d="M267 71h43v40h-43z"/>
-              <text class="label" x="289" y="87">安装</text>
-              <text class="label" x="289" y="102">空间</text>
-            </svg>
-            <h4>柜体定制</h4>
-            <p>标准 2200×800×600 屏柜，按间隔数量、进出线方式与安装空间调整尺寸与开孔。</p>
-          </li>
-          <li class="pdetail__feature">
-            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
-              <use href="#gw-device" transform="translate(9 28) scale(.89)"/>
-              <text class="ink" x="81" y="116">通信管理机</text>
-              <path class="wire" d="M151 65h21m-6-5 6 5-6 5"/>
-              <rect class="paper" x="178" y="16" width="129" height="112" rx="5"/>
-              <path class="soft-wire" d="M185 22v99m115-99v99"/>
-              <rect class="tag" x="191" y="24" width="103" height="28" rx="3"/>
-              <circle class="point" cx="200" cy="38" r="2.5"/>
-              <text class="ink" x="247" y="42">监控主机</text>
-              <rect class="tag" x="191" y="57" width="103" height="29" rx="3"/>
-              <text class="label" x="242" y="70">交换机 + 配线架</text>
-              <path stroke="#5784aa" stroke-width="4" stroke-dasharray="4 5" stroke-linecap="butt" d="M201 79h86"/>
-              <rect class="metal" x="191" y="91" width="103" height="29" rx="3"/>
-              <text class="ink" x="244" y="110">UPS</text>
-              <path class="signal" d="M203 98l-4 7h6l-4 7"/>
-            </svg>
-            <h4>硬件成套</h4>
-            <p>通信管理机、监控主机、交换机、UPS、配线架统一选型，接口数量按点表核算。</p>
-          </li>
-          <li class="pdetail__feature">
-            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
-              <text class="ink" x="81" y="23">厂内联调台</text>
-              <image href="assets/img/hn9200-a-thumb.png" x="12" y="29" width="140" height="93"/>
-              <path class="wire" d="M13 124h137M152 75h24m-5-5 5 5-5 5"/>
-              <rect class="paper" x="182" y="18" width="126" height="108" rx="6"/>
-              <path class="soft-wire" d="M182 45h126"/>
-              <text class="ink" x="245" y="36">调试记录</text>
-              <path class="signal" d="M194 61l4 4 8-9m-12 29 4 4 8-9m-12 29 4 4 8-9"/>
-              <text class="label" x="254" y="65">点表逐项校验</text>
-              <text class="label" x="254" y="89">规约通信联调</text>
-              <text class="label" x="254" y="113">监控画面预置</text>
-            </svg>
-            <h4>出厂预调试</h4>
-            <p>点表配置、规约联调、画面预置在厂内完成，出厂附调试记录。</p>
-          </li>
-          <li class="pdetail__feature">
-            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
-              <g transform="translate(213 13)"><clipPath id="install-panel"><rect width="88" height="117" rx="1"/></clipPath><g clip-path="url(#install-panel)"><image href="assets/img/cabinet-front.png" x="-71.12" y="-72.77" width="261.19" height="261.34" preserveAspectRatio="none"/></g></g>
-              <rect class="tag" x="14" y="32" width="80" height="27" rx="5"/>
-              <text class="ink" x="54" y="50">外部电源</text>
-              <rect class="tag" x="14" y="79" width="80" height="27" rx="5"/>
-              <text class="ink" x="54" y="97">通信线</text>
-              <text class="label" x="153" y="25">柜内预接</text>
-              <path class="wire" d="M95 45h112m-5-4 5 4-5 4"/>
-              <path class="signal" d="M95 92h112m-5-4 5 4-5 4"/>
-              <rect class="paper" x="133" y="37" width="37" height="16" rx="2"/>
-              <rect class="paper" x="133" y="84" width="37" height="16" rx="2"/>
-              <text class="label" x="151" y="50">01</text>
-              <text class="label" x="151" y="97">02</text>
-              <text class="label" x="109" y="129">到场只接外部线路</text>
-            </svg>
-            <h4>现场快装</h4>
-            <p>柜内线缆已预接并套标号管，到场只做外部电源与<span class="keep-phrase">通信接入。</span></p>
-          </li>
-          <li class="pdetail__feature">
-            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
-              <use href="#gw-device" transform="translate(9 38) scale(.72)"/>
-              <text class="label" x="67" y="112">采集网关</text>
-              <path class="wire" d="M126 69h20m-5-5 5 5-5 5"/>
-              <rect class="paper" x="152" y="16" width="155" height="101" rx="6"/>
-              <path class="wire" d="M159 99h140m-69 18v11m-28 0h56"/>
-              <text class="ink" x="198" y="36">HN-SCADA</text>
-              <path class="signal" d="M245 31l4 4 8-9"/>
-              <text class="label" x="280" y="36">已授权</text>
-              <path class="soft-wire" d="M164 46h131m-66 0v19m-51 0h103m-103 0v25m51-25v25m52-25v25"/>
-              <path class="wire" d="M171 71h14v11h-14zM222 71h14v11h-14zM274 71h14v11h-14z" fill="#e3f1ff"/>
-              <circle class="point" cx="229" cy="46" r="3"/>
-            </svg>
-            <h4>软件预装</h4>
-            <p>HN-SCADA 预装并完成授权，通电即可打开一次系统图。</p>
-          </li>
-          <li class="pdetail__feature">
-            <svg class="pdetail__visual" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
-              <rect class="metal" x="30" y="22" width="120" height="113" rx="5"/>
-              <rect class="paper" x="25" y="17" width="120" height="113" rx="5"/>
-              <rect class="paper" x="20" y="12" width="120" height="113" rx="5"/>
-              <path class="soft-wire" d="M29 12v113"/>
-              <text class="ink" x="84" y="34">HN-ZC</text>
-              <g transform="translate(39 43) scale(.54)"><g transform="translate(0 0) scale(0.31599)" class="cabinet-photo">
-                          <!-- 五联柜原图的四角 (63,179) (596,184) (588,465) (70,488) 映射到正视矩形。 -->
-            <foreignObject x="4" y="7" width="530" height="298" style="overflow:hidden">
-              <div xmlns="http://www.w3.org/1999/xhtml" style="width:530px;height:298px;overflow:hidden">
-                <img src="assets/img/cabinet-front.png" alt="" style="display:block;width:650px;height:650px;max-width:none;transform-origin:0 0;transform:matrix3d(0.8783730151,-0.0085468536,0,-0.0001684073,-0.0198984178,0.9110945894,0,-0.0000895218,0,0,1,0,-51.7756831631,-162.5474797324,0,1)"/>
-              </div>
-            </foreignObject>
-                        </g></g>
-              <text class="label" x="84" y="114">图纸与记录</text>
-              <path class="wire" d="M150 72h25m-5-5 5 5-5 5"/>
-              <rect class="tag" x="181" y="19" width="124" height="27" rx="5"/>
-              <rect class="tag" x="181" y="59" width="124" height="27" rx="5"/>
-              <rect class="tag" x="181" y="99" width="124" height="27" rx="5"/>
-              <text class="ink" x="243" y="37">柜体 / 接线图</text>
-              <text class="ink" x="243" y="77">点表 / 调试记录</text>
-              <text class="ink" x="243" y="117">操作手册</text>
-            </svg>
-            <h4>交付资料</h4>
-            <p>柜体图、接线图、点表、调试记录与操作手册成册交付。</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="pdetail__specs">
-        <h3 class="pdetail__heading" id="ems-specs">技术参数</h3>
-        <div class="pdetail__tables">
-          <table class="pdetail__table">
-            <caption>柜体与配置</caption>
+      <div class="rack-planning">
+        <div class="pdetail__features">
+          <h3 class="pdetail__heading">项目应用</h3>
+          <ul class="pdetail__grid">
+            <li class="pdetail__feature">
+              <h4>监控屏柜集成</h4>
+              <p>与采集网关、交换机一起装入屏柜，交付前可按点位表逐项核对后台读数。</p>
+            </li>
+            <li class="pdetail__feature">
+              <h4>既有机柜改造</h4>
+              <p>更换主机前，先核对安装位置和接线，再确认原有监控软件、项目文件与新主机的兼容性。</p>
+            </li>
+          </ul>
+        </div>
+        <div class="pdetail__specs">
+          <h3 class="pdetail__heading" id="rack-pc-specs">选型要点</h3>
+          <table class="pdetail__table" aria-labelledby="rack-pc-specs">
             <tbody>
-              <tr><th scope="row">柜体规格</th><td>2200×800×600（H×W×D）标准屏柜，可按间隔数定制</td></tr>
-              <tr><th scope="row">防护等级</th><td>IP54（室内），可选 IP65</td></tr>
-              <tr><th scope="row">供电</th><td>AC 220V 双路输入，含 UPS 后备 ≥30 min</td></tr>
-              <tr><th scope="row">单柜配置</th><td>通信管理机 1 台 + 监控主机 1–2 台 + 交换机 1–2 台</td></tr>
-            </tbody>
-          </table>
-          <table class="pdetail__table">
-            <caption>接入与交付</caption>
-            <tbody>
-              <tr><th scope="row">接入规模</th><td>单柜可接 200–600 台现场设备，按点位规模扩容</td></tr>
-              <tr><th scope="row">交付内容</th><td>柜体、硬件、软件、点表、接线图、调试记录、操作手册</td></tr>
-              <tr><th scope="row">交付周期</th><td>标准配置 3–4 周；含柜型定制 5–6 周</td></tr>
+              <tr><th scope="row">产品型号</th><td>HN-GK9800</td></tr>
+              <tr><th scope="row">机柜空间</th><td>核对安装宽度、可用高度和柜内深度，预留走线与散热空间</td></tr>
+              <tr><th scope="row">主机配置</th><td>按监控点数、采集周期和历史数据保存时长确定处理器、内存与存储容量</td></tr>
+              <tr><th scope="row">现场接线</th><td>核对柜内供电、站内网络和本地维护所需的接口</td></tr>
             </tbody>
           </table>
         </div>
@@ -1010,7 +888,7 @@
         <ul>
           <li><a href="products.html#scada">电气监控后台</a></li>
           <li><a href="products.html#gateway">数据采集网关</a></li>
-          <li><a href="products.html#ems">系统总成</a></li>
+          <li><a href="products.html#detail/rack-pc">机架工控一体机</a></li>
           <li><a href="products.html#custom">定制开发服务</a></li>
         </ul>
       </div>

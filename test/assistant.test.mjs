@@ -92,6 +92,27 @@ test('硬件目录与分族计数一致，工控机选型同时给出两款产�
   }
 })
 
+test('首页产品线主推机架工控一体机，硬件目录保留完整的系统总成详情', () => {
+  const { HNAnswer: { ask }, HNKnowledge: db } = loadAssistant()
+  const overview = ask('三条产品线是什么？').text
+  assert.match(overview, /机架工控一体机/)
+  assert.doesNotMatch(overview, /总成/)
+  assert.equal(db['rack-pc'].specs[0][1], 'HN-GK9800')
+  assert.equal(db.system.href, 'products.html#detail/system')
+  assert.match(ask('HN-ZC 屏柜尺寸是多少？').text, /2200×800×600/)
+  assert.match(ask('HN-ZC 的交付周期').text, /3–4 周/)
+})
+
+test('一屏总览指向监控大屏，组态设计器仍有独立入口', () => {
+  const { HNAnswer: { ask }, HNFullText: { search } } = loadAssistant()
+  assert.equal(ask('查看一屏总览').links[0].href, 'index.html#screen-overview')
+  assert.equal(search('一屏总览')[0].href, 'index.html#screen-overview')
+  assert.equal(ask('组态设计器').links[0].href, 'products.html#detail/configuration')
+  const link = read('index.html').match(/<a [^>]*id="screen-overview"[^>]*>/)[0]
+  assert.ok(link.includes('href="assets/img/screens/display.png"'))
+  assert.ok(link.includes('data-view-screen="scada"') && link.includes('data-view-detail'))
+})
+
 test('首页、产品详情与小汇使用同一组站点截图', () => {
   const noop = () => {}
   const window = { addEventListener: noop, requestIdleCallback: noop }

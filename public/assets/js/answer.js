@@ -198,6 +198,7 @@
     if (yes(/现场需求沟通|怎么沟通需求|如何沟通需求/)) return reply('consult',db.consult.lead,['form','contact']);
     if (yes(/^(项目数据|项目统计|场站接入与交付)$/)) return reply('stats',lines(db.stats.features.slice(4)),['cases']);
     if (yes(/^(实施步骤|实施流程)$/)) return reply('process',lines(db.process.features),['delivery']);
+    if (!topic && yes(/一屏总览/)) return reply('screen-overview','点击首页的「一屏总览」可以放大查看配电房监控大屏，核对回路状态、负荷和告警。用上方按钮可切换到三维看板。',['screens']);
     if (yes(/三条产品线|有哪几条产品线|几条产品线/)) return reply('overview',names(db.overview.features)+'。\n'+db.overview.lead,['matrix']);
     if (yes(/产品种类|产品类别/)) return reply('matrix',catalog(),['overview']);
     if (yes(/案例|实际项目|客户实例|做过.*项目|项目经验|项目实例|成功项目|汽车零部件|抄表工时|故障发现|告警到达|个屋顶|栋厂房|分布式光伏集群|客户名称|项目业绩/)) {

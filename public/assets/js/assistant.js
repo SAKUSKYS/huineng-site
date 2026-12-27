@@ -469,17 +469,17 @@
     zoomTo(0);
     canvas.scrollTo(0, 0);
   }
-  function enlarge(id) {
+  function enlarge(id, detail = false) {
     if (!Object.hasOwn(views, id) || viewer.open) return;
     clearTimeout(idleTimer);
-    renderScreen(id, false);
+    renderScreen(id, detail);
   }
   document.addEventListener('click', event => {
     const link = event.target.closest('a[data-view-screen]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
         event.shiftKey || event.altKey || !viewer.showModal) return;
     event.preventDefault();
-    enlarge(link.dataset.viewScreen);
+    enlarge(link.dataset.viewScreen, link.hasAttribute('data-view-detail'));
   });
   viewer.addEventListener('click', event => {
     const scale = event.target.closest('[data-scale]');
@@ -603,6 +603,21 @@
     const style = help.style;
     if (dy) style.setProperty('--hn-dock-y', dy + 'px');
     else style.removeProperty('--hn-dock-y');
+  }
+  // 窄屏产品导航经过悬浮入口时，把头像收进导航与示意图之间的留白。
+  const productLinks = document.querySelector('.product-hero__links');
+  if (productLinks) {
+    function avoidProductLinks() {
+      const links = productLinks.getBoundingClientRect();
+      const middle = innerHeight / 2;
+      const near = phone.matches && links.width > 0 && links.top < middle + 90 && links.bottom > middle - 90;
+      dock.classList.toggle('is-peek', near);
+      if (near) help.style.setProperty('--hn-dock-y', Math.round(links.bottom + 28 - middle) + 'px');
+      else help.style.removeProperty('--hn-dock-y');
+    }
+    window.addEventListener('scroll', avoidProductLinks, {passive:true});
+    window.addEventListener('resize', avoidProductLinks);
+    new ResizeObserver(avoidProductLinks).observe(productLinks);
   }
   if (controls && demo) {
     window.addEventListener('scroll', placeDock, {passive:true});

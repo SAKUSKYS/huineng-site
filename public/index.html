@@ -168,7 +168,7 @@
         <ul><li>分项计量</li><li>需量预警</li><li>能效基线</li><li>碳排核算</li></ul>
       </a>
 
-      <a class="cap reveal" href="products.html#detail/configuration" aria-label="查看一屏总览详情">
+      <a class="cap reveal" id="screen-overview" href="assets/img/screens/display.png" data-view-screen="scada" data-view-detail aria-haspopup="dialog" aria-label="一屏总览，放大查看配电房监控大屏">
         <div class="cap__top">
           <div class="cap__ico">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19M9.5 9v11"/><path d="M13 13h5M13 16.5h3"/></svg>
@@ -212,8 +212,8 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="eyebrow">Products</div>
-      <h2 class="product-section-title"><span>三条产品线，</span><span>从软件到后台总成</span></h2>
-      <p>后台系统负责“看得清、控得住”，网关负责“采得全、传得稳”，系统总成负责“装得齐、交得快”。三者可独立部署，也可组合交付。</p>
+      <h2 class="product-section-title"><span>三条产品线，</span><span>从软件到机架工控一体机</span></h2>
+      <p>采集网关把现场数据送到机架工控一体机，监控后台在主机上运行。值班人员可以查看设备状态、处理告警、回看历史曲线。</p>
     </div>
 
     <div class="fam-entry reveal">
@@ -357,29 +357,19 @@
     </article>
 
     <article class="product reveal">
-      <div class="product__visual product__visual--assembly">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" fill="none" aria-hidden="true">
-          <g transform="translate(32 16) scale(0.84758)" class="cabinet-photo">
-            <!-- 五联柜原图的四角 (63,179) (596,184) (588,465) (70,488) 映射到正视矩形。 -->
-            <foreignObject x="4" y="7" width="530" height="298" style="overflow:hidden">
-              <div xmlns="http://www.w3.org/1999/xhtml" style="width:530px;height:298px;overflow:hidden">
-                <img src="assets/img/cabinet-front.png" alt="" style="display:block;width:650px;height:650px;max-width:none;transform-origin:0 0;transform:matrix3d(0.8783730151,-0.0085468536,0,-0.0001684073,-0.0198984178,0.9110945894,0,-0.0000895218,0,0,1,0,-51.7756831631,-162.5474797324,0,1)"/>
-              </div>
-            </foreignObject>
-          </g>
-          <text x="260" y="311" text-anchor="middle" fill="#49627b" font-size="12" font-family="inherit">通信管理机 · 监控主机 · UPS · 端子排　2200×800×600</text>
-        </svg>
+      <div class="product__visual product__visual--rack">
+        <img src="assets/img/catalog/rack-pc.svg" width="640" height="420" loading="lazy" alt="汇能智能 HN-GK9800 机架工控一体机正面外观">
       </div>
       <div class="product__body">
-        <span class="product__tag">柜体总成 · HN-ZC</span>
-        <h3>智能电气监控系统总成</h3>
-        <p>从通信管理机、监控主机到上位机软件，成套装配在标准屏柜里出厂。现场只需接线、上电、联调，不必再分别采购柜体、硬件和软件。</p>
-        <a class="detail-jump" href="products.html#detail/system">查看产品详情 <span aria-hidden="true">→</span></a>
+        <span class="product__tag">监控主机 · HN-GK9800</span>
+        <h3>机架工控一体机</h3>
+        <p>HN-GK9800 在站内机柜中运行 HN-SCADA 监控后台，接收采集网关上传的数据。发生告警时，值班人员可以回看负荷曲线，核对当时的电流、电压和开关状态。</p>
+        <a class="detail-jump" href="products.html#detail/rack-pc">查看产品详情 <span aria-hidden="true">→</span></a>
         <ul class="feature-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>通信管理机 + 监控主机 + 交换机 + UPS 一体化成套，柜内预接线预调试</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>柜型按间隔数量与安装空间定制，2200×800×600 标准柜可选</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>出厂前完成点表配置与通信联调，到场通电即出一次系统图</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>附柜体图、接线图、点表与调试记录，交付即具备投运条件</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>与采集网关、交换机同柜安装，便于集中维护</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>按测点数量、采集周期和数据保存时长配置主机</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>根据柜内空间规划走线、散热和检修位置</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>更换旧主机前，核对监控软件和项目文件的兼容性</li>
         </ul>
       </div>
     </article>
@@ -1030,7 +1020,7 @@
         <ul>
           <li><a href="products.html#scada">电气监控后台</a></li>
           <li><a href="products.html#gateway">数据采集网关</a></li>
-          <li><a href="products.html#ems">系统总成</a></li>
+          <li><a href="products.html#detail/rack-pc">机架工控一体机</a></li>
           <li><a href="products.html#custom">定制开发服务</a></li>
         </ul>
       </div>
