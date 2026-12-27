@@ -90,9 +90,8 @@
     scada: { source: 'scada', screen: 'distribution', caption: '配电房三维看板',
       imageAlt: '配电房三维全景、开关柜测点与进线负荷趋势', related: ['gateway', 'screen-overview', 'configuration', 'system'] },
     'screen-overview': {
-      source: 'screen-overview', screen: 'display', detailOf: 'scada',
-      caption: '配电房监控大屏 · 点击放大后可切换三维看板',
-      imageAlt: '配电房一次系统图、进线负荷曲线和告警记录',
+      source: 'screen-overview', gallery: true,
+      caption: '点击画面放大查看，也可切换至三维看板',
       related: ['scada', 'rack-pc', 'configuration']
     },
     pv: {
@@ -295,7 +294,10 @@
       ],
       related: ['gateway', 'pv', 'storage']
     });
-    const catalog = { matrix, entries, entriesBySlug, view: scope.querySelector('[data-catalog-detail]'), active: null };
+    const view = scope.querySelector('[data-catalog-detail]');
+    // 切换详情时复用同一个轮播节点，保留选中的场景和播放状态。
+    const gallery = view.querySelector('[data-screen-carousel]');
+    const catalog = { matrix, entries, entriesBySlug, view, gallery, active: null };
     catalogs.set(scope, catalog);
     setupSearch(catalog);
     return catalog;
@@ -436,6 +438,26 @@
     return features;
   }
 
+  function productImage(entry) {
+    const image = node('img', 'catalog-detail__image');
+    if (entry.screen) image.classList.add('catalog-detail__image--screen');
+    image.src = entry.screen ? 'assets/img/screens/' + entry.screen + '.png'
+      : window.huinengCatalogImages?.[entry.slug] || 'assets/img/catalog/' + entry.slug + '.svg';
+    image.alt = entry.imageAlt || entry.title + '绘描';
+    image.width = entry.screen ? 1440 : 640;
+    image.height = entry.screen ? 900 : 420;
+    image.decoding = 'async';
+    if (!entry.screen) return image;
+
+    const open = node('a', 'catalog-screen');
+    open.href = image.src;
+    open.dataset.viewScreen = entry.slug;
+    open.setAttribute('aria-label', '放大查看' + entry.caption);
+    open.setAttribute('aria-haspopup', 'dialog');
+    open.append(image);
+    return open;
+  }
+
   function renderDetail(catalog, entry) {
     const { view, entriesBySlug } = catalog;
     const hero = node('section', 'catalog-detail__hero');
@@ -465,24 +487,7 @@
     headline.append(contact);
 
     const figure = node('figure', 'catalog-detail__figure');
-    const image = node('img', 'catalog-detail__image');
-    if (entry.screen) image.classList.add('catalog-detail__image--screen');
-    image.src = entry.screen ? 'assets/img/screens/' + entry.screen + '.png'
-      : window.huinengCatalogImages?.[entry.slug] || 'assets/img/catalog/' + entry.slug + '.svg';
-    image.alt = entry.imageAlt || entry.title + '绘描';
-    image.width = entry.screen ? 1440 : 640;
-    image.height = entry.screen ? 900 : 420;
-    image.decoding = 'async';
-    if (entry.screen) {
-      const open = node('a', 'catalog-screen');
-      open.href = image.src;
-      open.dataset.viewScreen = entry.detailOf || entry.slug;
-      if (entry.detailOf) open.dataset.viewDetail = '';
-      open.setAttribute('aria-label', '放大查看' + (entry.detailOf ? entry.code : entry.caption));
-      open.setAttribute('aria-haspopup', 'dialog');
-      open.append(image);
-      figure.append(open);
-    } else figure.append(image);
+    figure.append(entry.gallery ? catalog.gallery : productImage(entry));
     const caption = entry.caption ?? (entry.family === 'sv' ? '服务场景示意' : '产品绘描示意');
     if (caption) figure.append(node('figcaption', '', caption));
 

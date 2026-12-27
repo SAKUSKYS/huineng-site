@@ -716,7 +716,7 @@
         <div class="pdetail__intro">
           <div class="pdetail__no">PRODUCT 04 / 监控大屏</div>
           <h2 id="screen-overview-title">一屏总览</h2>
-          <p>把一次系统图、进线负荷和告警记录放在同一张监控大屏上。值班人员先看异常发生在哪个回路，再对照同一时段的负荷曲线，判断需要优先检查的设备。</p>
+          <p>在同一张大屏上查看设备状态、运行曲线和告警记录，核对异常发生前后的变化。</p>
           <a class="detail-jump" href="products.html#detail/screen-overview" data-catalog-link="screen-overview">查看产品详情 <span aria-hidden="true">→</span></a>
         </div>
         <a class="pdetail__image" href="products.html#detail/screen-overview" data-catalog-link="screen-overview" aria-label="查看一屏总览详情">
@@ -724,7 +724,7 @@
         </a>
         <aside class="pdetail__context">
           <h3>适用场景</h3>
-          <p>配电房看开关状态和进线负荷，光伏电站看发电功率，储能电站看电池荷电状态和充放电功率。</p>
+          <p>配电房看进线负荷，光伏电站对照辐照度与发电功率，储能电站跟踪荷电状态和充放电功率。</p>
         </aside>
       </header>
 
@@ -749,6 +749,8 @@
               <tr><th scope="row">一次系统图</th><td>进线、母线、开关及各出线回路的运行状态</td></tr>
               <tr><th scope="row">负荷趋势</th><td>电流、电压、功率及分时变化曲线</td></tr>
               <tr><th scope="row">告警记录</th><td>发生时间、设备名称、异常类型和告警等级</td></tr>
+              <tr><th scope="row">光伏监控</th><td>实时功率、当日发电量、出力曲线和逆变器状态</td></tr>
+              <tr><th scope="row">储能监控</th><td>荷电状态、充放电功率、电池温差和日内充放电计划</td></tr>
               <tr><th scope="row">显示终端</th><td>值班室大屏、桌面工作站和移动端，按屏幕尺寸调整布局</td></tr>
             </tbody>
           </table>
@@ -897,7 +899,43 @@
   </div>
 </section>
 
-<main class="catalog-detail" data-catalog-detail hidden></main>
+<main class="catalog-detail" data-catalog-detail hidden>
+  <div role="region" aria-roledescription="轮播" aria-label="监控大屏" data-screen-carousel>
+    <div class="hero__screen">
+      <div class="screen__panel is-active" id="monitor-panel-distribution" role="tabpanel" aria-labelledby="monitor-tab-distribution" aria-hidden="false">
+        <a class="screen__open catalog-screen" href="assets/img/screens/display.png" data-view-detail data-view-screen="scada" aria-label="放大查看配电房监控" aria-haspopup="dialog">
+          <img src="assets/img/screens/display.png" width="1440" height="900" alt="配电房一次系统图、进线负荷曲线和告警记录" loading="lazy" decoding="async">
+          <span aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>放大查看</span>
+        </a>
+      </div>
+      <div class="screen__panel" id="monitor-panel-solar" role="tabpanel" aria-labelledby="monitor-tab-solar" aria-hidden="true">
+        <a class="screen__open catalog-screen" href="assets/img/screens/solar-monitor.png" data-view-detail data-view-screen="pv" aria-label="放大查看光伏电站监控" aria-haspopup="dialog">
+          <img src="assets/img/screens/solar-monitor.png" width="1440" height="900" alt="光伏电站实时功率、当日发电量、出力曲线与逆变器状态" loading="lazy" decoding="async">
+          <span aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>放大查看</span>
+        </a>
+      </div>
+      <div class="screen__panel" id="monitor-panel-storage" role="tabpanel" aria-labelledby="monitor-tab-storage" aria-hidden="true">
+        <a class="screen__open catalog-screen" href="assets/img/screens/storage-monitor.png" data-view-detail data-view-screen="storage" aria-label="放大查看储能电站监控" aria-haspopup="dialog">
+          <img src="assets/img/screens/storage-monitor.png" width="1440" height="900" alt="储能电站荷电状态、充放电功率、电池安全监测与日内计划" loading="lazy" decoding="async">
+          <span aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>放大查看</span>
+        </a>
+      </div>
+    </div>
+    <div class="screen__controls" hidden>
+      <div class="screen__tabs" role="tablist" aria-label="切换大屏">
+        <button type="button" class="screen__tab" id="monitor-tab-distribution" role="tab" aria-controls="monitor-panel-distribution" aria-selected="true" tabindex="0">配电房<span>监控</span></button>
+        <button type="button" class="screen__tab" id="monitor-tab-solar" role="tab" aria-controls="monitor-panel-solar" aria-selected="false" tabindex="-1">光伏电站<span>监控</span></button>
+        <button type="button" class="screen__tab" id="monitor-tab-storage" role="tab" aria-controls="monitor-panel-storage" aria-selected="false" tabindex="-1">储能电站<span>监控</span></button>
+      </div>
+      <button type="button" class="screen__playback" data-screen-playback data-playing="true" aria-label="暂停自动轮播" title="暂停自动轮播">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="screen__pause-icon" d="M7 4v12m6-12v12"/>
+          <path class="screen__play-icon" d="m7 4 9 6-9 6z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</main>
 
 <footer class="site-footer" id="footer">
   <div class="wrap">
@@ -953,6 +991,7 @@
 </button>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/screen-carousel.js"></script>
 <script src="assets/js/catalog.js"></script>
 <script defer src="assets/js/knowledge.js"></script>
 <script defer src="assets/js/answer.js"></script>

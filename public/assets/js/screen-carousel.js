@@ -1,9 +1,6 @@
-/* 首页大屏轮播。多页版直接加载，单文件版使用同一脚本。 */
-(function () {
+/* 首页与一屏总览共用轮播，各自维护播放状态。 */
+document.querySelectorAll('[data-screen-carousel]').forEach(function (carousel) {
   'use strict';
-
-  var carousel = document.querySelector('[data-screen-carousel]');
-  if (!carousel) return;
 
   var viewport = carousel.querySelector('.hero__screen');
   var controls = carousel.querySelector('.screen__controls');
@@ -37,7 +34,8 @@
   }
 
   function canPlay() {
-    return !document.querySelector('.hn-viewer[open]') && playing && visible && !hovered && !document.hidden &&
+    return playing && visible && !hovered && !document.hidden && carousel.isConnected &&
+      !carousel.closest('[hidden]') && !document.querySelector('.hn-viewer[open]') &&
       !carousel.contains(document.activeElement) &&
       !carousel.closest('.page:not(.is-active)');
   }
@@ -135,4 +133,4 @@
 
   controls.hidden = false;
   updatePlayback();
-})();
+});

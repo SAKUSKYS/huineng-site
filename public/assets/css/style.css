@@ -1939,6 +1939,12 @@ body > :is(.hero,.page-hero),.page--enter > :not(.site-header,.to-top){
   background: #f2f7fe;
 }
 
+.catalog-detail__figure [data-screen-carousel] { container-type: inline-size; }
+@container (max-width: 365px) {
+  .catalog-detail__figure .screen__tab span { display: none; }
+  .catalog-detail__figure .screen__tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 .catalog-detail__figure figcaption {
   margin-top: 7px;
   color: #657c94;

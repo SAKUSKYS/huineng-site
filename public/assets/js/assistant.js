@@ -626,8 +626,13 @@
         : null;
       // 手机详情页将入口收至咨询按钮旁，避免遮住正文和大屏。
       const beside = action && Math.abs(action.top - middle) < 138;
-      dock.classList.toggle('is-peek', near || Boolean(beside));
-      const y = near ? links.bottom + 28 : beside ? action.top + action.height / 2 : middle;
+      const gallery = phone.matches && !links.width && !beside
+        ? detail?.querySelector('[data-screen-carousel]')?.closest('figure')?.getBoundingClientRect()
+        : null;
+      const overGallery = gallery && gallery.top < middle + 90 && gallery.bottom > middle - 90;
+      dock.classList.toggle('is-peek', Boolean(near || beside || overGallery));
+      let y = near ? links.bottom + 28 : beside ? action.top + action.height / 2 : middle;
+      if (overGallery) y = gallery.top + gallery.bottom > innerHeight ? gallery.top - 30 : gallery.bottom + 30;
       if (y !== middle) help.style.setProperty('--hn-dock-y', Math.round(y - middle) + 'px');
       else help.style.removeProperty('--hn-dock-y');
     }

@@ -200,8 +200,8 @@
     if (yes(/^(项目数据|项目统计|场站接入与交付)$/)) return reply('stats',lines(db.stats.features.slice(4)),['cases']);
     if (yes(/^(实施步骤|实施流程)$/)) return reply('process',lines(db.process.features),['delivery']);
     if (yes(/产品线/)) return reply('overview',db.overview.title+'分别是'+names(db.overview.features)+'。\n'+db.overview.lead,['matrix','screen-overview']);
-    if (topic==='screen-overview' && !yes(/首页.*(监控大屏|轮播)/) && yes(/查看|看看|想看|看一下|打开|在哪|跳转|放大|预览|演示|怎么用|看什么/)) {
-      return reply(topic,db[topic].lead+'\n打开「一屏总览」详情页，点击配电房监控大屏可以放大画面或切换三维看板。',['scada']);
+    if ((topic==='screen-overview' || yes(/一屏总览/)) && !yes(/首页.*(监控大屏|轮播)/) && yes(/查看|看看|想看|看一下|打开|在哪|跳转|放大|预览|演示|怎么用|看什么|切换|轮播/)) {
+      return reply('screen-overview','打开「一屏总览」详情页，在画面下方切换配电房、光伏电站和储能电站。点击画面可放大查看，再点「三维看板」可查看对应场景。',['scada','pv','storage']);
     }
     if (yes(/产品种类|产品类别/)) return reply('matrix',catalog(),['overview']);
     if (yes(/案例|实际项目|客户实例|做过.*项目|项目经验|项目实例|成功项目|汽车零部件|抄表工时|故障发现|告警到达|个屋顶|栋厂房|分布式光伏集群|客户名称|项目业绩/)) {

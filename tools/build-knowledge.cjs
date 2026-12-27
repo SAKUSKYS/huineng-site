@@ -259,7 +259,8 @@ for (const [key,definition] of Object.entries(park?{...definitions,park}:definit
   const fields = [d.name || d.title,d.model || definition.model,d.summary,d.name && d.name !== d.title && d.title,d.lead,
     ...(d.context || []).flat(),specHeading,...d.specs.flat(),featureHeading,...d.features.flat(),
     ...text,caption,definition.imageAlt];
-  const illustration = definition.screen ? (screens.get(definition.screen) || definition.imageAlt)
+  const illustration = definition.gallery ? all(products,'.screen__panel').map(panel=>one(panel,'img').attr.alt).join(' ')
+    : definition.screen ? (screens.get(definition.screen) || definition.imageAlt)
     : clean([...art,svgText('assets/img/catalog/'+key+'.svg')].join(' '));
   corpus.push({title,href:d.href,names,headings,body:clean(fields.filter(Boolean).join(' ')),illustration:illustration || undefined});
 }

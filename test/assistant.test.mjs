@@ -132,6 +132,29 @@ test('一屏总览先进入独立详情页，预览和组态设计器各有入�
   assert.match(flow, /catalog\/rack-pc\.svg[\s\S]*screens\/display\.png/)
 })
 
+test('一屏总览可切换三种监控大屏，放大时先显示所选场景的监控数据', () => {
+  const html = read('products.html')
+  const detail = html.match(/<main [^>]*data-catalog-detail[\s\S]*?<\/main>/)[0]
+  assert.ok(html.includes('src="assets/js/screen-carousel.js"'))
+  assert.match(detail, /data-screen-carousel[\s\S]*data-screen-playback/)
+  const tabs = [...detail.matchAll(/role="tab" aria-controls="([^"]+)" aria-selected="(true|false)"/g)]
+  const panels = [...detail.matchAll(/id="([^"]+)" role="tabpanel"[^>]*>\s*<a ([^>]+)>\s*<img src="([^"]+)"/g)]
+  assert.equal(tabs.length, 3)
+  assert.equal(panels.length, 3)
+  for (const [i, [id, file]] of [['scada', 'display'], ['pv', 'solar-monitor'], ['storage', 'storage-monitor']].entries()) {
+    const [, panel, link, src] = panels[i]
+    assert.equal(tabs[i][1], panel)
+    assert.equal(tabs[i][2], String(i === 0))
+    assert.equal(src, 'assets/img/screens/' + file + '.png')
+    assert.ok(link.includes('href="' + src + '"'))
+    assert.ok(link.includes('data-view-screen="' + id + '"') && link.includes('data-view-detail'))
+  }
+  const { HNAnswer: { ask } } = loadAssistant()
+  const result = ask('一屏总览怎么切换光伏和储能大屏？')
+  assert.equal(result.links[0].href, 'products.html#detail/screen-overview')
+  assert.match(result.text, /配电房.*光伏电站.*储能电站.*放大/)
+})
+
 test('首页、产品详情与小汇使用同一组站点截图', () => {
   const noop = () => {}
   const window = { addEventListener: noop, requestIdleCallback: noop }
