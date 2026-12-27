@@ -7,7 +7,7 @@ import { createInbox } from './lib/inquiries.mjs'
 import { loadAndroidRelease } from './lib/android.mjs'
 
 const site = join(import.meta.dirname, 'public')
-const pages = ['index.html', 'products.html', 'solutions.html', 'about.html', 'contact.html', 'download.html']
+const pages = ['index.html', 'products.html', 'solutions.html', 'about.html', 'contact.html', 'download.html', 'tour.html']
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
