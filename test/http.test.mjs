@@ -8,7 +8,7 @@ import { createWebsite } from '../server.mjs'
 
 async function fixture(t, publicOrigin = '') {
   const dataDir = await mkdtemp(join(tmpdir(), 'huineng-test-'))
-  const server = createWebsite({ dataDir, publicOrigin })
+  const server = createWebsite({ dataDir, publicOrigin, onlineDemo: false })
   t.after(async () => {
     await new Promise(resolve => server.close(resolve))
     await rm(dataDir, { recursive: true, force: true })

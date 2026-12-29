@@ -8,6 +8,24 @@ import { loadAndroidRelease } from './lib/android.mjs'
 
 const site = join(import.meta.dirname, 'public')
 const pages = ['index.html', 'products.html', 'solutions.html', 'about.html', 'contact.html', 'download.html', 'tour.html']
+const destinations = {
+  project: 'enterprise/#/project-hub',
+  devices: 'enterprise/#/devices',
+  history: 'enterprise/#/history?view=statistics&point=in1.p&days=365',
+  orders: 'enterprise/#/workorders',
+  reports: 'enterprise/#/reports?view=station&point=in1.p',
+  editor: 'enterprise/#/editor',
+  power: 'power/#/display',
+  pv: 'solar/#/display',
+  storage: 'storage/#/display',
+  park: 'enterprise/#/twin',
+  home: '',
+}
+function experienceLink(_, name, style, label) {
+  if (!Object.hasOwn(destinations, name)) throw Error('未知体验场景 ' + name)
+  const path = destinations[name].replaceAll('&', '&amp;')
+  return '<a class="' + style + '" href="https://demo.huinengkj.com/' + path + '" target="_blank" rel="noopener noreferrer">' + label + '</a>'
+}
 const demoSlot = '<!-- customer-login -->'
 const demoLink = '<a class="site-demo" href="https://demo.huinengkj.com/" target="_blank" rel="noopener noreferrer">在线体验</a>'
 // Keep the extra link on one line above the mobile menu breakpoint.
@@ -33,17 +51,17 @@ const headers = {
 }
 
 // Only known pages and public assets enter the HTTP lookup table. No URL maps to an OS filename.
-function readSite() {
+function readSite(showDemo) {
   const files = new Map()
-  const showDemo = process.env.HN_ONLINE_DEMO === '1'
   function add(name) {
     const type = mime[extname(name)]
     if (!type) return
     let bytes = readFileSync(join(site, name))
-    if (showDemo && pages.includes(name) && bytes.includes(demoSlot)) {
+    if (showDemo && pages.includes(name)) {
       bytes = Buffer.from(bytes.toString('utf8')
         .replace('</head>', demoStyle + '</head>')
-        .replace(demoSlot, demoLink))
+        .replace(demoSlot, demoLink)
+        .replace(/<!-- experience:(\w+)\|([a-z -]+)\|([^<>]+) -->/g, experienceLink))
     }
     files.set('/' + name, { type, bytes })
   }
@@ -109,6 +127,7 @@ async function handleForm(req, res, inbox, publicOrigin) {
 }
 
 export function createWebsite({
+  onlineDemo = (process.env.HN_ONLINE_DEMO ?? '1') === '1',
   dataDir = process.env.DATA_DIR || join(import.meta.dirname, 'data'),
   publicOrigin = process.env.PUBLIC_ORIGIN || '',
   android = {
@@ -125,7 +144,7 @@ export function createWebsite({
     }
     publicOrigin = parsed.origin
   }
-  const files = readSite()
+  const files = readSite(onlineDemo)
   const release = loadAndroidRelease(android)
   const inbox = createInbox(resolve(dataDir, 'inquiries.sqlite3'))
   const server = createServer({ headersTimeout: 10000, requestTimeout: 20000 }, (req, res) => {

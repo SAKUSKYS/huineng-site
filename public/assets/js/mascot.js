@@ -5,6 +5,9 @@
   const screens = { scada: 'distribution', pv: 'solar', storage: 'storage', park: 'park' };
   const details = { scada: 'display', pv: 'solar-monitor', storage: 'storage-monitor' };
   function screenUrl(id, detail = false) {
+    if (['project', 'devices', 'history', 'orders', 'reports', 'editor'].includes(id)) {
+      return 'assets/img/screens/' + id + '.webp';
+    }
     if (!Object.hasOwn(screens, id)) return '';
     const file = detail && details[id] || screens[id];
     return 'assets/img/screens/' + file + '.png';

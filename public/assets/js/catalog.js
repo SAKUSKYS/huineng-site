@@ -223,8 +223,8 @@
       slug: 'park', screen: 'park', family: 'sw', model: '园区管理', context: [],
       name: '园区综合能源管理', title: '园区综合能源管理',
       lead: '将园区的电表、水表和充电桩关联到楼栋与租户。每期账单分列租户用量和公共分摊，物业可以从账单追溯到计量点和原始读数。',
-      imageAlt: '园区用能分析与能耗统计',
-      caption: '园区用能分析',
+      imageAlt: '园区三维总览与设备实时功率',
+      caption: '园区三维看板',
       specHeading: '管理范围', featureHeading: '核心功能',
       specs: [
         ['计量对象', '分户电表、水表、公共空调和充电桩'],
@@ -408,6 +408,16 @@
     const contact = node('a', 'btn btn--primary', entry.family === 'sv' ? '咨询这项服务' : '咨询这款产品');
     contact.href = isSingle ? '#/contact' : 'contact.html';
     headline.append(contact);
+    const demo = document.querySelector('a.site-demo');
+    const route = { scada: 'power/#/twin', pv: 'solar/#/twin', storage: 'storage/#/twin',
+      park: 'enterprise/#/twin', configuration: 'enterprise/#/editor', 'screen-overview': 'power/#/display' };
+    if (demo && Object.hasOwn(route, entry.slug)) {
+      const open = node('a', 'btn btn--ghost', '在线体验 ↗');
+      open.href = new URL(route[entry.slug], demo.href).href;
+      open.target = '_blank';
+      open.rel = 'noopener noreferrer';
+      headline.append(open);
+    }
 
     const figure = node('figure', 'catalog-detail__figure');
     const image = node('img', 'catalog-detail__image');

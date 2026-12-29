@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/mark-64.png">
 <link rel="apple-touch-icon" href="assets/img/mark-180.png">
+<link rel="stylesheet" href="assets/css/experience.css">
 </head>
 <body>
 
@@ -51,22 +52,12 @@
   <div class="wrap">
     <div class="hero__inner">
       <div>
-        <div class="hero__badge"><b>温州</b>专注电气监控后台开发 · 工业软件与集成</div>
-        <h1>让每一台设备<br>都有<em>可被看见</em>的运行状态</h1>
-        <p class="hero__lead">
-          汇能智能（温州）有限公司面向配电、工矿、园区与新能源场景，交付电气监控后台系统、
-          数据采集网关与能源管理平台。从一次接线图建模到告警联动、报表与远程运维，
-          把现场电气数据变成可运营的业务资产。
-        </p>
+        <div class="hero__badge">汇能智能 · 监测与运维平台</div>
+        <h1>电力监控与<br><em>综合能源管理</em></h1>
+        <p class="hero__lead">在一张三维看板上查看配电、光伏和储能设备。从回路负荷到电费明细，从告警发生到工单复核，每一步都能追溯到现场记录。</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="products.html">
-            查看产品中心
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="contact.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13H4z"/><path d="m4 7 8 6 8-6"/></svg>
-            获取方案与报价
-          </a>
+          <!-- experience:home|btn btn--primary|进入在线体验 ↗ -->
+          <a class="btn btn--ghost" href="products.html">查看产品中心</a>
         </div>
         <div class="hero__metrics">
           <div><b>1<small>年+</small></b><span>行业积累</span></div>
@@ -115,10 +106,58 @@
       </div>
     </div>
   </div>
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>电气监控后台开发</span><span>SCADA 组态</span><span>一次系统图建模</span><span>电力数据采集网关</span><span>能耗与需量管理</span><span>告警与联动策略</span><span>历史曲线与报表</span><span>Web / 大屏可视化</span><span>系统集成与运维</span>
-      <span>电气监控后台开发</span><span>SCADA 组态</span><span>一次系统图建模</span><span>电力数据采集网关</span><span>能耗与需量管理</span><span>告警与联动策略</span><span>历史曲线与报表</span><span>Web / 大屏可视化</span><span>系统集成与运维</span>
+</section>
+
+<section class="workflows" id="workflows" aria-labelledby="workflow-title">
+  <div class="wrap">
+    <div class="workflow-index">
+      <h2 id="workflow-title">平台功能实览</h2>
+      <div role="tablist" aria-label="平台功能" aria-orientation="vertical">
+        <button type="button" id="tab-project" role="tab" aria-selected="true" aria-controls="pane-project" tabindex="0"><span>01</span>项目总览</button>
+        <button type="button" id="tab-devices" role="tab" aria-selected="false" aria-controls="pane-devices" tabindex="-1"><span>02</span>设备台账</button>
+        <button type="button" id="tab-history" role="tab" aria-selected="false" aria-controls="pane-history" tabindex="-1"><span>03</span>历史趋势</button>
+        <button type="button" id="tab-orders" role="tab" aria-selected="false" aria-controls="pane-orders" tabindex="-1"><span>04</span>工单中心</button>
+        <button type="button" id="tab-reports" role="tab" aria-selected="false" aria-controls="pane-reports" tabindex="-1"><span>05</span>运行报表</button>
+        <button type="button" id="tab-editor" role="tab" aria-selected="false" aria-controls="pane-editor" tabindex="-1"><span>06</span>组态工作台</button>
+      </div>
+    </div>
+    <div class="workflow-stage">
+      <div role="tabpanel" id="pane-project" aria-labelledby="tab-project">
+        <a href="assets/img/screens/project.webp" data-view-screen="project" aria-haspopup="dialog" aria-label="放大查看项目总览">
+          <img loading="lazy" width="1800" height="1125" src="assets/img/screens/project.webp" alt="项目总览操作界面">
+        </a>
+        <div><p>从企业总览进入各个场站，查看装机规模、在线设备和当日告警。</p><!-- experience:project|workflow-link|体验项目总览 ↗ --></div>
+      </div>
+      <div role="tabpanel" id="pane-devices" aria-labelledby="tab-devices" hidden>
+        <a href="assets/img/screens/devices.webp" data-view-screen="devices" aria-haspopup="dialog" aria-label="放大查看设备台账">
+          <img loading="lazy" width="1800" height="1125" src="assets/img/screens/devices.webp" alt="设备台账操作界面">
+        </a>
+        <div><p>选中一台设备，核对开关状态、关键测点和三相电流，查看同类设备的负荷差异。</p><!-- experience:devices|workflow-link|体验设备台账 ↗ --></div>
+      </div>
+      <div role="tabpanel" id="pane-history" aria-labelledby="tab-history" hidden>
+        <a href="assets/img/screens/history.webp" data-view-screen="history" aria-haspopup="dialog" aria-label="放大查看历史趋势">
+          <img loading="lazy" width="1800" height="1125" src="assets/img/screens/history.webp" alt="历史趋势操作界面">
+        </a>
+        <div><p>沿时间轴查阅进线功率，按日、月或全年统计，把高峰负荷定位到具体时段。</p><!-- experience:history|workflow-link|体验历史趋势 ↗ --></div>
+      </div>
+      <div role="tabpanel" id="pane-orders" aria-labelledby="tab-orders" hidden>
+        <a href="assets/img/screens/orders.webp" data-view-screen="orders" aria-haspopup="dialog" aria-label="放大查看工单中心">
+          <img loading="lazy" width="1800" height="1125" src="assets/img/screens/orders.webp" alt="工单中心操作界面">
+        </a>
+        <div><p>从告警追溯到工单，查看现场人员的处理记录、用时和复核结果。</p><!-- experience:orders|workflow-link|体验工单中心 ↗ --></div>
+      </div>
+      <div role="tabpanel" id="pane-reports" aria-labelledby="tab-reports" hidden>
+        <a href="assets/img/screens/reports.webp" data-view-screen="reports" aria-haspopup="dialog" aria-label="放大查看运行报表">
+          <img loading="lazy" width="1800" height="1125" src="assets/img/screens/reports.webp" alt="运行报表操作界面">
+        </a>
+        <div><p>调阅归档的站级日报，核对用电、需量和告警记录，导出交接班需要的数据。</p><!-- experience:reports|workflow-link|体验运行报表 ↗ --></div>
+      </div>
+      <div role="tabpanel" id="pane-editor" aria-labelledby="tab-editor" hidden>
+        <a href="assets/img/screens/editor.webp" data-view-screen="editor" aria-haspopup="dialog" aria-label="放大查看组态工作台">
+          <img loading="lazy" width="1800" height="1125" src="assets/img/screens/editor.webp" alt="组态工作台操作界面">
+        </a>
+        <div><p>在画布上布置设备和线路，为图元绑定测点，预览一次接线图。</p><!-- experience:editor|workflow-link|体验组态工作台 ↗ --></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1069,6 +1108,7 @@
 </button>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/workflows.js"></script>
 <script src="assets/js/screen-carousel.js"></script>
 <script src="assets/js/work-flow.js"></script>
 <script defer src="assets/js/knowledge.js"></script>

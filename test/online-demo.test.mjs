@@ -35,34 +35,41 @@ async function fixture(t, flag) {
   }
 }
 
-test('官网默认保持原页面，查询参数不能开启在线体验', async t => {
-  const get = await fixture(t)
+test('显式关闭后查询参数不能开启在线体验', async t => {
+  const get = await fixture(t, '0')
   for (const name of [...pages, 'tour']) {
     assert.ok((await get('/' + name + '.html')).equals(await source(name)), name)
   }
   assert.ok((await get('/?HN_ONLINE_DEMO=1')).equals(await source('index')))
 })
 
-test('在线体验开关只接受 1', async t => {
+test('不认识的开关值保持关闭', async t => {
   const get = await fixture(t, 'true')
   assert.ok((await get('/')).equals(await source('index')))
 })
 
-test('在线体验只替换六页导航占位，保留申请演示和数字园区入口', async t => {
-  const get = await fixture(t, '1')
+test('默认开放六页导航和分场景体验，保留预约和数字园区入口', async t => {
+  const get = await fixture(t)
   const link = '<a class="site-demo" href="https://demo.huinengkj.com/" target="_blank" rel="noopener noreferrer">在线体验</a>'
   for (const name of pages) {
     const html = (await get('/' + name + '.html')).toString()
     assert.equal(html.split(link).length, 2, name)
     assert.ok(html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1].includes(link), name)
     assert.match(html, /<style data-online-demo>/, name)
-    const original = html.replace(link, '<!-- customer-login -->')
-      .replace(/<style data-online-demo>[\s\S]*?<\/style>/, '')
-    assert.equal(original, (await source(name)).toString(), name)
+    assert.ok(!html.includes('<!-- experience:'), name)
   }
   const home = await get('/')
   assert.ok(home.equals(await get('/index.html')))
   assert.match(home.toString(), /href="contact\.html\?subject=software-demo"/)
   assert.match(home.toString(), /href="tour\.html"/)
-  assert.ok((await get('/tour.html')).equals(await source('tour')))
+  assert.match((await get('/tour.html')).toString(), /https:\/\/demo\.huinengkj\.com\//)
+  assert.match(home.toString(), /enterprise\/#\/history\?view=statistics&amp;point=in1.p&amp;days=365/)
+  const scenes = (await get('/solutions.html')).toString()
+  for (const route of ['power/#/display', 'solar/#/display', 'storage/#/display', 'enterprise/#/twin']) {
+    assert.ok(scenes.includes('https://demo.huinengkj.com/' + route))
+  }
+  for (const name of ['project', 'devices', 'history', 'orders', 'reports', 'editor']) {
+    const image = await get('/assets/img/screens/' + name + '.webp')
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP')
+  }
 })
