@@ -8,6 +8,19 @@ import { loadAndroidRelease } from './lib/android.mjs'
 
 const site = join(import.meta.dirname, 'public')
 const pages = ['index.html', 'products.html', 'solutions.html', 'about.html', 'contact.html', 'download.html', 'tour.html']
+const demoSlot = '<!-- customer-login -->'
+const demoLink = '<a class="site-demo" href="https://demo.huinengkj.com/" target="_blank" rel="noopener noreferrer">在线体验</a>'
+// Keep the extra link on one line above the mobile menu breakpoint.
+const demoStyle = `<style data-online-demo>
+@media (min-width:901px) and (max-width:1280px) {
+  .site-header .nav { gap:12px }
+  .nav__links { gap:clamp(3px, 3vw - 24px, 14px) }
+  .nav__links a { padding-inline:clamp(5px, 4vw - 31px, 19px) }
+  .nav__cta--bar { margin-left:0; padding-inline:16px }
+}
+.site-header:has(.nav__links.is-open) { z-index:121 }
+.nav__links.is-open .nav__cta--panel { margin-inline:0 }
+</style>`
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
@@ -22,9 +35,17 @@ const headers = {
 // Only known pages and public assets enter the HTTP lookup table. No URL maps to an OS filename.
 function readSite() {
   const files = new Map()
+  const showDemo = process.env.HN_ONLINE_DEMO === '1'
   function add(name) {
     const type = mime[extname(name)]
-    if (type) files.set('/' + name, { type, bytes: readFileSync(join(site, name)) })
+    if (!type) return
+    let bytes = readFileSync(join(site, name))
+    if (showDemo && pages.includes(name) && bytes.includes(demoSlot)) {
+      bytes = Buffer.from(bytes.toString('utf8')
+        .replace('</head>', demoStyle + '</head>')
+        .replace(demoSlot, demoLink))
+    }
+    files.set('/' + name, { type, bytes })
   }
   for (const name of pages) add(name)
   function walk(dir) {
