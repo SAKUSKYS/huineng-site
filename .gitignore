@@ -1,4 +1,6 @@
 /data/
+/admin-key.sha256
+/admin-key*.txt
 *.apk
 *.aab
 *.jks

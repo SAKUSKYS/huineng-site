@@ -62,7 +62,7 @@ test('各页页脚展示完整备案号，公安备案链接携带对应的查�
 
 const input = JSON.stringify({ name: '测试', phone: 'test_node', type: 'software-demo', msg: '测试留言' })
 
-test('同源表单提交返回真实回执，浏览器没有留言读取入口', async t => {
+test('同源表单提交返回真实回执，公开表单没有留言读取入口', async t => {
   const { base, post } = await fixture(t)
   const create = await post(input)
   assert.equal(create.status, 201)

@@ -3,6 +3,7 @@ import { extname, join, resolve } from 'node:path'
 import { readFileSync, readdirSync } from 'node:fs'
 import { isMainThread } from 'node:worker_threads'
 import { pathToFileURL } from 'node:url'
+import { createAdmin } from './lib/admin.mjs'
 import { createInbox } from './lib/inquiries.mjs'
 import { loadAndroidRelease } from './lib/android.mjs'
 
@@ -46,7 +47,7 @@ const mime = {
 }
 const headers = {
   'X-Content-Type-Options': 'nosniff',
-  'Referrer-Policy': 'no-referrer',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
 }
 
@@ -127,6 +128,7 @@ async function handleForm(req, res, inbox, publicOrigin) {
 }
 
 export function createWebsite({
+  adminDigest,
   onlineDemo = (process.env.HN_ONLINE_DEMO ?? '1') === '1',
   dataDir = process.env.DATA_DIR || join(import.meta.dirname, 'data'),
   publicOrigin = process.env.PUBLIC_ORIGIN || '',
@@ -147,8 +149,15 @@ export function createWebsite({
   const files = readSite(onlineDemo)
   const release = loadAndroidRelease(android)
   const inbox = createInbox(resolve(dataDir, 'inquiries.sqlite3'))
+  const admin = createAdmin({dataDir, inbox, publicOrigin, validOrigin, reply, digest:adminDigest})
   const server = createServer({ headersTimeout: 10000, requestTimeout: 20000 }, (req, res) => {
     const path = req.url.split('?')[0]
+    if (path === '/admin' || path.startsWith('/admin/') || path.startsWith('/api/admin/') || path === '/api/visit') {
+      admin.handle(req,res).catch(() => {
+        if (!res.headersSent && !res.destroyed) reply(res,503,{error:'服务暂时不可用，请稍后重试。'})
+      })
+      return
+    }
     if (req.method === 'POST' && req.url === '/api/inquiries') {
       handleForm(req, res, inbox, publicOrigin).catch(() => {
         if (!res.headersSent && !res.destroyed) reply(res, 503, { error: '留言暂时无法保存，请稍后重试。' })
@@ -171,7 +180,7 @@ export function createWebsite({
     }
     reply(res, 404, { error: '页面不存在' })
   })
-  server.once('close', () => inbox.close())
+  server.once('close', () => { admin.close(); inbox.close() })
   return server
 }
 
