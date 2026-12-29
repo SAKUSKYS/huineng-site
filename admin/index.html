@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>官网管理 · 汇能智能</title>
+  <link rel="icon" href="/assets/img/favicon-32.png">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap topbar">
+      <div class="brand">
+        <img src="/assets/img/mark-180.png" width="48" height="48" alt="">
+        <strong>汇能智能</strong><span class="slash">/</span><span>官网管理</span>
+      </div>
+      <nav aria-label="管理页面" id="navigation" hidden>
+        <button id="overview-link" aria-controls="overview" aria-current="page">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l5-6 4 3 5-7"/></svg>访问概览
+        </button>
+        <button id="messages-link" aria-controls="messages">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M3 6l9 7 9-7"/></svg>留言管理
+        </button>
+      </nav>
+      <button id="logout" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h6m0-8h11m-4-4 4 4-4 4"/></svg>退出
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="login">
+      <form id="login-form" autocomplete="off" method="post">
+        <h1>管理员登录</h1>
+        <label for="key">管理密钥</label>
+        <input id="key" type="password" autocomplete="off" required spellcheck="false" autocapitalize="none" placeholder="请输入管理密钥" disabled>
+        <p role="status" id="login-status">正在检查登录状态…</p>
+        <button class="primary" id="sign-in" disabled>登录</button>
+        <button id="retry-session" type="button" hidden>重新检查</button>
+        <noscript>请启用 JavaScript 后继续。</noscript>
+      </form>
+    </section>
+
+    <p role="alert" id="error" hidden></p>
+    <section id="overview" hidden aria-labelledby="overview-heading">
+      <div class="heading">
+        <h1 id="overview-heading">访问概览</h1>
+        <div class="tools">
+          <div id="period" class="switch" role="group" aria-label="统计周期">
+            <button data-days="1" aria-pressed="false">今天</button>
+            <button data-days="7" aria-pressed="true">近 7 天</button>
+            <button data-days="30" aria-pressed="false">近 30 天</button>
+            <button data-days="90" aria-pressed="false">近 90 天</button>
+          </div>
+          <button class="icon" id="reload-overview" aria-label="刷新访问概览" title="刷新">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 6m1-12v6h-6"/></svg>
+          </button>
+        </div>
+      </div>
+      <p role="status" id="overview-status" class="loading"></p>
+      <div id="analytics" hidden>
+        <div class="panel summary">
+          <div><span>浏览量 <small>PV</small></span><strong id="pv"></strong></div>
+          <div><span>访客数 <small>UV</small></span><strong id="uv"></strong></div>
+          <div><span>新增留言</span><strong id="leads"></strong></div>
+          <button id="pending-link" title="查看全部待处理留言">
+            <span>待处理留言 <small>全部日期</small></span>
+            <strong><span id="pending"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></strong>
+          </button>
+        </div>
+        <section class="panel trend" aria-labelledby="trend-heading">
+          <div class="section-head">
+            <h2 id="trend-heading">访问趋势</h2>
+            <div id="legend" aria-label="趋势图指标" role="group">
+              <button data-key="pv" aria-pressed="true"><i></i>浏览量</button>
+              <button data-key="uv" aria-pressed="true"><i></i>访客数</button>
+              <button data-key="leads" aria-pressed="true"><i></i>新增留言</button>
+            </div>
+          </div>
+          <div id="plot"></div>
+          <output id="reading"></output>
+        </section>
+        <div id="distribution"></div>
+        <p class="footnote">分布按浏览量统计<span id="updated"></span></p>
+      </div>
+    </section>
+
+    <section id="messages" hidden aria-labelledby="messages-heading">
+      <div class="heading">
+        <h1 id="messages-heading">留言管理</h1>
+        <div class="tools">
+          <div id="filters" class="switch" role="group" aria-label="留言处理状态">
+            <button data-pending="false" aria-pressed="true">全部留言</button>
+            <button data-pending="true" aria-pressed="false">待处理</button>
+          </div>
+          <button class="icon" id="reload-messages" aria-label="刷新留言" title="刷新">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 6m1-12v6h-6"/></svg>
+          </button>
+        </div>
+      </div>
+      <section class="panel inbox">
+        <form id="search-form" autocomplete="off" method="post">
+          <input type="search" id="search" placeholder="姓名、公司或留言" aria-label="搜索姓名、公司、联系方式或留言" title="搜索姓名、公司、联系方式或留言" maxlength="100">
+          <button class="primary">搜索</button>
+          <button type="button" id="clear-search" hidden>清空</button>
+          <output id="total"></output>
+        </form>
+        <p role="status" class="loading" id="list-status"></p>
+        <table hidden id="table">
+          <thead><tr><th>收到时间</th><th>姓名</th><th>公司</th><th>咨询类型</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="pagination" hidden>
+          <button id="previous">上一页</button>
+          <span id="position"></span>
+          <button id="next">下一页</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-heading">
+    <div class="section-head">
+      <h2 id="detail-heading">留言详情</h2>
+      <button class="icon" id="close-detail" aria-label="关闭详情" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </div>
+    <div id="detail-body"></div>
+    <p id="detail-status" role="status"></p>
+    <footer><button id="handle" class="primary" hidden></button></footer>
+  </dialog>
+</body>
+</html>

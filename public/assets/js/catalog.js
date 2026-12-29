@@ -138,7 +138,7 @@
   const titles = new WeakMap();
   const catalogs = new WeakMap();
   const isSingle = Boolean(document.querySelector('.page[data-page="products"]'));
-  const filterKey = 'huineng-product-filter:' + location.pathname;
+  const filterKey = 'huineng-product-filter:' + window.HNPage.url().pathname;
 
   function node(tag, className, text) {
     const element = document.createElement(tag);
@@ -184,6 +184,9 @@
   }
 
   function matchingField(fields, keyword, pieces) {
+    if (window.HNI18n && window.HNI18n.getLanguage() !== 'zh-CN') {
+      fields = fields.map(field => ({ ...field, key:field.key + ' ' + normalize(window.HNI18n.t(field.text)) }));
+    }
     const direct = fields.find(field => field.key.includes(keyword));
     if (direct) return direct;
     if (pieces.length < 2 || !pieces.every(piece => fields.some(field => field.key.includes(piece)))) return null;
@@ -223,8 +226,8 @@
       slug: 'park', screen: 'park', family: 'sw', model: '园区管理', context: [],
       name: '园区综合能源管理', title: '园区综合能源管理',
       lead: '将园区的电表、水表和充电桩关联到楼栋与租户。每期账单分列租户用量和公共分摊，物业可以从账单追溯到计量点和原始读数。',
-      imageAlt: '园区用能分析与能耗统计',
-      caption: '园区用能分析',
+      imageAlt: '园区三维总览与设备实时功率',
+      caption: '园区三维看板',
       specHeading: '管理范围', featureHeading: '核心功能',
       specs: [
         ['计量对象', '分户电表、水表、公共空调和充电桩'],
@@ -315,6 +318,7 @@
       apply();
     }
 
+    window.addEventListener('hn-language-change', apply);
     input.addEventListener('input', apply);
     input.addEventListener('keydown', event => {
       if (event.key === 'Escape' && input.value) {
@@ -408,6 +412,16 @@
     const contact = node('a', 'btn btn--primary', entry.family === 'sv' ? '咨询这项服务' : '咨询这款产品');
     contact.href = isSingle ? '#/contact' : 'contact.html';
     headline.append(contact);
+    const demo = document.querySelector('a.site-demo');
+    const route = { scada: 'power/#/twin', pv: 'solar/#/twin', storage: 'storage/#/twin',
+      park: 'enterprise/#/twin', configuration: 'enterprise/#/editor', 'screen-overview': 'power/#/display' };
+    if (demo && Object.hasOwn(route, entry.slug)) {
+      const open = node('a', 'btn btn--ghost', '在线体验 ↗');
+      open.href = new URL(route[entry.slug], demo.href).href;
+      open.target = '_blank';
+      open.rel = 'noopener noreferrer';
+      headline.append(open);
+    }
 
     const figure = node('figure', 'catalog-detail__figure');
     const image = node('img', 'catalog-detail__image');
@@ -492,7 +506,7 @@
   getCatalog(scope);
   let activeSlug = null;
   let lastHash = null;
-  const slugFromLocation = () => location.hash.startsWith('#detail/') ? location.hash.slice('#detail/'.length) || 'unknown' : null;
+  const slugFromLocation = () => window.HNPage.url().hash.startsWith('#detail/') ? window.HNPage.url().hash.slice('#detail/'.length) || 'unknown' : null;
 
   function catalogLinks() {
     return Array.from(scope.querySelectorAll('[data-catalog-link]'));
@@ -505,8 +519,8 @@
   }
 
   function synchronize(focusHeading) {
-    if (location.hash === lastHash) return;
-    lastHash = location.hash;
+    if (window.HNPage.url().hash === lastHash) return;
+    lastHash = window.HNPage.url().hash;
     const slug = slugFromLocation();
     const wasShowing = Boolean(activeSlug);
     const detail = show(scope, slug);
@@ -520,7 +534,7 @@
       const { y, origin, slug: previous } = history.state.catalogList;
       window.scrollTo({ top: y, behavior: 'instant' });
       focusOrigin(origin, previous);
-    } else if (wasShowing && location.hash === '#matrix') {
+    } else if (wasShowing && window.HNPage.url().hash === '#matrix') {
       scope.querySelector('.product-matrix').scrollIntoView({ behavior: 'instant' });
     }
   }
@@ -538,9 +552,9 @@
         history.go(-depth);
       } else {
         if (!back) scope.querySelector('.nav__toggle.is-open')?.click();
-        history.pushState(null, '', back ? 'products.html#matrix' : 'products.html');
+        window.HNPage.push({}, back ? 'products.html#matrix' : 'products.html');
         synchronize(false);
-        if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+        if (!window.HNPage.url().hash) window.scrollTo({ top: 0, behavior: 'instant' });
       }
       return;
     }
@@ -552,7 +566,7 @@
     }
     const previousDepth = history.state?.catalogDepth;
     const depth = activeSlug ? (previousDepth ? previousDepth + 1 : 0) : 1;
-    history.pushState({ catalogDepth: depth }, '', link.href);
+    window.HNPage.push({ catalogDepth: depth }, link.href);
     synchronize(true);
   }, true);
   window.addEventListener('popstate', () => synchronize(true));

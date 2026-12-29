@@ -115,7 +115,7 @@
     var fields = Array.from(form.querySelectorAll('input, select, textarea'));
     var pending = false;
 
-    if (new URLSearchParams(location.search).get('subject') === 'software-demo') {
+    if (window.HNPage.url().searchParams.get('subject') === 'software-demo') {
       form.elements.type.querySelector('[value="software-demo"]').defaultSelected = true;
       var card = form.closest('.contact__card');
       card.focus({ preventScroll: true });
@@ -247,13 +247,14 @@
     var a = e.target.closest('a[href]');
     if (!a || a.hasAttribute('download') || (a.target && a.target !== '_self')) return;
     if (document.body.classList.contains('catalog-showing') && a.closest('.site-header')) return;
-    var destination = new URL(a.href);
-    if (destination.origin !== location.origin || destination.pathname !== location.pathname || destination.search !== location.search) return;
+    var destination = window.HNPage.targetOf(a);
+    var current = window.HNPage.url();
+    if (destination.origin !== location.origin || destination.pathname !== current.pathname || destination.search !== current.search) return;
     var target = destination.hash && document.getElementById(decodeURIComponent(destination.hash.slice(1)));
     if (destination.hash ? !target : !a.closest('.site-header')) return;
     e.preventDefault();
     closeMenu();
-    if (destination.href !== location.href) history.pushState(null, '', destination.href);
+    if (destination.href !== current.href) window.HNPage.push({}, destination.href);
     if (target) {
       if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: scrollBehavior() });
@@ -281,7 +282,7 @@
     })
     .filter(Boolean);
   if (sections.length) {
-    var path = location.pathname.split('/').pop() || 'index.html';
+    var path = window.HNPage.url().pathname.split('/').pop() || 'index.html';
     sections.forEach(function (s) {
       var active = s.href.split('#')[0] === path;
       s.link.classList.toggle('is-active', active);

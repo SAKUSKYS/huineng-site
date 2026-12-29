@@ -3,11 +3,43 @@ import { extname, join, resolve } from 'node:path'
 import { readFileSync, readdirSync } from 'node:fs'
 import { isMainThread } from 'node:worker_threads'
 import { pathToFileURL } from 'node:url'
+import { createAdmin } from './lib/admin.mjs'
 import { createInbox } from './lib/inquiries.mjs'
 import { loadAndroidRelease } from './lib/android.mjs'
 
 const site = join(import.meta.dirname, 'public')
 const pages = ['index.html', 'products.html', 'solutions.html', 'about.html', 'contact.html', 'download.html', 'tour.html']
+const destinations = {
+  project: 'enterprise/#/project-hub',
+  devices: 'enterprise/#/devices',
+  history: 'enterprise/#/history?view=statistics&point=in1.p&days=365',
+  orders: 'enterprise/#/workorders',
+  reports: 'enterprise/#/reports?view=station&point=in1.p',
+  editor: 'enterprise/#/editor',
+  power: 'power/#/display',
+  pv: 'solar/#/display',
+  storage: 'storage/#/display',
+  park: 'enterprise/#/twin',
+  home: '',
+}
+function experienceLink(_, name, style, label) {
+  if (!Object.hasOwn(destinations, name)) throw Error('未知体验场景 ' + name)
+  const path = destinations[name].replaceAll('&', '&amp;')
+  return '<a class="' + style + '" href="https://demo.huinengkj.com/' + path + '" target="_blank" rel="noopener noreferrer">' + label + '</a>'
+}
+const demoSlot = '<!-- customer-login -->'
+const demoLink = '<a class="site-demo" href="https://demo.huinengkj.com/" target="_blank" rel="noopener noreferrer">在线体验</a>'
+// Keep the extra link on one line above the mobile menu breakpoint.
+const demoStyle = `<style data-online-demo>
+@media (min-width:901px) and (max-width:1280px) {
+  .site-header .nav { gap:12px }
+  .nav__links { gap:clamp(3px, 3vw - 24px, 14px) }
+  .nav__links a { padding-inline:clamp(5px, 4vw - 31px, 19px) }
+  .nav__cta--bar { margin-left:0; padding-inline:16px }
+}
+.site-header:has(.nav__links.is-open) { z-index:121 }
+.nav__links.is-open .nav__cta--panel { margin-inline:0 }
+</style>`
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
@@ -15,16 +47,24 @@ const mime = {
 }
 const headers = {
   'X-Content-Type-Options': 'nosniff',
-  'Referrer-Policy': 'no-referrer',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
 }
 
 // Only known pages and public assets enter the HTTP lookup table. No URL maps to an OS filename.
-function readSite() {
+function readSite(showDemo) {
   const files = new Map()
   function add(name) {
     const type = mime[extname(name)]
-    if (type) files.set('/' + name, { type, bytes: readFileSync(join(site, name)) })
+    if (!type) return
+    let bytes = readFileSync(join(site, name))
+    if (showDemo && pages.includes(name)) {
+      bytes = Buffer.from(bytes.toString('utf8')
+        .replace('</head>', demoStyle + '</head>')
+        .replace(demoSlot, demoLink)
+        .replace(/<!-- experience:(\w+)\|([a-z -]+)\|([^<>]+) -->/g, experienceLink))
+    }
+    files.set('/' + name, { type, bytes })
   }
   for (const name of pages) add(name)
   function walk(dir) {
@@ -88,6 +128,8 @@ async function handleForm(req, res, inbox, publicOrigin) {
 }
 
 export function createWebsite({
+  adminDigest,
+  onlineDemo = (process.env.HN_ONLINE_DEMO ?? '1') === '1',
   dataDir = process.env.DATA_DIR || join(import.meta.dirname, 'data'),
   publicOrigin = process.env.PUBLIC_ORIGIN || '',
   android = {
@@ -104,11 +146,18 @@ export function createWebsite({
     }
     publicOrigin = parsed.origin
   }
-  const files = readSite()
+  const files = readSite(onlineDemo)
   const release = loadAndroidRelease(android)
   const inbox = createInbox(resolve(dataDir, 'inquiries.sqlite3'))
+  const admin = createAdmin({dataDir, inbox, publicOrigin, validOrigin, reply, digest:adminDigest})
   const server = createServer({ headersTimeout: 10000, requestTimeout: 20000 }, (req, res) => {
     const path = req.url.split('?')[0]
+    if (path === '/admin' || path.startsWith('/admin/') || path.startsWith('/api/admin/') || path === '/api/visit') {
+      admin.handle(req,res).catch(() => {
+        if (!res.headersSent && !res.destroyed) reply(res,503,{error:'服务暂时不可用，请稍后重试。'})
+      })
+      return
+    }
     if (req.method === 'POST' && req.url === '/api/inquiries') {
       handleForm(req, res, inbox, publicOrigin).catch(() => {
         if (!res.headersSent && !res.destroyed) reply(res, 503, { error: '留言暂时无法保存，请稍后重试。' })
@@ -131,7 +180,7 @@ export function createWebsite({
     }
     reply(res, 404, { error: '页面不存在' })
   })
-  server.once('close', () => inbox.close())
+  server.once('close', () => { admin.close(); inbox.close() })
   return server
 }
 

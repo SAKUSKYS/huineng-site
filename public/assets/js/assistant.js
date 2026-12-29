@@ -402,7 +402,7 @@
   const pitch = get('.hn-pitch'), preview = get('.hn-preview');
   function startIndex() {
     // 在方案和产品页面先展示访客正在查看的设备或对应软件。
-    const slug = location.hash.match(/(?:detail\/|--|!|#)(power|pv|park|storage|scada|gateway)$/)?.[1];
+    const slug = window.HNPage.url().hash.match(/(?:detail\/|--|!|#)(power|pv|park|storage|scada|gateway)$/)?.[1];
     const active = document.querySelector('.screen__panel.is-active');
     const screen = active?.getClientRects().length && active.getBoundingClientRect().bottom > 0
       ? {distribution:'scada',solar:'pv',storage:'storage'}[active.id.split('-').pop()] : null;
@@ -453,7 +453,13 @@
     scada: ['配电房', '三维看板', '监控大屏'],
     pv: ['光伏电站', '三维看板', '光伏监控'],
     storage: ['储能电站', '三维看板', '储能监控'],
-    park: ['园区', '用能分析']
+    park: ['园区', '三维看板'],
+    project: ['综合站', '项目总览'],
+    devices: ['综合站', '设备台账'],
+    history: ['综合站', '历史趋势'],
+    orders: ['综合站', '工单中心'],
+    reports: ['综合站', '运行报表'],
+    editor: ['综合站', '组态工作台']
   };
   function renderScreen(id, detail) {
     const [site, first, second] = views[id];
@@ -588,9 +594,10 @@
       const text = lead.getBoundingClientRect(), buttons = actions.getBoundingClientRect();
       if (text.top < middle + 80 && buttons.bottom > middle - 80) {
         // 优先用按钮右侧空位。短屏或按钮排满一行时，头像靠在正文旁的行间空白。
-        const beside = actions.lastElementChild.getBoundingClientRect().right + 110 <= innerWidth;
-        peek = !beside || text.bottom + 80 > innerHeight * .64;
-        const gap = (text.bottom + buttons.top) / 2;
+        const room = innerWidth - actions.lastElementChild.getBoundingClientRect().right;
+        const beside = room >= 110;
+        peek = !beside || text.bottom + 80 > innerHeight * .64 || innerWidth <= 430;
+        const gap = room >= 60 ? (buttons.top + buttons.bottom) / 2 : (text.bottom + buttons.top) / 2;
         const y = peek ? (gap <= innerHeight * .64 ? gap : text.top - 10) : Math.max(middle, text.bottom + 80);
         dy = Math.round(Math.max(innerHeight * .34, y) - middle);
       }
@@ -733,7 +740,7 @@
     get('.hn-refresh').focus({ preventScroll: true });
   });
   function openFaq() {
-    const match = /(?:!|#)faq-([1-4])$/.exec(location.hash);
+    const match = /(?:!|#)faq-([1-4])$/.exec(window.HNPage.url().hash);
     if (!match) return;
     const items = document.querySelectorAll('.faq__item');
     items.forEach((item, i) => item.classList.toggle('is-open', i + 1 === Number(match[1])));
