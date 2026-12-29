@@ -402,7 +402,7 @@
   const pitch = get('.hn-pitch'), preview = get('.hn-preview');
   function startIndex() {
     // 在方案和产品页面先展示访客正在查看的设备或对应软件。
-    const slug = location.hash.match(/(?:detail\/|--|!|#)(power|pv|park|storage|scada|gateway)$/)?.[1];
+    const slug = window.HNPage.url().hash.match(/(?:detail\/|--|!|#)(power|pv|park|storage|scada|gateway)$/)?.[1];
     const active = document.querySelector('.screen__panel.is-active');
     const screen = active?.getClientRects().length && active.getBoundingClientRect().bottom > 0
       ? {distribution:'scada',solar:'pv',storage:'storage'}[active.id.split('-').pop()] : null;
@@ -740,7 +740,7 @@
     get('.hn-refresh').focus({ preventScroll: true });
   });
   function openFaq() {
-    const match = /(?:!|#)faq-([1-4])$/.exec(location.hash);
+    const match = /(?:!|#)faq-([1-4])$/.exec(window.HNPage.url().hash);
     if (!match) return;
     const items = document.querySelectorAll('.faq__item');
     items.forEach((item, i) => item.classList.toggle('is-open', i + 1 === Number(match[1])));
