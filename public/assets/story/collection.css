@@ -1,0 +1,124 @@
+/* The sticky scene stays inside #products. Short windows keep the native accordion. */
+#narrative #products {
+  --top: var(--nav-height, 76px);
+  --show-h: calc(var(--story-h) - var(--top));
+  padding-block: 0;
+  position:relative;
+  overflow-anchor:none;
+}
+#products .horizon {
+  display:grid;
+  align-content:center;
+  grid-template-columns:minmax(0,1fr);
+  padding-block:clamp(34px,6svh,88px);
+}
+#products[data-track]::after {content:"";display:block;height:calc(var(--story-h) * 1.74)}
+#products[data-track] .horizon {position:sticky;top:var(--top);min-height:var(--show-h)}
+#products .lineup {gap:6%;margin-top:clamp(24px,5svh,68px);grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}
+#narrative #products .product-section-title {font-size:clamp(36px,min(3.5vw,calc(var(--story-h) * 0.064)),62px)}
+#narrative #products .overline {margin-bottom:14px}
+#products .equipment {
+  height:min(37vw,59svh,650px);aspect-ratio:auto;
+  background:radial-gradient(ellipse at 50% 58%,#e5edf9 0%,#f4f8fd 58%,#f7f9fc);
+  border-radius:12px;isolation:isolate;perspective:1380px;container-type:size;
+}
+#products .equipment::before {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 23%,#ffffffb3 52%,transparent 78%) 0 / 65% 100% no-repeat;
+  transform:translateX(var(--luster));pointer-events:none;
+}
+#products .device-plane {
+  position:absolute;inset:0;display:grid;place-items:center;
+  transform-origin:50% 56%;pointer-events:none;
+}
+#products .device-plane.hardware {mix-blend-mode:multiply}
+#products .device-plane[data-model]::after {
+  content:attr(data-model);position:absolute;left:0;right:0;top:4%;z-index:-1;
+  text-align:center;font-family:var(--font);font-weight:700;letter-spacing:-.05em;
+  font-size:min(12cqw,20cqh);line-height:1.05;color:#dae5f1;
+  transform:translateY(var(--engrave));opacity:var(--weight);
+}
+#products .device-plane::before {
+  content:"";position:absolute;left:12%;width:76%;height:10%;top:79%;
+  background:radial-gradient(ellipse closest-side,#19344754,transparent);
+  transform:scaleX(var(--weight));opacity:var(--weight);
+}
+#products .device-plane.hardware::before {top:73%;height:7%}
+#products .device-art {
+  width:85%;max-width:min(136cqh,780px);position:relative;
+  transform-origin:50% 50%;aspect-ratio:1.6;
+  display:grid;align-items:center;
+}
+#products .device-plane:not(.hardware) .device-art {
+  border:clamp(3px,.34vw,6px) solid #182333;
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 1px 0 2px #99a8b8,0 4px 0 2px #384558,0 24px 31px -14px #18304e65;
+  background:#0a223b;
+}
+#products .device-art::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(112deg,transparent 25%,#ffffff1a 46%,#ffffff47 50%,transparent 69%);
+  transform:translateX(var(--shine));pointer-events:none;
+}
+#products .device-plane:not(.hardware) .device-art::after {opacity:.60}
+#narrative #products .device-art img {
+  position:absolute;inset:0;width:100%;height:100%;
+  opacity:1;transform:none;filter:none;translate:none;transition:none;
+}
+#products .device-plane.hardware .device-art {width:83%}
+#products .device-plane[data-model="HN-GK9800"] .device-art {aspect-ratio:640/420}
+#products .device-plane[data-model="HN-GK9800"] img {clip-path:polygon(22% 16%,78% 16%,90% 40%,97% 40%,97% 90%,3% 90%,3% 40%,10% 40%)}
+#products .device-plane[hidden] {display:none}
+#narrative #products summary {padding-block:clamp(10px,2.2svh,27px);gap:clamp(12px,1.5vw,24px)}
+#narrative #products summary h3 {font-size:clamp(18px,min(1.55vw,3.2svh),29px);line-height:1.35;transition:color .28s}
+#narrative #products details>p {line-height:1.65;text-wrap:pretty;min-height:var(--copy-height,0)}
+#narrative #products details>a {margin:14px 0 20px}
+#narrative #products details {position:relative}
+#narrative #products details::before {
+  content:"";position:absolute;top:-1px;inset-inline:0;height:2px;background:var(--story-blue);
+  transform-origin:left;transform:scaleX(0);transition:transform .46s cubic-bezier(.2,.65,.28,1)
+}
+#narrative #products details[open]::before {transform:scaleX(1)}
+#narrative #products details[open] summary::after {transform:rotate(0);background-size:100% 1.5px,1.5px 0}
+#narrative #products details[open]>:not(summary) {animation:none}
+@supports (interpolate-size:allow-keywords) {
+  #products details::details-content {
+    interpolate-size:allow-keywords;block-size:0;opacity:0;overflow:clip;
+    transition:block-size .37s cubic-bezier(.2,.69,.26,1),opacity .24s,content-visibility .37s allow-discrete;
+  }
+  #products details[open]::details-content {block-size:auto;opacity:1}
+}
+@media(max-width:1050px){
+  #narrative #products summary h3 {font-size:17px}
+  #products .lineup {gap:4%}
+  #narrative #products details>p {font-size:14px}
+}
+@media(max-width:740px){
+  #products .horizon {padding-block:26px}
+  /* Pinned content already moves in response to a gesture. An additional
+     height transition on the accordion changes its measured scroll range. */
+  #products[data-track] details::details-content {transition:none}
+  #products .lineup {grid-template-columns:minmax(0,1fr);gap:20px;margin-top:20px}
+  #products .equipment {height:min(59vw,calc(var(--story-h) * 0.3));min-height:148px}
+  #narrative #products .section-pair {flex-direction:row;align-items:end;gap:12px}
+  #narrative #products .product-section-title {font-size:clamp(22px,5.6vw,30px)}
+  #narrative #products .section-pair a {font-size:13px;gap:5px}
+  #narrative #products summary {padding-block:clamp(9px,calc(var(--story-h) * 0.015),16px)}
+  #narrative #products summary h3 {font-size:16px}
+  #narrative #products details>a {margin:10px 0 15px;font-size:14px}
+  #narrative #products .overline {margin-bottom:9px;font-size:11px}
+  #narrative #products details>p {font-size:14px}
+}
+@media(max-width:900px) {
+  #products .product-stack {padding-right:44px}
+}
+
+html[data-compact-products] #products .horizon {padding-block:18px}
+html[data-compact-products] #products .lineup {margin-top:15px;gap:14px}
+html[data-compact-products] #products .equipment {height:min(54vw,calc(var(--story-h) * 0.26))}
+html[data-compact-products] #narrative #products summary {padding-block:8px}
+html[data-compact-products] #narrative #products details>a {margin:7px 0 10px}
+@media(max-height:590px) and (orientation:landscape) {
+  #products .equipment {min-height:190px}
+  #products .device-art {max-width:min(136cqh,260px)}
+}
