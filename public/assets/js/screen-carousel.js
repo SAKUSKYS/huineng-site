@@ -34,7 +34,7 @@ document.querySelectorAll('[data-screen-carousel]').forEach(function (carousel) 
   }
 
   function canPlay() {
-    return playing && visible && !hovered && !document.hidden && carousel.isConnected &&
+    return playing && visible && !carousel.hasAttribute('data-scroll-hold') && !hovered && !document.hidden && carousel.isConnected &&
       !carousel.closest('[hidden]') && !document.querySelector('.hn-viewer[open]') &&
       !carousel.contains(document.activeElement) &&
       !carousel.closest('.page:not(.is-active)');
@@ -93,6 +93,7 @@ document.querySelectorAll('[data-screen-carousel]').forEach(function (carousel) 
     hovered = false;
     schedule();
   });
+  carousel.addEventListener('hn-scroll-hold', schedule);
   carousel.addEventListener('focusin', schedule);
   carousel.addEventListener('focusout', function (event) {
     if (!carousel.contains(event.relatedTarget)) window.setTimeout(schedule, 0);

@@ -3,6 +3,7 @@ Object.assign(window.HNTranslations ||= Object.create(null), {
   "允许此浏览器参与访问统计": ["Include visits from this browser", "このブラウザーからのアクセスを集計に含める"],
   "本站按浏览器随机标识统计访问页面、来源域名、设备类型、语言和大致地域。统计库不保存 IP 地址，保留近 90 天的记录。": ["We use a random browser ID to count visits by page, referring domain, device type, language and approximate location. Analytics records cover the last 90 days and exclude IP addresses.", "ブラウザーごとのランダムな識別子を使い、閲覧ページ、参照元ドメイン、端末の種類、言語、おおよその地域を集計します。アクセス解析用のデータベースには IP アドレスを保存せず、直近90日分の記録を保持します。"],
   // Home and navigation
+  "项目服务": ["Services", "サービス"],
   "汇能智能（温州）有限公司 — 电气监控后台开发 · 工业电力数字化": ["Huineng Intelligent (Wenzhou) Co., Ltd. — Power monitoring and industrial software", "匯能智能（温州）有限公司 — 電力監視と産業用ソフトウェア"],
   "汇能智能（温州）有限公司 首页": ["Huineng Intelligent (Wenzhou) home", "匯能智能（温州）有限公司 ホーム"],
   "首页": ["Home", "ホーム"],

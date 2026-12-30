@@ -1,0 +1,166 @@
+/* A single camera path through the transmission line, the equipment and the dashboard. */
+#narrative .landscape {height:calc(var(--story-h) * 4.88)}
+#narrative .scene-anchor {top:calc(var(--story-h) * 1.44)}
+#narrative #storage-scene {top:calc(var(--story-h) * 2.88)}
+#narrative .panorama {background:#040e1b}
+.frames {background:#041323}
+.frames .film.sky {mask-image:none}
+.frames .vista {background:linear-gradient(145deg,#071c38,#03355a 72%,#010c1c)}
+.frames .sky .lattice {overflow:visible}
+.frames .sky .lattice,.frames .sky img {will-change:transform,opacity}
+.frames .sky .conductors {filter:none}
+.lattice path {fill:none;stroke-linejoin:round;stroke-linecap:round}
+.lattice .truss {stroke:#93edff;stroke-width:1.4}
+.lattice .braces {stroke:#48b8fb;stroke-width:1.1}
+.lattice .insulators {stroke:#e4ffff;stroke-width:2}
+.lattice .feed {stroke:#a1edff;stroke-width:1.8}
+.lattice .surge {stroke:#fff;stroke-width:2.6}
+.studio {position:absolute;inset:0;opacity:0;pointer-events:none;--light-rgb:71 171 251;--axis:71%;--base:73%;isolation:isolate}
+.stage-light,.stage-floor,.assembly,.assembly>* {position:absolute}
+.stage-light {inset:0;background:
+  radial-gradient(ellipse 47% 55% at var(--axis) 53%,rgb(var(--light-rgb)/.35),transparent 88%),
+  radial-gradient(ellipse 48% 12% at var(--axis) var(--base),rgb(var(--light-rgb)/.27),transparent 95%)}
+.stage-floor {inset:0;perspective:550px;overflow:hidden;mask-image:linear-gradient(transparent 43%,#000 66%,transparent 98%)}
+.stage-floor::before {content:"";position:absolute;left:-100%;top:45%;width:300%;height:180%;transform-origin:50% top;
+  transform:translateZ(-520px) rotateX(69deg) rotateZ(var(--spin,0deg));background-size:76px 76px;
+  background-image:linear-gradient(to right,rgb(var(--light-rgb)/.18) 1px,transparent 1px),linear-gradient(to top,rgb(var(--light-rgb)/.18) 1px,transparent 1px)}
+.back-type {position:absolute;top:12%;width:60%;left:var(--axis);translate:-50% 0;text-align:center;}
+.back-type span {position:absolute;left:50%;translate:-50% 0;line-height:.92;letter-spacing:-.055em;
+  font-family:Arial,sans-serif;font-weight:800;font-size:min(16vw,29svh);color:transparent;
+  background:linear-gradient(180deg,rgb(var(--light-rgb)/.32),rgb(var(--light-rgb)/0) 94%);background-clip:text}
+.back-type span+span {font-size:min(11.7vw,22svh)}
+.orbit {position:absolute;left:var(--axis);top:var(--base);width:min(54vw,104svh);aspect-ratio:1;translate:-50% -50%;transform:rotateX(79deg)}
+.bearing,.bearing i {border-radius:50%;position:absolute}
+.bearing {inset:0;border:1px solid rgb(var(--light-rgb)/.45);background:radial-gradient(ellipse,rgb(1 10 26/.69) 22%,rgb(var(--light-rgb)/.17) 58%,transparent 70%)}
+.bearing i:nth-child(1) {inset:3%;border:7px solid transparent;border-top-color:rgb(var(--light-rgb)/.84);border-bottom-color:rgb(var(--light-rgb)/.76)}
+.bearing i:nth-child(2) {inset:11%;border:2px solid rgb(var(--light-rgb)/.58)}
+.bearing i:nth-child(3) {inset:-3%;background:repeating-conic-gradient(rgb(var(--light-rgb)/.65) 0deg .2deg, transparent .25deg 3deg);mask-image:radial-gradient(closest-side,transparent 97%,#000 97.1% 99.8%,transparent 100%)}
+.assembly {left:var(--axis);top:46%;width:min(55vw,111svh);height:74%;translate:-50% -50%}
+.assembly>* {inset:0;width:100%;height:100%;object-fit:contain}
+.assembly img {opacity:0;filter:drop-shadow(0 28px 18px #02102278)}
+.assembly.is-3d img {visibility:hidden}
+.replay {position:absolute;top:84%;left:var(--axis);translate:-50% -50%;width:min(38vw,73svh);
+ display:flex;gap:clamp(14px,1.3vw,28px);align-items:center;color:#c5d7ed;font:500 14px/1.4 var(--font);font-variant-numeric:tabular-nums;white-space:nowrap}
+.replay svg {width:0;flex:1;min-width:60px;height:clamp(28px,calc(var(--story-h) * 0.045),52px);overflow:visible}
+.replay path {fill:none;stroke:rgb(var(--light-rgb));stroke-width:2;vector-effect:non-scaling-stroke}
+.replay .wave-back {opacity:.34;stroke-width:1;stroke-dasharray:3 3}
+.replay circle {fill:white;filter:drop-shadow(0 0 4px #8affff)}
+.readout strong {font-weight:500;letter-spacing:-.025em;color:white;font-size:clamp(22px,1.8vw,38px)}
+.readout small {font-size:15px;margin-left:.45em;color:rgb(var(--light-rgb))}
+.replay time {font:500 clamp(12px,.85vw,16px)/1.5 var(--font)}
+#narrative .chapters button::after {transform:scaleX(var(--fill,0));transition:none}
+#narrative .verse {perspective:980px}
+#narrative .verse :is(h1,h2,.overline,p,.actions) {transform-origin:0 50%;backface-visibility:hidden}
+#narrative .verse:not(:first-child) :is(h1,h2) {font-size:clamp(46px,4.65vw,86px)}
+#narrative .verse:not(:first-child) p {max-width:21em;text-wrap:balance}
+html:not(:lang(zh)) #narrative .verse:not(:first-child) {max-width:41%}
+html:not(:lang(zh)) #narrative .verse:not(:first-child) :is(h1,h2) {font-size:clamp(42px,4.2vw,68px)}
+#narrative .panorama::before {background:linear-gradient(180deg,#00122a47,transparent 24%,transparent 70%,#010f2159),linear-gradient(90deg,#00132866,transparent 67%)}
+#narrative .crossing .monitor {perspective:1700px}
+#narrative .crossing .hero__screen {overflow:visible;background:none;border:0;box-shadow:none}
+#narrative .hero__screen::before {content:"";display:block;position:absolute;inset:-4px;border:4px solid #10151c;border-radius:16px;box-shadow:0 1px 0 2px #758390,0 0 0 3px #172334,0 32px 74px #0007;opacity:var(--bezel,1);pointer-events:none}
+#narrative .hero__screen .screen__panel {border-radius:12px;overflow:hidden}
+#narrative .hero__screen .screen__open {opacity:var(--complete,1)}
+.dashboard-parts {position:absolute;inset:0;pointer-events:none;perspective:1500px}
+.dashboard-parts i {position:absolute;display:block;overflow:hidden;backface-visibility:hidden;box-shadow:0 12px 48px #01142a99;background-repeat:no-repeat}
+
+@media(min-width:741px) and (max-aspect-ratio:5/4){
+  .studio {--base:66%;--axis:72%}
+  .replay {width:43vw;top:76%}
+  #narrative .verse:not(:first-child) {max-width:42%}
+  #narrative .verse:not(:first-child) :is(h1,h2){font-size:4.7vw}
+  #narrative .verse:not(:first-child) .actions {gap:14px;flex-wrap:wrap}
+  .back-type {top:23%}
+}
+@media(max-width:740px) and (orientation:portrait){
+  .frames .film.sky {mask-image:linear-gradient(transparent,#000 25%)}
+  .studio {--axis:50%;--base:74.5%}
+  .assembly {width:95vw;height:38%;top:61%}
+  .stage-floor {mask-image:linear-gradient(transparent 56%,black 74%,transparent 92%)}
+  .back-type {top:41%}
+  .back-type span {font-size:26vw}
+  .back-type span+span {font-size:19vw}
+  .orbit {width:90vw}
+  .replay {width:85%;top:82%;gap:12px}
+  .replay svg {height:22px}
+  .replay time,.readout small {font-size:11px}
+  .readout strong{font-size:20px}
+  #narrative .verse:not(:first-child),html:not(:lang(zh)) #narrative .verse:not(:first-child) {width:100%;max-width:100%}
+  #narrative .verse:not(:first-child) :is(h1,h2) {font-size:clamp(30px,10vw,54px)}
+  html:not(:lang(zh)) #narrative .verse:not(:first-child) :is(h1,h2) {font-size:clamp(24px,7.3vw,44px)}
+  #narrative .verse:not(:first-child) p {max-width:24em}
+  #narrative .scene-words {padding-top:clamp(84px,calc(var(--story-h) * 0.12),144px)}
+}
+@media(max-height:650px) and (orientation:landscape), (prefers-reduced-motion:reduce) {
+  #narrative .landscape {height:calc(var(--story-h) * 3.88)}
+}
+@media(max-height:650px) and (orientation:landscape) {
+  .replay {display:none}
+  #narrative .verse:not(:first-child) :is(h1,h2),html:not(:lang(zh)) #narrative .verse:not(:first-child) :is(h1,h2) {font-size:min(5.5vw,7svh)}
+  #narrative .verse:not(:first-child) {max-width:45%}
+  #narrative .verse:not(:first-child) .actions {gap:10px;flex-wrap:wrap}
+}
+
+html[data-compact-intro] #narrative .verse:not(:first-child) {max-width:100%}
+html[data-compact-intro] #narrative .verse:not(:first-child) :is(h1,h2) {font-size:8.6vw}
+html[data-compact-intro] #narrative .verse p {font-size:14px;margin-top:6px}
+html[data-compact-intro] #narrative .verse .actions {margin-top:12px}
+html[data-compact-intro] .assembly {top:64%;height:33%}
+
+.assembly canvas {
+  mask-image:linear-gradient(transparent,black 7%,black 93%,transparent),linear-gradient(to right,transparent,black var(--edge,3%),black calc(100% - var(--edge,3%)),transparent);
+  mask-composite:intersect;
+}
+.assembly:not(.is-3d) canvas {visibility:hidden}
+@media(max-width:740px) and (orientation:portrait) {
+  /* A fixed vertical fade replaces the two animated, composited masks. */
+  .assembly canvas {mask-image:linear-gradient(transparent,#000 8% 92%,transparent);mask-composite:add}
+  /* Let the light background track the scroll position in both directions.
+     A timed transition can leave a white logo over a white bar after a fling. */
+  body.landing #header {transition:none}
+  body.landing #header.is-solid:not(:has(.is-open)) {
+    background-color:rgb(255 255 255 / var(--bar-paper,1));
+    backdrop-filter:none
+  }
+  body.landing:not(.after-opening) #header.is-solid:not(:has(.is-open)) {
+    background-color:rgb(255 255 255 / var(--bar-paper,0))
+  }
+  .stage-floor::before {width:150%;height:95%;left:-25%;background-size:54px 54px}
+  .bearing i:nth-child(3) {display:none}
+  .frames .sky .lattice {will-change:auto}
+  #narrative .field-notes {clip-path:none}
+  #narrative .panorama::before {background:linear-gradient(180deg,#00122a47,transparent 29%,transparent 78%,#040e1b 100%)}
+  #narrative .verse {perspective:none}
+  html:lang(zh) #narrative .verse p {min-height:3.32em}
+  #narrative .crossing .showroom::before {
+    /* Paint behind a collapsing browser bar without resizing the storyboard. */
+    bottom:min(0px,calc(var(--story-h) - 100lvh - 1px))
+  }
+  #narrative .solutions-strip {position:relative}
+}
+.replay {opacity:0}
+
+#narrative .crossing .screen-stage {pointer-events:none}
+#narrative .crossing .monitor:not([data-away]) {pointer-events:auto}
+#narrative .crossing {background:linear-gradient(transparent var(--story-h),#f0f4f9 var(--story-h))}
+#narrative .crossing .showroom {pointer-events:none}
+#narrative .hero__screen .dashboard-parts[hidden] {display:none}
+@media (max-width:740px) and (orientation:portrait) {
+  .assembly {top:61%}
+}
+
+
+html[data-compact-intro] .assembly {top:65%}
+html[data-compact-intro] .back-type {top:46%}
+html[data-compact-intro] .studio {--base:76%}
+html[data-compact-intro]:not(:lang(zh)) #narrative .verse .overline {margin-bottom:9px}
+html[data-compact-intro]:not(:lang(zh)) #narrative .verse:not(:first-child) p {font-size:13px;line-height:1.48}
+html[data-compact-intro]:not(:lang(zh)) #narrative .verse .actions {gap:7px}
+html[data-compact-intro]:not(:lang(zh)) #narrative .verse .actions .explore {padding:9px 11px}
+@media(max-width:359px) {
+  html:lang(ja) #narrative .chapters button {font-size:10.5px;letter-spacing:0}
+  #narrative .workflow-index h2 {font-size:24px}
+}
+@media(max-height:650px) and (orientation:landscape) {
+  #narrative .crossing .showroom {padding-block:86px 64px}
+}

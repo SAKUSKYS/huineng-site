@@ -112,7 +112,7 @@ add('contact','联系方式','contact#contact-details','',pairs(contact,'.contac
 const form = one(contact,'#contactForm');
 const demo = {
   title:txt(all(form,'option').find(option=>option.attr.value==='software-demo')),
-  href:one(index,'.screen__demo').attr.href
+  href:one(one(index,'#proposal'),'.explore').attr.href
 };
 assert(demo.title && demo.href === 'contact.html?subject=software-demo', 'Check the software demo link and form option');
 add('form',get(contact,'#inquiry-title'),'contact#software-demo',get(form,'.form__note'),[
@@ -121,7 +121,7 @@ add('form',get(contact,'#inquiry-title'),'contact#software-demo',get(form,'.form
   ['登记说明',get(contact,'.contact__intro')]
 ],[],{demo});
 add('profile','公司简介','about#profile',get(one(about,'.about__body'),'p'),[['团队协作',get(one(about,'.page-hero'),'p')],['线上沟通',get(one(about,'.cta-band'),'p')]]);
-add('home','关于汇能','index#about',get(one(index,'#about'),'p'),[['业务范围',get(index,'.hero__lead')],['值班告警',list(one(index,'#about'),'p')[1]],['业务特点',list(one(index,'.about__list'),'li').join('、')]]);
+add('home','关于汇能','index#about',get(one(index,'#about'),'p'),[['业务范围',get(index,'.hero__lead')],['现场实施',list(one(index,'#about'),'p')[1]],['业务特点',list(one(index,'#capability'),'h3').join('、')]]);
 add('intro','首页概览','index',get(index,'h1'),[['业务重点',get(index,'.hero__badge')],['主要业务',get(index,'.hero__lead')]]);
 add('consult','现场需求沟通','solutions#consult',get(one(solutions,'.cta-band'),'p'),[['场景分类',get(one(solutions,'.page-hero'),'p')],['方案与报价',get(one(contact,'.page-hero'),'p')]]);
 add('team','团队构成','about#team',get(one(about,'#team'),'p'));
@@ -135,7 +135,7 @@ const legal = get(index,'.footer-legal');
 assert(legal && Object.values(pages).every(page=>get(page,'.footer-legal')===legal), 'Inconsistent footer registration details');
 add('filing','网站备案','index#footer',legal);
 add('proposal','初步方案','index#proposal',get(one(index,'.cta-band'),'p'));
-add('delivery','交付流程','index#delivery','',pairs(index,'.flow__step','h4','p'));
+add('delivery','交付流程','index#delivery','',pairs(one(index,'#delivery'),'.flow__step','h4','p'));
 add('process','实施步骤','solutions#process','',pairs(solutions,'.flow__step','h4','p'));
 add('cases','项目案例','index#cases',get(one(index,'#cases'),'p'),all(index,'.case__body').map(n=>[get(n,'h3'),get(n,'p')+' '+pairs(one(n,'.case__kpi'),'div','span','b').map(r=>r.join(' ')).join('、')+'。']));
 add('architecture','四层架构','index#about','',pairs(one(index,'.home-about-card__caption'),'div','dt','dd').map(([k,v])=>[k.replace(/^\d+/,''),v]));

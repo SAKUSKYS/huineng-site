@@ -14,3 +14,6 @@
 *.sqlite3*
 *.db*
 .DS_Store
+/design/qa/
+/design/*.mp4
+/*.zip

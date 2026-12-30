@@ -1,0 +1,100 @@
+/* Vertical chapters. The zoomed panel stays registered to the source screen. */
+#narrative .solutions-strip .sol i {transform:rotate(135deg)}
+#narrative .solutions-strip .sol:hover i {transform:translateY(5px) rotate(135deg)}
+.field-tour {background:#06162c}
+.on-site {
+  --side:1;--accent:#8ae5ff;--drift:0;--lift:0;--dim:0;
+  min-height:var(--story-h);display:grid;align-items:center;color:white;
+  isolation:isolate;position:relative;overflow:clip;scroll-margin-top:0;
+}
+.on-site:nth-child(even) {--side:-1}
+.on-site__back,.on-site::before,.on-site::after {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  pointer-events:none;z-index:-1;
+}
+.on-site__back {z-index:-2;height:136%;top:-18%;transform:translate3d(0,calc(-12% * var(--drift)),0)}
+.on-site::before {
+  content:"";background:linear-gradient(calc(90deg * var(--side)),#041831e8 1%,#041d36a8 38%,#071c361a 84%);
+}
+.on-site::after {
+  content:"";background:linear-gradient(0deg,#051a34ad,transparent 27%, transparent 72%,#06162c73);
+}
+#scene-pv {--accent:#ffdb9b}
+#scene-pv::before {background:linear-gradient(260deg,#071a38d9 4%,#092349a8 35%,#11274015 80%)}
+#scene-pv .on-site__back {transform:translate3d(0,calc(-12% * var(--drift)),0) scaleX(-1)}
+#scene-park {--accent:#0067de;background:#e9f3fc;color:var(--ink)}
+#scene-park .on-site__back {object-fit:contain;object-position:right bottom;mix-blend-mode:multiply;opacity:.55}
+#scene-park::before {background:linear-gradient(110deg,#fff 12%,#f0f7fe 36%,transparent 90%)}
+#scene-park::after {background:linear-gradient(0deg,#b7d8f760,transparent 26%)}
+#scene-storage {--accent:#9bf8d6}
+#scene-storage .on-site__back {object-position:66% center}
+#narrative .on-site .horizon {
+  padding-block:calc(var(--nav-height) + 6vw) 6vw;
+  display:grid;align-items:center;grid-template-columns:minmax(0,36fr) minmax(0,58fr);gap:6%;
+}
+#narrative .on-site:nth-child(even) .horizon {grid-template-columns:minmax(0,58fr) minmax(0,36fr)}
+.on-site:nth-child(even) .on-site__body {grid-column:2;grid-row:1}
+.on-site__body {position:relative;z-index:1}
+.on-site__caption {display:flex;align-items:center;gap:16px;font-weight:500;font-size:clamp(15px,1.08vw,19px);letter-spacing:.05em;color:var(--accent);transform:translateY(calc(var(--drift) * -10svh))}
+html:lang(zh) #narrative .on-site h3 {text-wrap:wrap}
+.on-site__caption i {height:1px;width:clamp(32px,4vw,80px);background:currentColor;transform-origin:left;transform:scaleX(calc(1 - var(--dim) * .85))}
+#narrative .on-site h3 {white-space:pre-line;margin:26px 0 0;color:inherit;font-size:clamp(40px,3.82vw,72px);line-height:1.2;font-weight:650;transform:translateY(calc(var(--drift) * -5svh));text-wrap:balance}
+#narrative .on-site p {color:inherit;opacity:.9;margin:26px 0 0;max-width:24em;line-height:1.9;text-wrap:pretty;font-size:clamp(16px,1.16vw,20px)}
+#narrative .on-site .actions {margin-top:clamp(28px,3vw,54px);gap:clamp(20px,2.2vw,40px);flex-wrap:wrap;row-gap:16px;transform:translateY(calc(var(--drift) * 6svh))}
+#narrative #scene-park .explore {background:#075fd9;color:white}
+#narrative #scene-park .explore:hover {background:#0248ae}
+.on-site__display {
+  position:relative;display:block;width:min(100%,104svh);margin-inline:auto;aspect-ratio:1.6;
+  background:#0b2137;cursor:zoom-in;border-radius:5px;
+  box-shadow:0 0 0 4px #0a1623,0 0 0 5px #baccdc,0 1px 0 7px #50647a,0 36px 72px -18px #00142c96;
+  transform:perspective(1700px) translate3d(calc(var(--drift) * var(--side) * 6vw),calc(var(--drift) * 14svh),0)
+    rotateY(calc(var(--side) * ( -6deg + var(--drift) * -17deg))) rotateX(calc(var(--drift) * 16deg)) scale(calc(1 - .14 * var(--dim)));
+}
+.on-site__display>img {width:100%;height:100%;display:block;border-radius:inherit;opacity:calc(1 - var(--lift) * .18)}
+.on-site__display:focus-visible {outline:4px solid var(--accent);outline-offset:10px}
+.on-site__detail {
+  position:absolute;left:var(--left);top:var(--top);width:calc(var(--w) * 1%);height:calc(var(--h) * 1%);
+  overflow:hidden;pointer-events:none;border-radius:3px;
+  box-shadow:0 0 0 1px var(--accent),0 16px 25px -8px #000b,0 0 32px #1c8ce248;
+  transform:translate3d(calc(var(--x) * var(--lift)),calc(var(--y) * var(--lift)),0) scale(calc(1 + var(--size) * var(--lift)));
+  opacity:min(1,calc(var(--lift) * 10));
+}
+.on-site__detail img {
+  width:calc(10000% / var(--w));height:calc(10000% / var(--h));max-width:none;max-height:none;
+  position:absolute;transform:translate(calc(-1 * var(--left)),calc(-1 * var(--top)));left:0;top:0;
+}
+#scene-power .on-site__detail {--x:-16%;--y:5%;--size:.42}
+#scene-pv .on-site__detail {--x:12%;--y:9%;--size:.28}
+#scene-park .on-site__detail {--x:0%;--y:22%;--size:.6}
+#scene-storage .on-site__detail {--x:10%;--y:-5%;--size:.37}
+@media(min-width:961px) and (max-width:1250px) {
+  #narrative .on-site .explore {padding:13px 17px;gap:10px}
+  #narrative .on-site .actions a {font-size:14px}
+}
+@media(max-width:960px) {
+  .on-site {min-height:calc(var(--story-h) * 0.95)}
+  #narrative .on-site .horizon,#narrative .on-site:nth-child(even) .horizon {
+    padding-block:calc(var(--nav-height) + 48px) 88px;display:flex;flex-direction:column;gap:clamp(54px,8vw,88px);
+  }
+  #narrative .on-site__body {width:min(100%,680px)}
+  .on-site__display {width:min(93%,666px)}
+  #narrative .on-site h3 {font-size:clamp(34px,6.3vw,50px);margin-top:18px}
+  #narrative .on-site p {margin-top:20px;line-height:1.75;max-width:34em}
+  #narrative .on-site .actions {margin-top:26px;gap:22px}
+  #narrative .on-site .actions a {font-size:15px}
+  #narrative .on-site .actions .explore {gap:12px;padding:12px 21px}
+  .on-site::before,#scene-pv::before {background:linear-gradient(180deg,#041933ed,#071937a3 50%,#02142621)}
+  #scene-park .on-site__back {object-fit:cover;opacity:.15}
+  #scene-park::before {background:linear-gradient(180deg,#f2f8ff,#f2f8ff7a 80%)}
+}
+@media(max-width:480px) {
+  #narrative .on-site .actions {gap:14px}
+  #narrative .on-site .actions a {font-size:14px}
+  #narrative .on-site .actions .explore {padding-inline:16px;gap:8px}
+  #narrative .on-site h3:lang(zh) {white-space:normal;text-wrap:balance}
+  .on-site__display {box-shadow:0 0 0 2px #0a1623,0 0 0 3px #9aacc2,0 24px 32px -12px #011128aa}
+}
+@media(prefers-reduced-motion:reduce) {
+  .on-site__display {transform:none}
+  .on-site__detail {display:none}
+}

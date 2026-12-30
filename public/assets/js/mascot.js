@@ -61,7 +61,9 @@
     }
   }
   function init() {
-    if (reduce.matches || render || !window.HNRobot3D) return;
+    // Keep the small guide on its matching poster during the phone tour.
+    // This avoids a second continuously rendering WebGL canvas on a swipe.
+    if (window.HNStoryViewport?.phone || reduce.matches || render || !window.HNRobot3D) return;
     try {
       render = HNRobot3D.create(canvas);
     } catch (e) {
