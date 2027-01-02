@@ -99,6 +99,7 @@
 #power-path .path-pause.paused path:first-child {display:none}
 #power-path .path-rail {
   grid-area:2/1/3/3;
+  position:relative;
   margin:12px max(112px,var(--inset)) clamp(28px,6vh,76px) var(--inset);
   display:grid;grid-template-columns:repeat(4,1fr);
   gap:clamp(14px,1.6vw,38px);
@@ -117,6 +118,24 @@
 #power-path .path-rail :is(button:hover,button[aria-pressed=true]) {color:var(--rim)}
 #power-path:not(.is-track) .path-stage {position:relative;top:auto}
 #power-path:not(.is-track) .path-rail button[aria-pressed=true] i {background:var(--rim)}
+/* On a monitor the circuit and camera occupy the entire stage. The copy
+   sits on the shaded side of the field, clear of the main instrument. */
+@media (min-width:851px) and (aspect-ratio > 1/1) {
+  #power-path .path-view {grid-area:1/1/3/3;margin:0}
+  #power-path canvas {mask:none}
+  #power-path .path-view::after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,#03101ee8 2%,#03101ed9 22%,#03101e00 43%),
+               linear-gradient(0deg,#04101ff7 0%,#04101fb8 10%,transparent 24%);
+  }
+  #power-path .path-tools {bottom:auto;top:5%;z-index:1}
+  #power-path .path-copy {margin-top:0;align-self:center}
+  #power-path .path-copy p {max-width:22em}
+  #power-path.path-static .path-view::before {inset:10% 8% 22% 38%}
+}
+#power-path .path-rail,#power-path .path-copy,#power-path .path-tools {opacity:var(--path-ui,1)}
+#power-path .path-copy {transform:translate3d(0,var(--path-exit,0),0)}
+#power-path .path-rail {transform:translate3d(0,calc(-1 * var(--path-exit,0)),0)}
 @media (max-width:850px), (max-aspect-ratio:1/1) {
   #power-path .path-stage {grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;min-height:558px}
   #power-path .path-copy {margin:clamp(22px,5vh,65px) 6vw 0}
