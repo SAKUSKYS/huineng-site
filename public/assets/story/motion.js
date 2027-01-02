@@ -42,7 +42,6 @@
     el.style.opacity = alpha.toFixed(4);
   };
   const camera = window.createEnergyCamera(scene,screen,()=>schedule());
-  const machine=scene.querySelector('.assembly');
   // A transformed horizon becomes an offset parent. Accumulate the layout
   // offsets up to each sticky section, independent of the current animation.
   function withinStage(node, boundary) {
@@ -54,47 +53,43 @@
     return {left,top};
   }
   const wide=matchMedia('(min-width:961px) and (min-height:651px) and (orientation:landscape) and (prefers-reduced-motion:no-preference)');
-  let position=null, last=0;
+  let settled=false;
   function paint() {
     raf = 0;
     const h = scene.offsetHeight, still = reduced.matches;
     const box = stack.getBoundingClientRect();
     const target = next.getBoundingClientRect();
-    const inHandoff = target.bottom >= -h && target.top <= h * 2.25;
+    // The workflow stays pinned for several screens. Write its final pose
+    // once and resume tracking as soon as the user scrolls back into the cut.
+    const landed = !plain.matches && target.top <= 0 && box.bottom <= h;
+    const inHandoff = !(landed && settled) && target.bottom >= -h && target.top <= h * 2.25;
+    settled = landed && (settled || inHandoff);
     // Measure in the stage's own coordinates. The live rect still includes
     // last frame's translation when the wheel skips over the section boundary.
     const source = inHandoff && {...withinStage(slot,stage),width:slot.offsetWidth};
     const lower = notes.getBoundingClientRect();
     const cta = contact.getBoundingClientRect();
     const span = heights();
-    const raw = clamp(-box.top / span)*end + (plain.matches ? 0 : clamp((-box.top-span)/h));
-    const now=performance.now();
-    if (HNStoryViewport.phone || still || position===null || Math.abs(position-raw)>.38 || raw>=2.99 || box.top>=0) position=raw;
-    else {
-      // Slight damping for notched mouse wheels. The document always stays native.
-      const dt=clamp(now-last,8,32);
-      position+=(raw-position)*(1-Math.exp(-dt/46));
-      if (Math.abs(position-raw)>.00045) schedule();
-      else position=raw;
-    }
-    last=now;
-    const pos=Math.min(end,position);
-    const leaving=position-pos;
+    // Ease the document once in wheel.js. Damping the camera separately
+    // would leave it behind the pinned monitor, especially on reversal.
+    const pos = clamp(-box.top / span)*end;
+    const leaving = plain.matches ? 0 : clamp((-box.top-span)/h);
+    const raw = pos+leaving;
     const progress = plain.matches ? 0 : clamp(1-target.top/h);
     const enter = plain.matches ? 1 : ease(leaving, .15, 1);
     const cinematic=wide.matches;
     const blend = ease(progress,.09,cinematic?.82:.9);
     const flow = inHandoff && withinStage(panel,next);
     const flowWidth = inHandoff && panel.offsetWidth;
+    const iris = inHandoff && cinematic && leaving<1;
+    const display = box.bottom >= 0 && camera.draw(raw,h,still,iris);
     setActive(Math.round(pos));
     document.body.classList.toggle('after-opening', plain.matches ? box.bottom <= 72 : progress > .55);
     if (HNStoryViewport.phone && !plain.matches) {
       header.style.setProperty('--bar-paper',ease(progress,.36,.74).toFixed(3));
     } else if (header.style.getPropertyValue('--bar-paper')) header.style.removeProperty('--bar-paper');
-    let display;
     if (box.bottom >= 0) {
       scene.style.setProperty('--exposure',1-ease(leaving,cinematic?.49:.28,cinematic?.8:.74));
-      display=camera.draw(position,h,still);
       offset(bar, -leaving*h*.56, 1-ease(leaving,0,.22));
       bar.inert = leaving > .2;
       if (leaving>.48) text[end].inert=true;
@@ -116,17 +111,14 @@
       // The first tiles emerge from the controller in the rendered cabinet.
       // Keep tracking it until the glass fills the frame, even when reversing.
       let x=dx,y=dy+(1-enter)*42,scale=zoom;
-      const iris=cinematic && leaving<1;
-      if(iris) {
+      if(display) {
         // Once the cabinet fades its screen is centred and the GPU is idle.
         // Continue the same curve on that centre until the panel has landed.
-        const anchor=display || {x:.5,y:.5};
-        const rect=machine.getBoundingClientRect();
         const follow=1-ease(leaving,.32,.87);
         const arc=Math.sin(Math.PI*follow);
         scale=1-.8*follow;
-        x=(rect.left+rect.width*anchor.x-source.left-source.width*.1)*follow;
-        y=(rect.top+rect.height*anchor.y-source.top-source.width*.0625)*follow-arc*h*.09;
+        x=(display.x-source.left-source.width*.1)*follow;
+        y=(display.y-source.top-source.width*.0625)*follow-arc*h*.09;
       }
       camera.align(plain.matches ? 1 : iris ? .22+.78*ease(leaving,.28,.96) : leaving,source.width);
       offset(caption, -(1-enter)*h*.06-blend*h*.18, ease(enter,.71,.93)*(1-ease(progress,.04,.38)));
@@ -209,9 +201,10 @@
   openSection();
   addEventListener('popstate', openSection);
   addEventListener('scroll', schedule, {passive:true});
-  for (const ev of ['pageshow','hn-story-resize','load','hn-language-change']) addEventListener(ev, schedule);
-  plain.addEventListener('change', schedule);
-  reduced.addEventListener('change', schedule);
-  new ResizeObserver(schedule).observe(next);
+  function layout() { settled=false; schedule(); }
+  for (const ev of ['pageshow','hn-story-resize','load','hn-language-change']) addEventListener(ev, layout);
+  plain.addEventListener('change', layout);
+  reduced.addEventListener('change', layout);
+  new ResizeObserver(layout).observe(next);
   paint();
 })();

@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const chapters = [...document.querySelectorAll('.on-site')];
+  const tour = document.querySelector('.field-tour');
   const services = document.getElementById('services');
   const homeLink = document.querySelector('.nav__links a[href="index.html"]');
   const serviceLink = document.querySelector('.nav-services');
@@ -13,7 +14,8 @@
   function render() {
     frame = 0;
     const vh = HNStoryViewport.height;
-    const panels = chapters.map(el => el.getBoundingClientRect());
+    const bounds = tour.getBoundingClientRect();
+    const panels = bounds.top < vh*2 && bounds.bottom > -vh && chapters.map(el => el.getBoundingClientRect());
     const rect = services.getBoundingClientRect();
     const atServices = rect.top <= vh * .48 && rect.bottom > vh * .48;
     if (atServices !== showing) {
@@ -25,6 +27,7 @@
         else link.removeAttribute('aria-current');
       }
     }
+    if (!panels) return;
     chapters.forEach((el,i) => {
       const {top, bottom, height} = panels[i];
       if (bottom < -10 || top > vh+10) return;

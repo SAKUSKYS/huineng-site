@@ -23,7 +23,7 @@
   const px = v=>v.toFixed(2)+'px';
   const set = (el,k,v)=>el.style.setProperty('--'+k,v);
   const mix = (a,b,p)=>a+(b-a)*p;
-  let enabled, bridge, raf, needsLayout=true, productArt, region, nav, fieldWidth;
+  let enabled, bridge, raf, needsLayout=true, productArt, region, nav, fieldWidth, screenWidth, fieldsVisible;
   function schedule() { if(!raf) raf=requestAnimationFrame(draw); }
   function layout() { needsLayout=true;schedule(); }
   function artwork() {
@@ -34,11 +34,13 @@
   function measure(h) {
     needsLayout=false;
     region=null;
+    fieldsVisible=undefined;
     index.classList.toggle('journey-index',mode.matches);
     tour.toggleAttribute('data-film',mode.matches);
     enabled=mode.matches && frames.every(({el})=>el.offsetHeight<=h+1);
     tour.toggleAttribute('data-film',enabled);
     fieldWidth=frames[0].container.offsetWidth;
+    screenWidth=document.documentElement.clientWidth;
     nav=parseFloat(getComputedStyle(pin).top)||76;
     productArt=equipment.querySelector('.device-art');
     bridge=enabled && !!productArt && collection.hasAttribute('data-track') && path.classList.contains('is-track');
@@ -98,7 +100,7 @@
     set(el,'screen-alpha',first?ease(1-d,.36,.85):last?1-ease(depart,.31,.39):1);
     set(el,'detail',copy*ease(1-offset,.7,.96));
     el.style.opacity=first?ease(1-d,.08,.26):'';
-    el.style.clipPath=first ? aperture(card.left,card.top,card.width,card.height,document.documentElement.clientWidth,h,ease(1-d,.1,.84)):'';
+    el.style.clipPath=first ? aperture(card.left,card.top,card.width,card.height,screenWidth,h,ease(1-d,.1,.84)):'';
     if(!first && d>0) {
       const reveal=ease(1-d,.24,.76)*126-13;
       el.style.maskImage='linear-gradient('+(side>0?270:90)+'deg,#000 '+(reveal-12)+'%,transparent '+(reveal+12)+'%)';
@@ -117,7 +119,7 @@
     const w=art.offsetWidth, rh=art.offsetHeight;
     const cx=device.left+device.width*.5, cy=device.top-total.top+device.height*.5;
     const screen=source.monitor.offsetWidth;
-    const fromX=document.documentElement.clientWidth*.5-source.container.offsetWidth*.21;
+    const fromX=screenWidth*.5-source.container.offsetWidth*.21;
     const travel=1-rise;
     // Let native sticky positioning carry the entire product sequence.
     set(collection,'settle',px((enter<1 && enter>0) || (exit>0 && !atEnd)?dy:0));
@@ -130,7 +132,7 @@
     set(collection,'device-alpha',ease(enter,.14,.33));
     collection.toggleAttribute('data-away',visibility<.2);
     set(path,'pre-roll',px(exit>0 && !atEnd?nav-box.bottom:0));
-    set(path,'aperture',aperture(cx-w*.5,cy-rh*.5,w,rh,document.documentElement.clientWidth,stageH,leaves));
+    set(path,'aperture',aperture(cx-w*.5,cy-rh*.5,w,rh,screenWidth,stageH,leaves));
     set(path,'approach',1+(1-leaves)*.54);
     set(path,'interface',ease(exit,.59,.94));
     set(path,'lens-alpha',ease(exit,.035,.34));
@@ -143,17 +145,11 @@
     if(!mode.matches) return;
     const start=index.getBoundingClientRect();
     const box=collection.getBoundingClientRect();
-    const panels=stops.map(stop=>stop.getBoundingClientRect());
+    // The solutions index and product section already bound the field tour.
+    // Avoid forcing a layout for each instrument while reading other sections.
+    const panels=enabled && start.top<h*1.2 && box.top>-h && stops.map(stop=>stop.getBoundingClientRect());
     const within=start.top<h*1.45 && start.bottom>-h;
-    const card=enabled && panels[0].top>0 && panels[0].top<h ? links[0].getBoundingClientRect():null;
-    const departure=ease(1-(start.top-nav)/(h-nav),.14,.91);
-    set(workflow,'depart',departure);
-    workflow.toggleAttribute('data-depart',departure>0);
-    if(within) {
-      const amount=1-(start.top-nav)/(h-nav);
-      links.forEach((link,i)=>set(link,'approach',1-ease(amount,.09+i*.075,.65+i*.075)));
-    }
-    if(!enabled) return;
+    const card=panels && panels[0].top>0 && panels[0].top<h ? links[0].getBoundingClientRect():null;
     const depart=bridge?clamp(1-(box.top-nav)/(h-nav)):0;
     // With a long caption or a shorter viewport, let the last station
     // scroll out normally instead of pinning it above a native accordion.
@@ -163,9 +159,17 @@
       products(box,h,depart,frames[frames.length-1]);
       region=nextRegion;
     }
-    if(panels[0].top<h*1.2 && box.top>-h) {
+    const amount=1-(start.top-nav)/(h-nav);
+    const departure=ease(amount,.14,.91);
+    set(workflow,'depart',departure);
+    workflow.toggleAttribute('data-depart',departure>0);
+    if(within) links.forEach((link,i)=>set(link,'approach',1-ease(amount,.09+i*.075,.65+i*.075)));
+    if(!enabled) return;
+    if(panels && panels[0].top<h*1.2) {
+      fieldsVisible=true;
       frames.forEach((frame,i)=>chapter(i,panels[i].top,h,fieldWidth,card,depart));
-    } else {
+    } else if (fieldsVisible!==false) {
+      fieldsVisible=false;
       for(const {el} of frames) set(el,'in-frame','hidden');
     }
   }

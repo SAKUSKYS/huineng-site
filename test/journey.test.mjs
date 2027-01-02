@@ -41,7 +41,7 @@ function mount() {
     ResizeObserver:Observer, MutationObserver:Observer, addEventListener:listen,
     requestAnimationFrame(fn) { paint = fn; return 1 }
   })
-  return { frames, tour:nodes['.field-tour'],
+  return { frames, stops, tour:nodes['.field-tour'],
     scroll(p) { position = p; events.scroll(); paint() },
     enable(on) { mode.matches = on; events.change(); paint() } }
 }
@@ -69,6 +69,21 @@ test('四个场景的三处接缝两侧屏幕中心和透视姿态一致，向�
     assert.ok(Math.abs(samples.get(i+.5)[0][1] - width/2) < .02)
   }
   for (const [p,pair] of [...samples].reverse()) assert.deepEqual(sample(p), pair)
+})
+
+test('远离现场区时不逐项读取布局，反向滚回能恢复现场展示', () => {
+  const { frames, stops, scroll } = mount()
+  let reads=0
+  for (const stop of stops) {
+    const measure=stop.getBoundingClientRect
+    stop.getBoundingClientRect=()=>{ reads++; return measure() }
+  }
+  for (const p of [-6,-5,6,7]) scroll(p)
+  assert.equal(reads,0)
+  assert.ok(frames.every(frame=>frame.style['--in-frame']==='hidden'))
+  scroll(2)
+  assert.equal(reads,4)
+  assert.equal(frames[2].style['--in-frame'],'visible')
 })
 
 test('产品段未启用滚动轨道时末屏自然滑出，降级清除遮罩和交互限制', () => {

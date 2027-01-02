@@ -275,7 +275,8 @@
     if (!reduced.matches) idle(loadModels);
     reduced.addEventListener('change',()=>{ if(!reduced.matches) idle(loadModels); });
 
-    function draw(t,h,still) {
+    let machineX=0;
+    function draw(t,h,still,project) {
       const phone = HNStoryViewport.phone;
       if(still) t=Math.round(t);
       const drop=ramp(t,.04,.47);
@@ -283,7 +284,18 @@
       const seconds=ramp(t,1.13,1.86);
       const desktop=!phone && !still;
       const leave=desktop?ramp(t,2.49,2.75):ramp(t,2.21,2.57);
+      const visible=ramp(t,.16,.58)*(1-leave);
+      // Read the canvas and cabinet before any CSS changes. The live rect
+      // includes last frame's translation, which we replace in the projection.
+      const rect=project && machine.getBoundingClientRect();
+      const oldX=machineX;
+      if (visible===0) posterPass=false;
+      if (phone && !engine && visible>.04 && !still) posterPass=true;
       let displayUV;
+      if (visible>0 && engine && !still && !posterPass) {
+        try { displayUV=engine.render(t); }
+        catch { unavailable(); }
+      }
       // Pull the skyline back before the line drawing rises off the horizon.
       film.style.visibility=t>.62?'hidden':'visible';
       alpha(picture,1-drop);
@@ -292,13 +304,14 @@
       film.style.transform=translate(0,dy)+' scale('+scale+')';
       const socket=structure(t,h,scale,dy);
 
-      const visible=ramp(t,.16,.58)*(1-leave);
       alpha(studio,visible);
-      if (visible===0) posterPass=false;
+      if (visible>0 || project) {
+        machineX=-Math.min(innerWidth*.12,h*.21)*leave;
+        machine.style.transform=translate(machineX,0);
+      }
       if (visible>0) {
         // If the user has already started swiping, never swap the artwork
         // for a differently posed model in the middle of that gesture.
-        if(phone && !engine && visible>.04 && !still) posterPass=true;
         const useModel=!!engine && !still && !posterPass;
         const light=[80+seconds*14,174+seconds*74,255-seconds*46].map(Math.round);
         studio.style.setProperty('--light-rgb',light.join(' '));
@@ -306,7 +319,6 @@
         if(!phone) studio.style.setProperty('--spin',(-19+t*26+14*arc)+'deg');
         dial.style.transform='rotateZ('+(t*132+46*arc)+'deg) scale('+(.48+.52*ramp(t,.21,.83)+.6*leave+.17*arc)+')';
         if(!phone) machine.style.setProperty('--edge',(2.5+17*ramp(t,2.1,2.35))+'%');
-        machine.style.transform=translate(-Math.min(innerWidth*.12,h*.21)*leave,0);
         const projected={};
         for (let i=0;i<2;i++) {
           const age=t-i-1;
@@ -332,12 +344,7 @@
             card.style.transform=translate(0,-age*h*.14)+' scale('+(1-.18*Math.abs(age))+')';
           }
         }
-        if (useModel) {
-          try {
-            displayUV=engine.render(t);
-            machine.classList.add('is-3d');
-          } catch { unavailable(); }
-        } else machine.classList.remove('is-3d');
+        machine.classList.toggle('is-3d',useModel);
         transfer(t,h,socket,useModel && engine ? engine.connectors : projected,desktop);
         trace(t,still);
       }
@@ -374,7 +381,10 @@
           alpha(el,show*(1-shift));
         }
       }
-      return displayUV;
+      if (rect) return {
+        x:rect.left+(machineX-oldX)+rect.width*(displayUV?.x ?? .5),
+        y:rect.top+rect.height*(displayUV?.y ?? .5)
+      };
     }
     return {draw,align};
   }
