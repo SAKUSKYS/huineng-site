@@ -51,16 +51,17 @@ test('普通留言保留默认类型，软件演示带入预约类型，产品�
 test('工控机系列、型号和中文名指向同一产品，未知型号不会回退到系列', () => {
   const { HNAnswer: { ask }, HNFullText: { search } } = loadAssistant()
   for (const [slug, series, model, name, alias] of [
+    ['rack-pc', 'HN-GK', 'HN-GK6800', '机架工控一体机', '机架式工控机'],
     ['rack-pc', 'HN-GK', 'HN-GK9800', '机架工控一体机', '机架式工控机'],
-    ['desktop-pc', 'HN-ZG', 'HN-ZG5400', '台式工控主机', '台式工控机']
+    ['desktop-pc', 'HN-ZG', 'HN-5400', '台式工控主机', '台式工控机']
   ]) {
     const href = 'products.html#detail/' + slug
-    for (const query of [series, model, name, alias, model.toLowerCase().replace('-', ''), model.replace(series, series + ' ')]) {
+    for (const query of [series, model, name, alias, model.toLowerCase().replace('-', ''), model.replace(/\d/, ' $&')]) {
       const answer = ask(query)
       assert.equal(answer.found, true, query)
       assert.equal(answer.links[0].href, href, query)
       assert.ok(answer.text.includes(name) && answer.text.includes(model), query)
-      assert.equal(search(query)[0].href, href, query)
+      assert.equal(search(query)[0]?.href, href, query)
     }
     const context = ask(model).context
     assert.match(ask('它有哪些参数？', context).text, /主机配置/)
@@ -83,9 +84,9 @@ test('硬件目录与分族计数一致，工控机选型同时给出两款产�
   assert.ok(ask('产品有几类？').text.includes('硬件族 ' + count + ' 类'))
   for (const pc of pcs) {
     assert.ok(hardware.includes(pc.name) && hardware.includes(pc.model))
-    assert.ok(search('工控机').some(hit => hit.href === pc.href))
+    assert.ok(search('工控机').some(hit => hit.href === pc.href), pc.name)
   }
-  for (const query of ['工控机有哪些？', '机架式和台式工控机怎么选？', 'HN-GK9800 与 HN-ZG5400 有何区别？', 'HN-GK 和台式工控主机的区别']) {
+  for (const query of ['工控机有哪些？', '机架式和台式工控机怎么选？', 'HN-GK9800 与 HN-5400 有何区别？', 'HN-GK 和台式工控主机的区别']) {
     const answer = ask(query)
     assert.deepEqual(Array.from(answer.links, link => link.href), pcs.map(pc => pc.href), query)
     for (const pc of pcs) assert.ok(answer.text.includes(pc.model) && answer.text.includes(pc.summary), query)
@@ -103,7 +104,7 @@ test('四条产品线包含机架工控一体机与监控大屏，硬件目录�
   }
   assert.equal(Object.values(db).filter(item => item.family === 'sw').length, 6)
   assert.match(ask('产品有几类？').text, /18 个品类[\s\S]*软件族 6 类/)
-  assert.equal(db['rack-pc'].specs[0][1], 'HN-GK9800')
+  assert.equal(db['rack-pc'].specs[0][1], 'HN-GK6800（2U）、HN-GK9800（4U）')
   assert.equal(db.system.href, 'products.html#detail/system')
   assert.match(ask('HN-ZC 屏柜尺寸是多少？').text, /2200×800×600/)
   assert.match(ask('HN-ZC 的交付周期').text, /3–4 周/)
@@ -153,6 +154,22 @@ test('一屏总览可切换三种监控大屏，放大时先显示所选场景�
   const result = ask('一屏总览怎么切换光伏和储能大屏？')
   assert.equal(result.links[0].href, 'products.html#detail/screen-overview')
   assert.match(result.text, /配电房.*光伏电站.*储能电站.*放大/)
+})
+
+test('产品矩阵、型号检索和小汇引用同一组详情', () => {
+  const { HNKnowledge: db, HNAnswer, HNFullText } = loadAssistant()
+  assert.deepEqual(Object.keys(db).filter(key => db[key].family === 'sw'),
+    ['scada', 'pv', 'storage', 'cloud', 'screen-overview', 'configuration'])
+  assert.equal(db.scada.specs.find(([key]) => key === '测点规模')[1],
+    '单站通常 5,000–50,000 点，根据现场需求定制，多站可通过级联扩展')
+  for (const [query, key] of [
+    ['HN-GK6800', 'rack-pc'], ['HN-GK9800', 'rack-pc'], ['2U', 'rack-pc'], ['4U', 'rack-pc'],
+    ['HN-5400', 'desktop-pc'], ['HN-7400', 'vertical-encryption'], ['TL-SG1024', 'switch'],
+    ['项目总览', 'cloud'], ['组态工作台', 'configuration'], ['工单中心', 'operations']
+  ]) {
+    assert.equal(HNFullText.search(query)[0]?.href, db[key].href, query)
+    assert.equal(HNAnswer.ask(query).links[0].href, db[key].href, query)
+  }
 })
 
 test('首页、产品详情与小汇使用同一组站点截图', () => {

@@ -250,16 +250,21 @@ for (const [key,definition] of Object.entries(park?{...definitions,park}:definit
   const d = docs[key];
   const title = d.code && !d.title.includes(d.code) ? d.code+' '+d.title : d.title;
   const names = [...new Set([d.name,d.title,d.code,d.model,definition.model].filter(Boolean))];
+  if (key === 'rack-pc') names.push('机架式工控机');
   const service = d.family === 'sv';
   const featureHeading = definition.featureHeading || (!definition.source && (service ? '服务内容' : '用途与功能'));
   const specHeading = definition.specHeading || (!definition.source && (service ? '服务范围与交付' : '产品数据'));
-  const caption = definition.caption ?? (service ? '服务场景示意' : '产品绘描示意');
+  const caption = definition.caption ?? (service ? '服务场景示意' : '产品示意图');
   const headings = [specHeading,featureHeading,...d.specs.map(r=>r[0]),...d.features.map(r=>r[0])].filter(Boolean);
   const {text,art} = detailText.get(key) || {text:[],art:[]};
   const fields = [d.name || d.title,d.model || definition.model,d.summary,d.name && d.name !== d.title && d.title,d.lead,
     ...(d.context || []).flat(),specHeading,...d.specs.flat(),featureHeading,...d.features.flat(),
     ...text,caption,definition.imageAlt];
-  const illustration = definition.gallery ? all(products,'.screen__panel').map(panel=>one(panel,'img').attr.alt).join(' ')
+  if (definition.photo) assert(fs.existsSync(file('assets/img/catalog/'+definition.photo)), 'Missing photo for '+key);
+  if (definition.workspace) assert(fs.existsSync(file('assets/img/screens/'+definition.workspace+'.webp')), 'Missing screenshot for '+key);
+  const illustration = key === 'rack-pc' ? d.name+' '+d.specs[0][1]
+    : definition.photo || definition.workspace ? definition.imageAlt
+    : definition.gallery ? all(products,'.screen__panel').map(panel=>one(panel,'img').attr.alt).join(' ')
     : definition.screen ? (screens.get(definition.screen) || definition.imageAlt)
     : clean([...art,svgText('assets/img/catalog/'+key+'.svg')].join(' '));
   corpus.push({title,href:d.href,names,headings,body:clean(fields.filter(Boolean).join(' ')),illustration:illustration || undefined});

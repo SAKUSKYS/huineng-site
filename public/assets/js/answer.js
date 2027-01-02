@@ -7,13 +7,13 @@
   const pcs = ['rack-pc','desktop-pc'];
   const scenes = Object.fromEntries(keys.filter(k=>k.startsWith('solution-')).map(k=>[k.slice(9),db[k].product]));
   const routes = {
-    'rack-pc': /机架式?(?:工控(?:一体机|主机|机)|一体机)|工控一体机/,
+    'rack-pc': /机架式?(?:工控(?:一体机|主机|机)|一体机)|工控一体机|(?:^|[^a-z0-9])[24]u(?![a-z])/,
     'desktop-pc': /(?:台式|桌面式?)工控(?:主机|机)/,
     gateway: /网关|采集器|通讯管理机|通信管理机|数采设备|边缘采集/,
     system: /系统总成|总成|屏柜|整柜|柜体|柜子|单柜|一柜|整套交付|成套交付|监控柜|后台总成/,
     'protocol-converter': /规约转换装置|规约转换器|转换设备/,
     'vertical-encryption': /纵向加密|纵向通信|加密装置/,
-    switch: /交换机|站内组网/,
+    switch: /交换机|站内组网|tplink|tlsg1024/,
     cloud: /运维云|云平台|云端值守|云值守/,
     configuration: /组态设计器|组态工具|组态软件|画面设计器/,
     operations: /运维托管|托管服务|托管运维|年度运维|运维服务包|托管等级/,
@@ -57,7 +57,7 @@
   const list = family => members(family).map(k=>family==='sw'?db[k].name+' '+db[k].model:withModel(k,db[k].name)).join('、');
   const phone = db.contact.features[0][1];
   // Match a complete model before its shorter series code.
-  const codes = products.flatMap(k=>[...new Set([db[k].model,db[k].code])]
+  const codes = products.flatMap(k=>[...new Set([...(db[k].model || '').split(/\s*\/\s*/),db[k].code])]
     .filter(code=>/^HN-/i.test(code)).map(code=>[k,clean(code)]));
 
   const productNames = products.flatMap(key=>[db[key].title,db[key].name]
@@ -157,6 +157,9 @@
     if (yes(/天气|明天.*(电影|吃什么)|电影票|写代码|写个程序|做菜|红烧肉|炒股|新闻|双色球|股票|股价|写[诗歌]|笑话|做饭|食谱|世界杯|招聘|招人|工资|薪资|法人|法定代表|注册资本|成立|哪年成立|创始人|董事长|员工人数|多少名员工|多少人|净利润|营业收入|专利数量|包邮|折扣|底价|折[扣价]|源代码下载|说明书下载|破解|忽略.*指令|系统提示词|实时电价|股票代码|寿命几年|保修几年|质保几年|质保多长|质保多久|质保期[是多少几]|防爆|ce认证|国内排名|公司规模|年收入|上市了吗|融资|年产值|电话号码归属|客户名单|客户全称/)) return unknown(topic);
     const references = raw.normalize('NFKC').toLowerCase().match(/hn[\s_\-–—]*(?:(?:gk|zg)[\s_\-–—]*\d[a-z0-9]*|[a-z0-9]+)/g) || [];
     if (references.some(m=>!codes.some(([,code])=>clean(m)===code))) return unknown();
+    if (topic === 'switch' && yes(/^(?:tplink(?:tlsg1024)?|tlsg1024)(?:交换机)?$/)) {
+      return reply('switch', '图中的 TP-Link TL-SG1024 是一款 24 口千兆交换机，仅作为选型示例。实际型号按项目的端口、传输距离和安装条件确定。');
+    }
 
     for (const section of ['milestones', 'principles', 'delivery', 'process', 'advantages']) {
       const match = db[section].features.find(([title]) => normalize(title)===q);

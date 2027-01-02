@@ -66,8 +66,7 @@
   opacity:1;transform:none;filter:none;translate:none;transition:none;
 }
 #products .device-plane.hardware .device-art {width:83%}
-#products .device-plane[data-model="HN-GK9800"] .device-art {aspect-ratio:640/420}
-#products .device-plane[data-model="HN-GK9800"] img {clip-path:polygon(22% 16%,78% 16%,90% 40%,97% 40%,97% 90%,3% 90%,3% 40%,10% 40%)}
+#products .device-plane[data-model="HN-GK"] .device-art {aspect-ratio:640/420}
 #products .device-plane[hidden] {display:none}
 #narrative #products summary {padding-block:clamp(10px,2.2svh,27px);gap:clamp(12px,1.5vw,24px)}
 #narrative #products summary h3 {font-size:clamp(18px,min(1.55vw,3.2svh),29px);line-height:1.35;transition:color .28s}

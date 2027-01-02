@@ -11,7 +11,7 @@
     const plane = document.createElement('div');
     const art = document.createElement('div');
     plane.hidden = !rows[i].open;
-    const model = ['','HN-WG','HN-GK9800',''][i];
+    const model = ['','HN-WG','HN-GK',''][i];
     if (model) plane.dataset.model = model;
     plane.className = 'device-plane' + (i === 1 || i === 2 ? ' hardware' : '');
     art.className = 'device-art';

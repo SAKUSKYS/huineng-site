@@ -10,8 +10,9 @@
       related: ['scada', 'system', 'protocol-converter']
     },
     'switch': {
-      imageAlt: '站内组网示意，采集网关和监控主机通过 HN-JH 交换机互联',
-      caption: '站内组网示意',
+      photo: 'tp-switch.jpg',
+      imageAlt: 'TP-Link TL-SG1024 交换机前面板',
+      caption: '选型示例 · TP-Link TL-SG1024 24 口千兆交换机',
       lead: '将分散在不同屏柜的采集网关和监控主机接入站内网络。新建项目可按设备清单规划端口，改造时先核对现有链路和可用端口。',
       specHeading: '选型要点',
       featureHeading: '项目应用',
@@ -28,8 +29,9 @@
       related: ['gateway', 'protocol-converter', 'system']
     },
     'protocol-converter': {
-      imageAlt: 'HN-GZ 规约转换装置示意，现场设备的数据经点表映射后接入后台',
-      caption: '规约转换与点表映射示意',
+      photo: 'hn-gz.webp',
+      imageAlt: '汇能智能 HN-GZ 规约转换装置前面板',
+      caption: 'HN-GZ 规约转换装置外观示意',
       lead: '现场设备与后台使用不同通信规约时，按双方的点表对应测点地址、数据类型和单位，让原有设备接入新后台。',
       specHeading: '选型要点',
       featureHeading: '项目应用',
@@ -46,12 +48,14 @@
       related: ['gateway', 'switch', 'retrofit']
     },
     'vertical-encryption': {
-      imageAlt: 'HN-ZJ 纵向加密装置示意，连接场站与上级中心',
-      caption: '场站与上级中心通信示意',
-      lead: '用于场站与上级中心之间的纵向通信。选型时结合现有网络拓扑、对端设备和项目接入要求，明确需要加密的业务通道。',
+      photo: 'hn-7400.webp',
+      imageAlt: '汇能智能 HN-7400 纵向加密装置前面板',
+      caption: 'HN-7400 纵向加密装置外观示意',
+      lead: 'HN-7400 用于场站与上级中心之间的纵向通信。选型时结合现有网络拓扑、对端设备和项目接入要求，明确需要加密的业务通道。',
       specHeading: '选型要点',
       featureHeading: '项目应用',
       specs: [
+        ['产品型号', 'HN-7400'],
         ['通信两端', '场站侧系统与上级中心'],
         ['业务范围', '按项目接入清单核对通信业务与通道数量'],
         ['对端适配', '确认对端设备型号及互联要求'],
@@ -65,18 +69,19 @@
     },
     'rack-pc': {
       imageAlt: '汇能智能 HN-GK9800 机架工控一体机，前面板带双侧把手、门锁和通风格栅',
-      caption: 'HN-GK9800 机架工控一体机外观示意',
+      caption: '',
       source: 'rack-pc',
       related: ['system', 'scada', 'desktop-pc']
     },
     'desktop-pc': {
-      imageAlt: 'HN-ZG5400 台式工控主机白描，立式机箱正面标有产品型号',
-      caption: 'HN-ZG5400 台式工控主机白描示意',
-      lead: 'HN-ZG5400 台式工控机可作为值班室或中控室的工作站。值班人员可通过监控软件查看一次系统图、核对告警并查询运行报表。',
+      photo: 'hn-5400.webp',
+      imageAlt: '汇能智能 HN-5400 台式工控主机',
+      caption: 'HN-5400 台式工控主机外观示意',
+      lead: 'HN-5400 台式工控机可作为值班室或中控室的工作站。值班人员可通过监控软件查看一次系统图、核对告警并查询运行报表。',
       specHeading: '选型要点',
       featureHeading: '项目应用',
       specs: [
-        ['产品型号', 'HN-ZG5400'],
+        ['产品型号', 'HN-5400'],
         ['工位布置', '核对桌面或桌下的机箱空间、散热间距与线缆走向'],
         ['显示与外设', '按显示器数量、分辨率和现有外设确认接口需求'],
         ['主机配置', '结合监控画面数量、并行任务和软件运行环境确定配置']
@@ -109,6 +114,7 @@
       related: ['storage', 'gateway', 'cloud']
     },
     cloud: {
+      workspace: 'project', caption: '项目总览', imageAlt: '项目总览操作界面',
       lead: '面向需要统一值守的多站点场景，集中查看站点运行，将告警推送给负责人员。',
       specs: [['管理范围', '多站集中'], ['计费依据', '按点位计费'], ['告警方式', '移动端告警推送']],
       features: [['多站值守', '把多站运行信息汇集到同一平台，减少在不同站点系统间切换。'], ['远程响应', '通过移动端推送获知告警，按站点安排后续处置。']],
@@ -129,6 +135,7 @@
       related: ['pv', 'gateway', 'cloud']
     },
     configuration: {
+      workspace: 'editor', caption: '组态工作台', imageAlt: '组态工作台操作界面',
       lead: '用于配置配电监控画面，将电气图元、现场测点与一次系统图组合成可发布的操作界面。',
       specs: [['编辑方式', '拖拽图元'], ['典型画面', '一次系统图'], ['发布方式', 'Web 端发布'], ['配套场景', '移动巡检']],
       features: [['一次图组态', '用现场母线、开关、变压器对应的图元绘制并组织监控画面。'], ['画面布局', '按值班习惯安排重点回路、负荷趋势和告警的位置，用颜色标出异常状态。'], ['画面发布', '按值班大屏、桌面和手机的显示尺寸调整布局，通过 Web 端发布，供值守和移动巡检使用。']],
@@ -148,6 +155,7 @@
       related: ['system', 'survey']
     },
     operations: {
+      workspace: 'orders', caption: '工单中心', imageAlt: '工单中心操作界面',
       lead: '面向已投运的站点及监控系统，按所选服务级别安排运行维护、例行报告和版本升级。',
       specs: [['服务级别', 'A / B / C 级'], ['计费方式', '按点位·年计费'], ['服务交付', '月度运行报告、版本升级']],
       features: [['远程值守', '值班人员远程查看告警和历史曲线，核对设备状态，协助现场人员定位故障。'], ['运行跟踪', '将月度运行情况整理成报告，便于核对站点状态与待处理事项。'], ['版本维护', '依据服务级别安排系统版本升级和后续运维。']],
@@ -227,7 +235,7 @@
 
   function searchFields(entry) {
     const painPoints = Array.from(entry.painList?.children || [], point => point.textContent.trim());
-    const lines = [entry.name, entry.title, entry.code, entry.model, entry.summary, entry.lead, ...entry.context, ...painPoints,
+    const lines = [entry.name, entry.title, entry.code, entry.model, entry.summary, entry.lead, entry.caption, ...entry.context, ...painPoints,
       ...(entry.features || []).map(parts => parts.join('：'))];
     for (const product of entry.variants || [entry]) {
       const prefix = entry.variants ? product.name + ' · ' : '';
@@ -444,18 +452,24 @@
 
   function productImage(entry) {
     const image = node('img', 'catalog-detail__image');
-    if (entry.screen) image.classList.add('catalog-detail__image--screen');
-    image.src = entry.screen ? 'assets/img/screens/' + entry.screen + '.png'
-      : window.huinengCatalogImages?.[entry.slug] || 'assets/img/catalog/' + entry.slug + '.svg';
-    image.alt = entry.imageAlt || entry.title + '绘描';
-    image.width = entry.screen ? 1440 : 640;
-    image.height = entry.screen ? 900 : 420;
+    const screen = entry.workspace || entry.screen;
+    if (screen) {
+      image.classList.add('catalog-detail__image--screen');
+      image.src = 'assets/img/screens/' + screen + (entry.workspace ? '.webp' : '.png');
+    } else {
+      if (entry.photo) image.classList.add('catalog-detail__image--photo');
+      image.src = window.huinengCatalogImages?.[entry.slug] || 'assets/img/catalog/' + (entry.photo || entry.slug + '.svg');
+    }
+    image.alt = entry.imageAlt || entry.title + '示意图';
+    image.width = screen ? 1440 : 640;
+    image.height = screen ? 900 : 420;
     image.decoding = 'async';
-    if (!entry.screen) return image;
+    if (entry.slug === 'rack-pc') return window.HNRackGallery.create(image);
+    if (!screen) return image;
 
     const open = node('a', 'catalog-screen');
     open.href = image.src;
-    open.dataset.viewScreen = entry.slug;
+    open.dataset.viewScreen = entry.workspace || entry.slug;
     open.setAttribute('aria-label', '放大查看' + entry.caption);
     open.setAttribute('aria-haspopup', 'dialog');
     open.append(image);
@@ -491,7 +505,8 @@
     headline.append(contact);
     const demo = document.querySelector('a.site-demo');
     const route = { scada: 'power/#/twin', pv: 'solar/#/twin', storage: 'storage/#/twin',
-      park: 'enterprise/#/twin', configuration: 'enterprise/#/editor', 'screen-overview': 'power/#/display' };
+      park: 'enterprise/#/twin', configuration: 'enterprise/#/editor', 'screen-overview': 'power/#/display',
+      cloud: 'enterprise/#/project-hub', operations: 'enterprise/#/workorders' };
     if (demo && Object.hasOwn(route, entry.slug)) {
       const open = node('a', 'btn btn--ghost', '在线体验 ↗');
       open.href = new URL(route[entry.slug], demo.href).href;
@@ -502,7 +517,7 @@
 
     const figure = node('figure', 'catalog-detail__figure');
     figure.append(entry.gallery ? catalog.gallery : productImage(entry));
-    const caption = entry.caption ?? (entry.family === 'sv' ? '服务场景示意' : '产品绘描示意');
+    const caption = entry.caption ?? (entry.family === 'sv' ? '服务场景示意' : '产品示意图');
     if (caption) figure.append(node('figcaption', '', caption));
 
     const overview = node('div', 'catalog-detail__hero-grid');

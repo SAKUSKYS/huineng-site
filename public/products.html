@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>产品中心 — 汇能智能（温州）有限公司</title>
-<meta name="description" content="汇能智能产品中心：HN-SCADA 电气监控后台系统、HN-WG 智能电力数据采集网关、HN-GK9800 机架工控一体机、监控大屏（一屏总览），以及面向存量现场的系统定制开发服务。">
+<meta name="description" content="汇能智能产品中心：HN-SCADA 电气监控后台系统、HN-WG 智能电力数据采集网关、HN-GK 系列机架工控一体机（HN-GK6800、HN-GK9800）、监控大屏（一屏总览），以及面向存量现场的系统定制开发服务。">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/assistant.css">
 <link rel="stylesheet" href="assets/css/mascot.css">
@@ -19,6 +19,7 @@
 <script src="/assets/js/site-language.js"></script>
 <link rel="stylesheet" href="/assets/css/interior.css">
 <link rel="stylesheet" href="/assets/story/shared.css">
+<link rel="stylesheet" href="assets/css/catalog-hardware.css">
 </head>
 <body>
 
@@ -54,7 +55,7 @@
     <div class="product-hero__content">
       <div class="crumb"><a href="index.html">首页</a><i>/</i><span>产品中心</span></div>
       <h1><span>四条产品线，</span><em>一套数据底座</em></h1>
-      <p>HN-WG 网关采集现场仪表数据，<span class="keep-phrase">HN-GK9800</span> 机架工控一体机运行 <span class="keep-phrase">HN-SCADA</span> 监控后台。值班人员在监控大屏上就能看到回路状态、负荷趋势和告警记录。</p>
+      <p>HN-WG 网关采集现场仪表数据，<span class="keep-phrase">HN-GK</span> 机架工控一体机运行 <span class="keep-phrase">HN-SCADA</span> 监控后台。值班人员在监控大屏上就能看到回路状态、负荷趋势和告警记录。</p>
       <nav class="product-hero__links" aria-label="跳转至产品和服务详情">
         <a href="#scada">HN-SCADA 监控后台</a>
         <a href="#gateway">HN-WG 采集网关</a>
@@ -80,12 +81,9 @@
       </li>
       <li>
         <div class="product-flow__device">
-          <svg viewBox="0 0 208 115" aria-hidden="true">
-            <clipPath id="product-flow-rack">
-              <path d="M9 54h8l29-33h116l29 33h8v60H9z"/>
-            </clipPath>
-            <image clip-path="url(#product-flow-rack)" href="assets/img/catalog/rack-pc.svg" width="208" height="136.5"/>
-          </svg>
+          <a class="product-flow__rack" href="products.html#detail/rack-pc" data-catalog-link="rack-pc" aria-label="查看机架工控一体机详情">
+            <img data-rack-carousel="inline" src="assets/img/catalog/rack-pc.svg" alt="" width="640" height="420">
+          </a>
         </div>
         <strong>HN-GK 机架工控一体机</strong>
         <span>运行 HN-SCADA 后台</span>
@@ -138,11 +136,38 @@
         </div>
         <p class="mx-fam__lead">自研主体。本地部署、私有云、混合三种形态，同一套点位模型与权限体系。</p>
         <ul class="mx-fam__list">
-                    <li class="mx-item" data-catalog-product="scada">
+          <li class="mx-item" data-catalog-product="scada">
             <a class="mx-item__link" href="products.html#detail/scada" data-catalog-link="scada">
               <div class="mx-item__body">
                 <div class="mx-item__top"><span class="mx-item__name">电气监控后台（SCADA）</span><span class="mx-item__model">HN-SCADA</span></div>
                 <p class="mx-item__meta">本地部署 · 双机热备 · IEC 61850 建模</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="mx-item" data-catalog-product="pv">
+            <a class="mx-item__link" href="products.html#detail/pv" data-catalog-link="pv">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">光伏电站监控</span><span class="mx-item__model">HN-PV</span></div>
+                <p class="mx-item__meta">逆变器监测 · 组串分析 · 发电量统计</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="mx-item" data-catalog-product="storage">
+            <a class="mx-item__link" href="products.html#detail/storage" data-catalog-link="storage">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">储能电站监控</span><span class="mx-item__model">HN-EMS</span></div>
+                <p class="mx-item__meta">PCS / BMS 接入 · SOC 监视 · 充放电分析</p>
+              </div>
+              <span class="mx-item__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="mx-item" data-catalog-product="cloud">
+            <a class="mx-item__link" href="products.html#detail/cloud" data-catalog-link="cloud">
+              <div class="mx-item__body">
+                <div class="mx-item__top"><span class="mx-item__name">运维云平台 / 远程值守</span><span class="mx-item__model">HN-Cloud</span></div>
+                <p class="mx-item__meta">多站集中 · 按点位计费 · 移动端告警推送</p>
               </div>
               <span class="mx-item__arrow" aria-hidden="true">→</span>
             </a>
@@ -156,34 +181,7 @@
               <span class="mx-item__arrow" aria-hidden="true">→</span>
             </a>
           </li>
-                    <li class="mx-item" data-catalog-product="pv">
-            <a class="mx-item__link" href="products.html#detail/pv" data-catalog-link="pv">
-              <div class="mx-item__body">
-                <div class="mx-item__top"><span class="mx-item__name">光伏电站监控</span><span class="mx-item__model">HN-PV</span></div>
-                <p class="mx-item__meta">逆变器监测 · 组串分析 · 发电量统计</p>
-              </div>
-              <span class="mx-item__arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-                    <li class="mx-item" data-catalog-product="cloud">
-            <a class="mx-item__link" href="products.html#detail/cloud" data-catalog-link="cloud">
-              <div class="mx-item__body">
-                <div class="mx-item__top"><span class="mx-item__name">运维云平台 / 远程值守</span><span class="mx-item__model">HN-Cloud</span></div>
-                <p class="mx-item__meta">多站集中 · 按点位计费 · 移动端告警推送</p>
-              </div>
-              <span class="mx-item__arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-                    <li class="mx-item" data-catalog-product="storage">
-            <a class="mx-item__link" href="products.html#detail/storage" data-catalog-link="storage">
-              <div class="mx-item__body">
-                <div class="mx-item__top"><span class="mx-item__name">储能电站监控</span><span class="mx-item__model">HN-EMS</span></div>
-                <p class="mx-item__meta">PCS / BMS 接入 · SOC 监视 · 充放电分析</p>
-              </div>
-              <span class="mx-item__arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-                    <li class="mx-item" data-catalog-product="configuration">
+          <li class="mx-item" data-catalog-product="configuration">
             <a class="mx-item__link" href="products.html#detail/configuration" data-catalog-link="configuration">
               <div class="mx-item__body">
                 <div class="mx-item__top"><span class="mx-item__name">组态设计器</span><span class="mx-item__model">HN-Config</span></div>
@@ -268,7 +266,7 @@
           <li class="mx-item" data-catalog-product="rack-pc">
             <a class="mx-item__link" href="products.html#detail/rack-pc" data-catalog-link="rack-pc">
               <div class="mx-item__body">
-                <div class="mx-item__top"><span class="mx-item__name">HN-GK 机架工控一体机</span><span class="mx-item__model">HN-GK9800</span></div>
+                <div class="mx-item__top"><span class="mx-item__name">HN-GK 机架工控一体机</span><span class="mx-item__model">HN-GK6800 / HN-GK9800</span></div>
                 <p class="mx-item__meta">机柜集中安装 · 运行站内监控后台</p>
               </div>
               <span class="mx-item__arrow" aria-hidden="true">→</span>
@@ -277,7 +275,7 @@
           <li class="mx-item" data-catalog-product="desktop-pc">
             <a class="mx-item__link" href="products.html#detail/desktop-pc" data-catalog-link="desktop-pc">
               <div class="mx-item__body">
-                <div class="mx-item__top"><span class="mx-item__name">HN-ZG 台式工控主机</span><span class="mx-item__model">HN-ZG5400</span></div>
+                <div class="mx-item__top"><span class="mx-item__name">HN-ZG 台式工控主机</span><span class="mx-item__model">HN-5400</span></div>
                 <p class="mx-item__meta">值班室工作站 · 查看告警与运行报表</p>
               </div>
               <span class="mx-item__arrow" aria-hidden="true">→</span>
@@ -322,7 +320,7 @@
           <li class="mx-item" data-catalog-product="vertical-encryption">
             <a class="mx-item__link" href="products.html#detail/vertical-encryption" data-catalog-link="vertical-encryption">
               <div class="mx-item__body">
-                <div class="mx-item__top"><span class="mx-item__name">HN-ZJ 纵向加密装置</span><span class="mx-item__model">纵向通信</span></div>
+                <div class="mx-item__top"><span class="mx-item__name">HN-ZJ 纵向加密装置</span><span class="mx-item__model">HN-7400</span></div>
                 <p class="mx-item__meta">场站与上级中心之间的通信加密</p>
               </div>
               <span class="mx-item__arrow" aria-hidden="true">→</span>
@@ -518,7 +516,7 @@
               <tr><th scope="row">部署形态</th><td>本地服务器 / 虚拟化 / 边缘一体机；支持单机与双机热备</td></tr>
               <tr><th scope="row">操作系统</th><td>Windows Server、主流 Linux 发行版</td></tr>
               <tr><th scope="row">数据库</th><td>实时库 + 时序历史库，可选关系库存储配置与报表</td></tr>
-              <tr><th scope="row">测点规模</th><td>单站 5,000–50,000 点，多站可通过级联扩展</td></tr>
+              <tr><th scope="row">测点规模</th><td>单站通常 5,000–50,000 点，根据现场需求定制，多站可通过级联扩展</td></tr>
             </tbody>
           </table>
           <table class="pdetail__table">
@@ -681,10 +679,10 @@
         <div class="pdetail__intro">
           <div class="pdetail__no">PRODUCT 03 / HN-GK</div>
           <h2 id="rack-pc-title">机架工控一体机</h2>
-          <p>HN-GK9800 是一款机架式工控机，可与采集网关、交换机同柜安装。搭配 HN-SCADA 后台，可集中记录设备状态、告警和历史曲线。</p>
+          <p>HN-GK 系列有 HN-GK6800（2U）和 HN-GK9800（4U）两款机架工控一体机，可与采集网关、交换机同柜安装。搭配 HN-SCADA 后台，可集中记录设备状态、告警和历史曲线。</p>
           <a class="detail-jump" href="products.html#detail/rack-pc" data-catalog-link="rack-pc">查看产品详情 <span aria-hidden="true">→</span></a>
         </div>
-        <img class="pdetail__image rack-photo" src="assets/img/catalog/rack-pc.svg" width="640" height="420" loading="lazy" alt="HN-GK9800 机架工控一体机正面外观">
+        <img data-rack-carousel class="pdetail__image rack-photo" src="assets/img/catalog/rack-pc.svg" width="640" height="420" loading="lazy" alt="HN-GK9800 机架工控一体机正面外观">
         <aside class="pdetail__context">
           <h3>适用场景</h3>
           <p>适合需要集中安装监控主机的配电房、工厂和新能源场站，可用于新建监控屏柜或更换原有主机。</p>
@@ -709,7 +707,7 @@
           <h3 class="pdetail__heading" id="rack-pc-specs">选型要点</h3>
           <table class="pdetail__table" aria-labelledby="rack-pc-specs">
             <tbody>
-              <tr><th scope="row">产品型号</th><td>HN-GK9800</td></tr>
+              <tr><th scope="row">产品型号</th><td>HN-GK6800（2U）、HN-GK9800（4U）</td></tr>
               <tr><th scope="row">机柜空间</th><td>核对安装宽度、可用高度和柜内深度，预留走线与散热空间</td></tr>
               <tr><th scope="row">主机配置</th><td>按监控点数、采集周期和历史数据保存时长确定处理器、内存与存储容量</td></tr>
               <tr><th scope="row">现场接线</th><td>核对柜内供电、站内网络和本地维护所需的接口</td></tr>
@@ -1000,6 +998,7 @@
 
 <script src="assets/js/main.js"></script>
 <script src="assets/js/screen-carousel.js"></script>
+<script src="assets/js/rack-carousel.js"></script>
 <script src="assets/js/catalog.js"></script>
 <script defer src="assets/js/knowledge.js"></script>
 <script defer src="assets/js/answer.js"></script>

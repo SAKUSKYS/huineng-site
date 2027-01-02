@@ -45,7 +45,7 @@ Object.assign(window.HNTranslations ||= Object.create(null), {
   '全部产品': ['All products', '製品一覧'],
   '查看实时测点、一次接线图和告警记录，回溯每次操作。': ['View live readings, single-line diagrams and alarm logs. Review each operator action.', 'リアルタイムの計測値、単線結線図、警報履歴を確認し、個々の操作をさかのぼれます。'],
   '接入不同厂商的仪表和保护设备，断网缓存，恢复后补传。': ['Connect meters and protection devices from different vendors. The gateway buffers data offline and sends it when the connection returns.', 'メーカーの異なる計器や保護装置を接続。通信が途切れてもデータを保存し、復旧後にまとめて送信します。'],
-  'HN-GK9800 在站内运行监控后台，集中处理现场数据。': ['The HN-GK9800 runs the monitoring platform on site and processes all local data.', 'HN-GK9800が構内で監視システムを稼働させ、現場のデータを一括処理します。'],
+  'HN-GK6800（2U）和 HN-GK9800（4U）均可在站内运行监控后台，集中处理现场数据。': ['Both the HN-GK6800 (2U) and HN-GK9800 (4U) run monitoring software and process site data locally.', 'HN-GK6800（2U）とHN-GK9800（4U）は、どちらも構内で監視システムを稼働させ、現場のデータを一括処理します。'],
   '值班人员可以同时查看重点回路、负荷曲线和实时告警。': ['Operators can see critical circuits, load curves and live alarms at a glance.', '当直担当者は主要回路、負荷曲線、リアルタイムの警報を同時に確認できます。'],
   '项目现场': ['Field projects', '導入事例'],
 
