@@ -312,6 +312,15 @@
   box-shadow: none;
 }
 .contact__card > h2, .contact__intro { text-align: start; }
+/* The focused form can be taller than the viewport. Mark its heading instead. */
+.contact-split .contact__card:focus-visible { outline: none; }
+.contact-split .contact__card:focus-visible > h2 { position: relative; }
+.contact-split .contact__card:focus-visible > h2::before {
+  content: "";
+  position: absolute;
+  inset: 12% auto 12% -12px;
+  border-inline-start: 3px solid var(--brand);
+}
 .contact__intro { margin: 16px 0 32px; font-size: 16px; }
 .form, .form__row { gap: 24px; }
 .form__row { row-gap: 16px; }
