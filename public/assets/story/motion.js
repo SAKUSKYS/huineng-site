@@ -42,6 +42,18 @@
     el.style.opacity = alpha.toFixed(4);
   };
   const camera = window.createEnergyCamera(scene,screen,()=>schedule());
+  const machine=scene.querySelector('.assembly');
+  // A transformed horizon becomes an offset parent. Accumulate the layout
+  // offsets up to each sticky section, independent of the current animation.
+  function withinStage(node, boundary) {
+    let left=0,top=0;
+    for(;node && node!==boundary;node=node.offsetParent) {
+      left+=node.offsetLeft;
+      top+=node.offsetTop;
+    }
+    return {left,top};
+  }
+  const wide=matchMedia('(min-width:961px) and (min-height:651px) and (orientation:landscape) and (prefers-reduced-motion:no-preference)');
   let position=null, last=0;
   function paint() {
     raf = 0;
@@ -49,7 +61,9 @@
     const box = stack.getBoundingClientRect();
     const target = next.getBoundingClientRect();
     const inHandoff = target.bottom >= -h && target.top <= h * 2.25;
-    const source = inHandoff && slot.getBoundingClientRect();
+    // Measure in the stage's own coordinates. The live rect still includes
+    // last frame's translation when the wheel skips over the section boundary.
+    const source = inHandoff && {...withinStage(slot,stage),width:slot.offsetWidth};
     const lower = notes.getBoundingClientRect();
     const cta = contact.getBoundingClientRect();
     const span = heights();
@@ -68,18 +82,19 @@
     const leaving=position-pos;
     const progress = plain.matches ? 0 : clamp(1-target.top/h);
     const enter = plain.matches ? 1 : ease(leaving, .15, 1);
-    const blend = ease(progress,.09,.9);
-    const flowTop = inHandoff && panel.offsetTop;
-    const flowLeft = inHandoff && panel.offsetLeft;
+    const cinematic=wide.matches;
+    const blend = ease(progress,.09,cinematic?.82:.9);
+    const flow = inHandoff && withinStage(panel,next);
     const flowWidth = inHandoff && panel.offsetWidth;
     setActive(Math.round(pos));
     document.body.classList.toggle('after-opening', plain.matches ? box.bottom <= 72 : progress > .55);
     if (HNStoryViewport.phone && !plain.matches) {
       header.style.setProperty('--bar-paper',ease(progress,.36,.74).toFixed(3));
     } else if (header.style.getPropertyValue('--bar-paper')) header.style.removeProperty('--bar-paper');
+    let display;
     if (box.bottom >= 0) {
-      scene.style.setProperty('--exposure',1-ease(leaving,.28,.74));
-      camera.draw(position,h,still);
+      scene.style.setProperty('--exposure',1-ease(leaving,cinematic?.49:.28,cinematic?.8:.74));
+      display=camera.draw(position,h,still);
       offset(bar, -leaving*h*.56, 1-ease(leaving,0,.22));
       bar.inert = leaving > .2;
       if (leaving>.48) text[end].inert=true;
@@ -88,25 +103,57 @@
     if (inHandoff) {
       // Match the monitor's pixel bounds to the feature pane, then hand off to the real controls.
       const delta = plain.matches ? 0 : clamp(target.top,0,h);
-      const dx = (flowLeft - source.left)*blend;
-      const dy = (flowTop - source.top)*blend;
+      const dx = (flow.left - source.left)*blend;
+      const dy = (flow.top - source.top)*blend;
       const zoom = 1 + (flowWidth/Math.max(source.width,1) - 1)*blend;
-      const dissolve = ease(progress,.745,.9);
+      const dissolve = ease(progress,.745,.92);
       const paper = ease(progress,.22,.88);
       stage.style.setProperty('--light',paper);
       stage.style.setProperty('--darken',ease(enter,.91,1));
       // Start the assembly inside the outgoing model instead of waiting for
       // the next section to arrive from below.
       dolly.style.translate = '0 '+(plain.matches ? 0 : -clamp(3-raw)*h)+'px';
-      camera.align(plain.matches ? 1 : leaving,source.width);
+      // The first tiles emerge from the controller in the rendered cabinet.
+      // Keep tracking it until the glass fills the frame, even when reversing.
+      let x=dx,y=dy+(1-enter)*42,scale=zoom;
+      const iris=cinematic && leaving<1;
+      if(iris) {
+        // Once the cabinet fades its screen is centred and the GPU is idle.
+        // Continue the same curve on that centre until the panel has landed.
+        const anchor=display || {x:.5,y:.5};
+        const rect=machine.getBoundingClientRect();
+        const follow=1-ease(leaving,.32,.87);
+        const arc=Math.sin(Math.PI*follow);
+        scale=1-.8*follow;
+        x=(rect.left+rect.width*anchor.x-source.left-source.width*.1)*follow;
+        y=(rect.top+rect.height*anchor.y-source.top-source.width*.0625)*follow-arc*h*.09;
+      }
+      camera.align(plain.matches ? 1 : iris ? .22+.78*ease(leaving,.28,.96) : leaving,source.width);
       offset(caption, -(1-enter)*h*.06-blend*h*.18, ease(enter,.71,.93)*(1-ease(progress,.04,.38)));
       offset(toolbar, 10*blend, ease(enter,.89,1)*(1-ease(progress,.05,.32)));
-      monitor.style.transform = 'translate3d('+dx+'px,'+(dy+(1-enter)*42)+'px,0) scale('+zoom+')';
-      monitor.style.opacity = 1-dissolve;
+      monitor.style.transform = 'translate3d('+x+'px,'+y+'px,0) scale('+scale+')';
+      monitor.style.opacity = (1-dissolve)*(iris?ease(leaving,.27,.42):1);
+      const swing=cinematic ? Math.sin(Math.PI*blend) : 0;
+      const framing='perspective(1600px) rotateY('+(-14*swing)+'deg) rotateX('+(swing*5)+'deg)';
       screen.style.transform =
-        'perspective(1450px) rotateX('+(1-enter)*17+'deg) scale('+(.85+.15*enter)+')';
-      panel.style.transform = 'translateY(' + (-delta) + 'px)';
-      panel.style.opacity = plain.matches ? 1 : ease(progress,.64,.765);
+        'perspective(1450px) rotateX('+(1-enter)*17+'deg) rotateY('+(iris?(1-enter)*25:0)+'deg) scale('+(.85+.15*enter)+')';
+      monitor.style.setProperty('--trace',cinematic?Math.sin(Math.PI*ease(leaving,.36,1)):0);
+      // Project the two 16:10 surfaces with the same origin during the wipe.
+      // The interactive toolbar and the caption keep their own focus targets.
+      if(cinematic) {
+        const match=source.width*zoom/Math.max(flowWidth,1);
+        const shiftX=source.left+dx-flow.left;
+        const shiftY=source.top+dy-flow.top-delta;
+        if(leaving>=1) screen.style.transform=framing;
+        panel.style.transform='translate3d('+shiftX+'px,'+shiftY+'px,0) scale('+match+') '+framing;
+        const reveal=ease(progress,.42,.84);
+        panel.style.clipPath=reveal===1?'':'inset(0 0 0 '+(100-100*reveal)+'% round 11px)';
+        panel.style.opacity=progress>.42?1:0;
+      } else {
+        panel.style.transform = 'translateY(' + (-delta) + 'px)';
+        panel.style.opacity = plain.matches ? 1 : ease(progress,.64,.765);
+        panel.style.clipPath='';
+      }
       offset(menu, plain.matches ? 0 : -delta + (1-blend)*h*.18, plain.matches ? 1 : ease(progress,.42,.87));
       toolbar.toggleAttribute('data-away', enter<.9 || progress>.32);
       monitor.toggleAttribute('data-away', enter<.86 || progress>.68);

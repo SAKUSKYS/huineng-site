@@ -105,7 +105,9 @@
     if (step < 1) schedule();
     else tween = null;
     last = value;
-    const drift = reduced.matches || !track ? 0 : Math.max(-.5,Math.min(.5,progress - clamp(progress)));
+    // During the two handoffs the adjacent monitor owns the camera pose.
+    const drift = reduced.matches || !track || section.hasAttribute('data-bridge') ? 0 :
+      Math.max(-.5,Math.min(.5,progress - clamp(progress)));
     stage.style.setProperty('--luster', (-51 + value*54) + '%');
     planes.forEach(({plane,art},i) => {
       const d = Math.max(-1,Math.min(1,i-from))*(1-step) + Math.max(-1,Math.min(1,i-value))*step;
