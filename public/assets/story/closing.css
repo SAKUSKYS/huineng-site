@@ -1,32 +1,17 @@
 /* Keep each seam inside the existing chapter margins. No spacer or scroll snap. */
 #narrative .closing-lines {display:none}
 @media (min-width:961px) and (min-height:651px) and (orientation:landscape) and (prefers-reduced-motion:no-preference) {
-  /* Underpaint the expanding field photograph, including its rounded corners.
-     The short fade travels with the end of the App track, never with the flip. */
+  /* Fill only the space behind the expanding photograph. Keep its edges
+     sharp and leave the adjacent sections' original backgrounds intact. */
   #narrative[data-closing] #mobile-app::before {
-    --tail:min(9svh,96px);
-    content:"";position:absolute;inset:calc(100% - var(--tail)) 0 auto;
-    z-index:1;pointer-events:none;
-    height:calc(var(--tail) + var(--field-height,0px));
-    background:linear-gradient(transparent,#04162c var(--tail),#04162c calc(100% - 4px),#ecf5ff calc(100% - 2px));
+    content:"";position:absolute;inset:100% 0 auto;
+    z-index:1;pointer-events:none;height:var(--field-height,0px);background:#04162c;
   }
   #narrative[data-closing] #cases {z-index:2}
-  #narrative[data-closing] #cases::after {
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:
-      linear-gradient(#04162c,transparent var(--interval)),
-      linear-gradient(0deg,#ecf5ff,#b0d8fc 12%,#406795 37%,#10325b 62%,transparent)
-      bottom / 100% calc(var(--interval) * .94) no-repeat;
-  }
   #narrative[data-closing] #cases .horizon {z-index:2}
   #narrative[data-closing] #cases :is(.overline,h2) {translate:0 var(--field-rise,0px)}
   #narrative[data-closing] #cases .case__body {translate:0 var(--case-rise,0px)}
 
-  /* Daylight carries into the drawing, then the board settles on white. */
-  #narrative[data-closing] #services::before {
-    content:"";position:absolute;inset:-1px 0;z-index:-1;pointer-events:none;
-    background:linear-gradient(#ecf5ff,transparent 23svh,transparent calc(100% - 40svh),white);
-  }
   #narrative[data-closing] #services[data-reel] .service-visual {
     translate:0 var(--plan-rise,0px);scale:var(--plan-scale,1);
     transform-origin:56% 56%;
@@ -40,12 +25,6 @@
     opacity:var(--line-light,0);
   }
 
-  /* Reuse the real proposal backdrop and the crop controlled by motion.js. */
-  #narrative[data-closing] #proposal::after {
-    content:"";position:absolute;inset:-1px 0 auto;z-index:-1;pointer-events:none;
-    height:calc(var(--interval) * .91);
-    background:linear-gradient(white,#e5f2ff 12%,#a9d4fcaa 33%,#4683b93d 65%,transparent);
-  }
   #narrative[data-closing] #proposal .horizon {position:relative;z-index:1;translate:0 var(--reach-rise,0px)}
 
   /* Trace three conductors through the two image-to-paper transitions.
