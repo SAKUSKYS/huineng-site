@@ -24,6 +24,7 @@ let index = 0
 let chartWidth = 0
 let saving = false
 const requests = new Map()
+const editor = createContentEditor({api, byId, element, show, report, svg})
 
 function element(tag, text, className) {
   const node = document.createElement(tag)
@@ -54,11 +55,12 @@ function resetSession(message, configured = true) {
   clearChart()
   selected = null
   detail.close()
+  editor.clear()
   for (const id of ['rows', 'distribution', 'detail-body']) byId(id).replaceChildren()
   for (const id of ['pv','uv','leads','pending','total','updated','detail-status','list-status','position','overview-status']) byId(id).textContent = ''
   byId('search-form').reset()
   query = { search: '', pending: false, page: 1 }
-  for (const id of ['overview','messages','logout','navigation','analytics','clear-search']) show(id, false)
+  for (const id of ['overview','messages','content','logout','navigation','analytics','clear-search']) show(id, false)
   show('login', true)
   report('error')
   auth.reset()
@@ -75,13 +77,14 @@ async function api(name, path, payload) {
   requests.set(name, controller)
   const serial = generation
   const timer = setTimeout(() => controller.abort('timeout'), 20000)
+  const file = payload instanceof Blob
   try {
     const response = await fetch('/api/admin/' + path, {
       mode: 'same-origin', credentials: 'same-origin', redirect: 'error', cache: 'no-store',
       signal: controller.signal,
       ...(payload === undefined ? {} : {
-        method: 'POST', headers: { 'Content-Type':'application/json', 'X-HN-Admin':'1' },
-        body: JSON.stringify(payload),
+        method: 'POST', headers: { 'Content-Type':file ? payload.type : 'application/json', 'X-HN-Admin':'1' },
+        body: file ? payload : JSON.stringify(payload),
       }),
     })
     const data = await response.json().catch(() => null)
@@ -93,6 +96,7 @@ async function api(name, path, payload) {
     if (!response.ok || !data) {
       const error = new Error(typeof data?.error === 'string' ? data.error : '请求失败，请稍后重试。')
       error.fromServer = true
+      error.status = response.status
       throw error
     }
     return data
@@ -144,6 +148,7 @@ auth.addEventListener('submit', async event => {
 })
 byId('retry-session').onclick = checkSession
 byId('logout').onclick = async () => {
+  if (!editor.allowLogout()) return
   byId('logout').disabled = true
   try {
     if (await api('logout','logout',{})) resetSession('')
@@ -164,7 +169,7 @@ function navigate(next) {
   if (!signedIn) return
   view = next
   report('error')
-  for (const id of ['overview','messages']) {
+  for (const id of ['overview','messages','content']) {
     show(id, id === view)
     const link = byId(id+'-link')
     if (id === view) link.setAttribute('aria-current','page')
@@ -173,10 +178,12 @@ function navigate(next) {
   }
   document.title = byId(view+'-heading').textContent + ' · 汇能智能官网管理'
   if (view === 'overview') loadOverview()
+  else if (view === 'content') editor.open()
   else loadMessages()
 }
 byId('overview-link').onclick = () => navigate('overview')
 byId('messages-link').onclick = () => navigate('messages')
+byId('content-link').onclick = () => navigate('content')
 byId('pending-link').onclick = () => {
   query = { search:'', pending:true, page:1 }
   byId('search').value = ''

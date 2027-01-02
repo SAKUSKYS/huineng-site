@@ -263,3 +263,119 @@ footer { display: flex; justify-content: flex-end; margin-top: 24px }
   .summary > div small { display: none }
   .summary strong { font-size: 21px }
 }
+
+/* Content editor */
+#content .heading, #cms-editor .section-head { flex-wrap: wrap }
+.cms-titles, #cms-image, #cms-review footer { display: flex; align-items: center; gap: 10px }
+.cms-titles .icon { border: 0; background: none }
+#content .heading { padding-bottom: 10px }
+#cms-error { margin-bottom: 12px; color: #a24d22; line-height: 1.7; overflow-wrap: anywhere }
+#cms-status { text-align: left; padding: 0 0 18px; min-height: 38px }
+#cms-workspace { display: grid; grid-template-columns: clamp(254px,25%,328px) minmax(0,1fr); overflow: hidden }
+#cms-workspace aside {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid var(--rule);
+  padding: 20px;
+}
+#cms-page, #cms-copy {
+  color: inherit;
+  background: white;
+  font: inherit;
+  border: 1px solid #c7ced8;
+  border-radius: 8px;
+  padding: 8px 12px;
+  width: 100%;
+}
+#cms-page { font-weight: 600; height: 40px }
+#cms-filter button { padding-inline: 4px; flex: 1 }
+#cms-fields {
+  min-height: 220px;
+  height: calc(100svh - 416px);
+  max-height: 700px;
+  margin-inline: -8px;
+  padding: 0 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+#cms-fields h3 { color: var(--muted); font-size: 12px; font-weight: 500; margin: 14px 8px 6px }
+#cms-fields > div:first-child h3 { margin-top: 4px }
+#cms-fields button {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 40px;
+  padding: 6px 8px;
+  gap: 8px;
+  border: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#cms-fields svg { width: 16px; height: 16px; flex: none; color: #637d99 }
+#cms-fields button[aria-current] { background: #eaf3ff; color: var(--blue); font-weight: 600 }
+#cms-fields button[aria-current] svg { color: inherit }
+#cms-fields small { margin-left: auto; color: #8c5706; white-space: nowrap; font-weight: 500 }
+#cms-editor { padding: clamp(20px,2.4vw,36px); min-width: 0 }
+#cms-location, #cms-editor small, #cms-reference, #cms-review-note { color: var(--muted); line-height: 1.6 }
+#cms-location { font-size: 13px; margin-bottom: 6px }
+#cms-title { font-size: 20px; line-height: 1.5 }
+#cms-editor .tools button { font-size: 13px; padding-inline: 12px; min-height: 34px }
+#cms-text, #cms-image { padding: 24px 0 }
+#cms-languages { width: fit-content }
+#cms-copy { display: block; margin: 14px 0 8px; line-height: 1.65; resize: vertical; min-height: 84px }
+#cms-copy[aria-invalid="true"] { border-color: #b75122 }
+#cms-copy[aria-invalid="true"] + div #cms-count { color: #a24d22 }
+#cms-count { margin-left: auto }
+#cms-image { flex-wrap: wrap }
+#cms-pick { color: var(--blue) }
+.cms-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-block: 1px solid var(--rule) }
+.cms-compare section { padding: 20px 24px 24px 0 }
+.cms-compare section + section { padding: 20px 0 24px 24px; border-left: 1px solid var(--rule) }
+.cms-compare h3 { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 500 }
+.cms-compare section + section h3 { color: var(--blue); font-weight: 600 }
+.cms-compare p, #cms-reference p, #cms-changes p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75 }
+.cms-compare img, #cms-changes img { display: block; width: 100%; max-height: 296px; object-fit: contain; background: #f4f7fa; margin-bottom: 8px }
+#cms-reference:not(:empty) { margin-top: 20px; font-size: 13px }
+#cms-reference strong { font-weight: 500 }
+#cms-reference p, #cms-changes p { margin-top: 6px }
+#cms-review { width: min(580px,calc(100% - 32px)) }
+#cms-review-note { margin: 12px 0 20px }
+#cms-changes { overflow-y: auto; max-height: 43svh; border-block: 1px solid var(--rule) }
+#cms-changes section { padding: 14px 0 }
+#cms-changes section + section { border-top: 1px solid var(--rule) }
+#cms-changes img { width: auto; max-width: 100%; max-height: 130px; margin-top: 8px }
+#cms-changes small { color: var(--muted) }
+@media (max-width: 900px) {
+  .topbar { gap: 16px }
+  nav { gap: 8px }
+  .mast nav button { gap: 6px; padding-inline: 6px }
+  #cms-workspace aside { padding: 16px }
+  #cms-languages button { padding-inline: 10px }
+}
+@media (max-width: 760px) {
+  .topbar { gap: 0 }
+  nav { gap: 0 }
+  .mast nav button { padding-inline: 2px; font-size: 14px }
+  .mast nav button svg { width: 16px; height: 16px }
+  #cms-workspace { grid-template-columns: minmax(0,1fr) }
+  #cms-workspace aside { border-right: 0; border-bottom: 1px solid var(--rule); gap: 10px }
+  #cms-fields { min-height: 0; height: auto; max-height: min(28svh,218px) }
+  #cms-editor { padding: 16px }
+  #cms-title { font-size: 18px }
+  #cms-editor .tools button { padding-inline: 8px }
+  #cms-text, #cms-image { padding-block: 16px }
+  #cms-copy, #cms-search, #cms-page { font-size: 16px }
+  #cms-languages { width: 100% }
+  #cms-languages button { flex: 1; padding-inline: 3px }
+  #cms-actions { width: 100% }
+  #cms-actions button { padding-inline: 4px; flex: 1 }
+  .cms-compare section { padding: 12px 12px 16px 0 }
+  .cms-compare section + section { padding: 12px 0 16px 12px }
+  .cms-compare p { font-size: 13px }
+}
+@media (max-width: 350px) {
+  .mast nav button svg { display: none }
+  #cms-actions button, #cms-languages button { font-size: 13px }
+}

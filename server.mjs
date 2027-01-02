@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { isMainThread } from 'node:worker_threads'
 import { pathToFileURL } from 'node:url'
 import { createAdmin } from './lib/admin.mjs'
+import { openContent } from './lib/content.mjs'
 import { createInbox } from './lib/inquiries.mjs'
 import { loadAndroidRelease } from './lib/android.mjs'
 
@@ -149,7 +150,8 @@ export function createWebsite({
   const files = readSite(onlineDemo)
   const release = loadAndroidRelease(android)
   const inbox = createInbox(resolve(dataDir, 'inquiries.sqlite3'))
-  const admin = createAdmin({dataDir, inbox, publicOrigin, validOrigin, reply, digest:adminDigest})
+  const content = openContent(resolve(dataDir, 'content.sqlite3'))
+  const admin = createAdmin({dataDir, inbox, content, publicOrigin, validOrigin, reply, digest:adminDigest})
   const server = createServer({ headersTimeout: 10000, requestTimeout: 20000 }, (req, res) => {
     const path = req.url.split('?')[0]
     if (path === '/admin' || path.startsWith('/admin/') || path.startsWith('/api/admin/') || path === '/api/visit') {
@@ -176,11 +178,23 @@ export function createWebsite({
         return reply(res, 200, { ok: true, role: 'website' })
       }
       const file = files.get(path)
-      if (file) return reply(res, 200, file.bytes, file.type)
+      if (file && !file.type.startsWith('text/html')) return reply(res, 200, file.bytes, file.type)
+      try {
+        if (file) {
+          const page = path === '/' ? 'index.html' : path.slice(1)
+          return reply(res, 200, content.render(page, file.bytes), file.type)
+        }
+        if (path.startsWith('/media/site/')) {
+          const image = content.publicImage(path)
+          if (image) return reply(res, 200, image.bytes, image.type)
+        }
+      } catch {
+        return reply(res, 503, { error: '官网内容暂时不可用。' })
+      }
     }
     reply(res, 404, { error: '页面不存在' })
   })
-  server.once('close', () => { admin.close(); inbox.close() })
+  server.once('close', () => { admin.close(); content.close(); inbox.close() })
   return server
 }
 
