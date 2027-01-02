@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm'
 
 const source = readFileSync(new URL('../public/assets/story/power-path.js', import.meta.url), 'utf8')
 
-function mount({ reduced=false, width=1800, height=900 } = {}) {
+function mount({ reduced=false, width=1800, height=900, context=null } = {}) {
   function element() {
     const attrs = {}, on = {}
     return {
@@ -19,7 +19,7 @@ function mount({ reduced=false, width=1800, height=900 } = {}) {
   const chapters = Array.from({length:4},element), buttons = Array.from({length:4},element)
   const stage = { offsetHeight:height-76 }
   const canvas = Object.assign(element(), { clientWidth:width*.65, clientHeight:height*.7,
-    getContext:()=>null }) // The controls must also work without a drawing context.
+    getContext:()=>context }) // The controls must also work without a drawing context.
   const elements = { canvas, '.path-stage':stage,'.path-index b':element(),'.path-pause':pause }
   root.querySelector = sel => elements[sel]
   root.querySelectorAll = sel => sel.includes('button') ? buttons : chapters
@@ -29,7 +29,7 @@ function mount({ reduced=false, width=1800, height=900 } = {}) {
     window:{},innerHeight:height,devicePixelRatio:1,
     scrollY:0,
     getComputedStyle:()=>({top:'76px',getPropertyValue:()=> '76px'}),
-    matchMedia:q=>({ matches:q.includes('reduced-motion')?reduced:width<=850,addEventListener(){} }),
+    matchMedia:q=>({ matches:q.includes('reduced-motion')?reduced:width<=850||width<=height,addEventListener(){} }),
     IntersectionObserver:class { constructor(fn){observer=fn} observe(){} },
     ResizeObserver:class { observe(){} },
     addEventListener:page.addEventListener,
@@ -46,8 +46,34 @@ function mount({ reduced=false, width=1800, height=900 } = {}) {
     assert.deepEqual(buttons.map(b=>b.attrs['aria-pressed']), buttons.map((_,i)=>String(i===index)))
     assert.deepEqual(chapters.map(c=>c.attrs['aria-hidden']), chapters.map((_,i)=>String(i!==index)))
   }
-  return {root,buttons,pause,finish,scroll(p){harness.window.scrollTo({top:p*stage.offsetHeight})}}
+  return {root,buttons,pause,finish,canvas,page,scroll(p){harness.window.scrollTo({top:p*stage.offsetHeight})}}
 }
+
+test('竖窗画布失效时保留分段画面，恢复后重绘且同尺寸不清空',()=>{
+  let frames=0
+  const context=new Proxy({
+    clearRect(){frames++},
+    createLinearGradient(){return {addColorStop(){}}},
+    createRadialGradient(){return {addColorStop(){}}},
+  },{get:(obj,k)=>obj[k]??(()=>{})})
+  const {root,canvas,page,finish,buttons}=mount({context,width:1249,height:1259})
+  finish(0)
+  assert.ok(frames>0)
+  const count=frames
+  canvas.on.contextlost()
+  assert.equal(root.attrs['path-static'],true)
+  buttons[3].on.click()
+  finish(3)
+  assert.equal(root.attrs['data-path-step'],'3')
+  assert.equal(frames,count)
+  canvas.on.contextrestored()
+  finish(3)
+  assert.equal(root.attrs['path-static'],false)
+  assert.ok(frames>count)
+  for(const key of ['width','height']) Object.defineProperty(canvas,key,{writable:false})
+  page.on.pageshow()
+  finish(3)
+})
 
 test('首页功率链路正反向与四段跳转共用同一个自然滚动位置',()=>{
   const {root,buttons,pause,finish,scroll}=mount()

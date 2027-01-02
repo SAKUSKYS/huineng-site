@@ -71,6 +71,15 @@
   mask-composite:intersect;
 }
 #power-path canvas:active {cursor:grabbing}
+#power-path.path-static :is(canvas,.path-tools) {visibility:hidden}
+#power-path.path-static .path-view::before {
+  content:"";position:absolute;inset:9% 12%;
+  background:center / contain no-repeat var(--path-poster);
+}
+#power-path.path-static[data-path-step="0"] {--path-poster:url("../img/meter-front.webp")}
+#power-path.path-static[data-path-step="1"] {--path-poster:url("../img/gateway-front.webp")}
+#power-path.path-static[data-path-step="2"] {--path-poster:url("../img/screens/history.webp")}
+#power-path.path-static[data-path-step="3"] {--path-poster:url("../img/android-preview.png")}
 #power-path .path-tools {
   position:absolute;right:var(--inset);bottom:1%;
   display:flex;align-items:center;gap:14px;
@@ -115,7 +124,8 @@
   #narrative #power-path h2 {font-size:clamp(28px,5.6vw,42px)}
   #power-path .path-copy p {font-size:clamp(14px,2.4vw,18px);line-height:1.63;margin-top:12px;max-width:34em}
   #power-path .path-view {grid-area:2/1;margin:0}
-  #power-path canvas {mask-image:linear-gradient(transparent,#000 15% 82%,transparent)}
+  /* A single vertical fade has no second layer to intersect with. */
+  #power-path canvas {mask-image:linear-gradient(transparent,#000 15% 82%,transparent);mask-composite:add}
   #power-path .path-tools {bottom:0;right:auto;left:6vw;font-size:12px;flex-direction:row-reverse;gap:10px}
   #power-path .path-rail {grid-area:3/1;margin:7px 70px 22px 6vw;gap:10px}
   #power-path .path-rail button {font-size:clamp(12px,2.4vw,16px);padding-bottom:0}

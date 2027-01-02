@@ -22,6 +22,18 @@
   });
   const canvas = section.querySelector('canvas');
   const ctx = canvas.getContext('2d');
+  let drawable = Boolean(ctx && !ctx.isContextLost?.());
+  function setDrawable(ready) {
+    drawable = ready;
+    section.classList.toggle('path-static', !ready);
+  }
+  setDrawable(drawable);
+  canvas.addEventListener('contextlost', () => setDrawable(false));
+  canvas.addEventListener('contextrestored', () => {
+    setDrawable(Boolean(ctx));
+    last = 0;
+    resize();
+  });
   const pin = section.querySelector('.path-stage');
   const chapters = [...section.querySelectorAll('.path-scenes > div')];
   const buttons = [...section.querySelectorAll('.path-rail button')];
@@ -353,6 +365,7 @@
     if(index!==active) {
       section.style.setProperty('--entry',index>active?'14px':'-14px');
       active=index;
+      section.setAttribute('data-path-step', index);
       counter.textContent='0'+(index+1);
       chapters.forEach((el,n)=>{
         el.setAttribute('aria-hidden',n!==index);
@@ -378,8 +391,8 @@
         ? mix(progress,wanted,1-Math.exp(-dt*16)) : wanted;
       sync(progress);
     }
-    if(ctx) draw(progress,clock);
-    if(!reduced.matches && !paused && (ctx||moving)) schedule();
+    if(drawable) draw(progress,clock);
+    if(!reduced.matches && !paused && (drawable||moving)) schedule();
   }
   function schedule() {
     if(running && !document.hidden && !frame) frame=requestAnimationFrame(paint);
@@ -398,9 +411,11 @@
     section.classList.toggle('is-track',tracked);
     W=canvas.clientWidth;H=canvas.clientHeight;
     const ratio=Math.min(devicePixelRatio||1,1.75,Math.sqrt(2900000/Math.max(1,W*H)));
-    if(ctx && W && H) {
-      canvas.width=Math.round(W*ratio);
-      canvas.height=Math.round(H*ratio);
+    if(drawable && W && H) {
+      // Reassigning the same dimensions clears the entire bitmap too.
+      const width=Math.round(W*ratio), height=Math.round(H*ratio);
+      if(canvas.width!==width) canvas.width=width;
+      if(canvas.height!==height) canvas.height=height;
       ctx.setTransform(ratio,0,0,ratio,0,0);
     }
     if(tracked) measure();
