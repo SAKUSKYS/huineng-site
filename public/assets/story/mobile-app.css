@@ -7,7 +7,8 @@
   position:sticky;top:var(--nav-height);
   height:var(--stage-h);min-height:540px;overflow:hidden;
   display:grid;align-content:center;isolation:isolate;
-  background:radial-gradient(ellipse 45% 72% at 72% 40%, #246ec7 0%,#073a81 45%,transparent 90%),
+  background:var(--hand-bg);
+  --hand-bg:radial-gradient(ellipse 45% 72% at 72% 40%, #246ec7 0%,#073a81 45%,transparent 90%),
              linear-gradient(142deg,#020d1d 8%,#06244f 55%,#03182e);
 }
 #mobile-app::after {content:"";display:block;height:calc(var(--story-h) * 0.78)}
@@ -78,7 +79,7 @@ html:not(:lang(zh)) #narrative #mobile-app h2 {font-size:clamp(36px,min(5vw,7.2s
 @media(max-width:740px), (max-aspect-ratio:4/5) {
   #mobile-app .hand-stage {
     min-height:632px;
-    background:radial-gradient(ellipse 78% 41% at 52% 66%,#2870bd 0%,#073a81 41%,transparent 96%),#04172f;
+    --hand-bg:radial-gradient(ellipse 78% 41% at 52% 66%,#2870bd 0%,#073a81 41%,transparent 96%),#04172f;
   }
   #mobile-app .hand-wave {height:40%;top:52%;width:225%;left:-65%}
   #mobile-app .horizon {grid-template-columns:1fr;gap:clamp(28px,calc(var(--story-h) * 0.045),58px)}
@@ -108,3 +109,26 @@ html:not(:lang(zh)) #narrative #mobile-app h2 {font-size:clamp(36px,min(5vw,7.2s
 html[data-compact-stage] #mobile-app .hand-stage {position:relative;top:auto;height:auto;padding-block:56px}
 html[data-compact-stage] #mobile-app::after {display:none}
 html[data-compact-stage] .hand-body {width:clamp(145px,42vw,230px)}
+
+/* Pin both scenes to the same viewport for the last part of the turn.
+   Reserve the original App travel after the overlap. */
+#mobile-app.from-meter {
+  --lead:calc(.68 * var(--stage-h));
+  margin-top:calc(-1 * var(--stage-h) - var(--lead));
+  scroll-margin-top:calc(var(--nav-height) - 92px - var(--lead));
+  background:transparent;pointer-events:none;
+}
+#mobile-app.from-meter::after {height:calc(var(--story-h) * .78 + var(--lead))}
+#mobile-app.from-meter .hand-stage {background:none;visibility:var(--stage-visible,hidden)}
+#mobile-app.from-meter .hand-stage::after {
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:var(--hand-bg);opacity:var(--stage-reveal,0);
+}
+#mobile-app.from-meter .hand-stage::before,
+#mobile-app.from-meter .hand-wave {opacity:var(--stage-reveal,0)}
+#mobile-app.from-meter .hand-body::after {
+  top:2%;height:96%;width:8%;right:-4%;transform:rotateY(90deg);
+  opacity:var(--side-light,0);border-radius:8px;
+}
+#mobile-app.from-meter .horizon {pointer-events:var(--app-events,none)}
+#mobile-app.from-meter .hand-copy {visibility:var(--copy-visible,hidden)}

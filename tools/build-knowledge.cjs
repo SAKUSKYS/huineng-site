@@ -250,6 +250,7 @@ for (const [key,definition] of Object.entries(park?{...definitions,park}:definit
   const d = docs[key];
   const title = d.code && !d.title.includes(d.code) ? d.code+' '+d.title : d.title;
   const names = [...new Set([d.name,d.title,d.code,d.model,definition.model].filter(Boolean))];
+  if (key === 'rack-pc') names.push('机架式工控机');
   const service = d.family === 'sv';
   const featureHeading = definition.featureHeading || (!definition.source && (service ? '服务内容' : '用途与功能'));
   const specHeading = definition.specHeading || (!definition.source && (service ? '服务范围与交付' : '产品数据'));

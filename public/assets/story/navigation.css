@@ -1,0 +1,60 @@
+/* Cross-document navigation keeps the outgoing photograph visible all the
+   way to the edge of the incoming sheet. The physical link is its first frame. */
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto; }
+  ::view-transition { pointer-events:none }
+  ::view-transition-group(root) { animation:none }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode:normal }
+  ::view-transition-old(root) { animation:hn-recede .44s cubic-bezier(.25,.65,.24,1) both }
+  ::view-transition-new(root) { animation:hn-cross .44s cubic-bezier(.22,.7,.22,1) both }
+  [data-entry]::view-transition-old(root) {
+    transform-origin:var(--entry-center, 50% 64%);
+    animation-duration:.64s;
+  }
+  [data-entry]::view-transition-new(root) {
+    animation:hn-unfold .64s cubic-bezier(.68,.02,.16,1) both;
+  }
+  @keyframes hn-recede { to { transform:scale(1.045) } }
+  @keyframes hn-cross {
+    from { opacity:0; transform:translateY(12px) scale(1.018) }
+    to { opacity:1; transform:none }
+  }
+  @keyframes hn-unfold {
+    from { opacity:0; clip-path:inset(var(--entry-box, 46% 44% 46% 44%) round 30px) }
+    18% { opacity:1 }
+    to { clip-path:inset(0 0 0 0 round 0px) }
+  }
+  #narrative :is(#proposal,#mobile-app) a { transition:scale .18s, background-color .28s, color .28s }
+  #narrative :is(#proposal,#mobile-app) a:active { scale:.965 }
+
+  /* Stage the actual content as the aperture opens. This also runs on
+     browsers without cross-document snapshots. Keep the focus target fixed. */
+  [data-entry] { --entry-ease:cubic-bezier(.18,.77,.19,1); --entry-beat:40ms }
+  [data-entry="inquiry"] #software-demo > :not(form),
+  [data-entry="inquiry"] #contactForm > *,
+  [data-entry="inquiry"] #contact-details > *,
+  [data-entry="app"] .app-download section > :not(.app-guide),
+  [data-entry="app"] .app-guide > div {
+    animation:hn-compose .54s var(--entry-ease) calc(var(--entry-beat) + var(--offset,0ms)) backwards;
+  }
+  [data-entry] :is(#software-demo,#contact-details) h2 { --offset:35ms }
+  [data-entry] :is(.contact__intro,.description) { --offset:75ms }
+  [data-entry] #contactForm > *, [data-entry] .app-download :is(#android-status,a,details) { --offset:120ms }
+  [data-entry] #contactForm > :nth-child(2), [data-entry] #contact-details > * { --offset:165ms }
+  [data-entry] #contactForm > :nth-child(3), [data-entry] .app-guide > div { --offset:210ms }
+  [data-entry] #contactForm > :nth-child(n+4), [data-entry] .app-guide > div:nth-child(2) { --offset:245ms }
+  [data-entry] #contact-details .map-box, [data-entry] .app-guide > div:nth-child(n+3) { --offset:280ms }
+  @keyframes hn-compose {
+    from { opacity:0; translate:0 23px; clip-path:inset(0 -6% 32% -6%) }
+    to { opacity:1; translate:0; clip-path:inset(-12% -6% -12% -6%) }
+  }
+  [data-entry="app"] .app-preview {
+    transform-origin:45% 78%;
+    animation:hn-present-phone .76s var(--entry-ease) calc(var(--entry-beat) + 70ms) backwards;
+  }
+  @keyframes hn-present-phone {
+    from { opacity:0; transform:perspective(1200px) translate3d(-15%,13%,-170px) rotateY(-29deg) rotateZ(5deg) }
+    42% { opacity:1 }
+    to { opacity:1; transform:perspective(1200px) translate3d(0,0,0) rotateY(0) rotateZ(0) }
+  }
+}

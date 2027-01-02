@@ -1,0 +1,109 @@
+/* A shared lens for the live DOM screens. The stops themselves stay at their
+   native document locations, including when an address points into the tour. */
+@media(min-width:961px) and (min-height:651px) and (orientation:landscape) and (prefers-reduced-motion:no-preference) {
+  #narrative .crossing .hero__screen {transform-origin:0 0}
+  #narrative .crossing .monitor {perspective:none}
+  #narrative .monitor::before {
+    content:"";position:absolute;inset:-12% -10% 0;pointer-events:none;
+    opacity:var(--trace,0);border:1px solid #87def955;border-radius:20px;
+    box-shadow:0 0 80px #33bffa33,inset 0 0 56px #4ecfff32;
+    background:linear-gradient(90deg,#75deff28 1px,transparent 1px) center / 5% 100%,
+      linear-gradient(#75deff28 1px,transparent 1px) center / 100% 8%;
+    transform:perspective(1400px) rotateX(13deg) rotateY(-14deg) translateZ(-68px);
+  }
+  #narrative .workflow-index {position:relative}
+  #narrative .crossing[data-tour-steps] #workflows[data-depart]>.horizon {
+    transform:perspective(1850px) translateY(calc(var(--depart,0) * 15%)) rotateX(calc(var(--depart,0) * 14deg)) scale(calc(1 - var(--depart,0) * .16));
+    transform-origin:65% 45%;
+  }
+  #narrative .crossing[data-tour-steps] #workflows .workflow-index button {
+    translate:calc(-50px * var(--depart,0)) 0;
+  }
+  /* Four windows on the actual site artwork. Each remains the original link. */
+  #narrative .journey-index {
+    position:relative;isolation:isolate;min-height:calc(var(--story-h) - var(--nav-height));
+    display:grid;align-items:center;padding-block:6svh;background:#f0f4f9;
+  }
+  #narrative .journey-index h2 {font-size:clamp(32px,3.35vw,62px);margin:0 0 5svh}
+  #narrative .journey-index .scene-links {gap:clamp(9px,1vw,20px);perspective:1600px}
+  #narrative .journey-index .sol {
+    position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:clamp(16px,1.65vw,38px);min-height:clamp(310px,50svh,720px);border:0;background:#062040;
+    transform-origin:50% 85%;transform:translate3d(0,calc(var(--approach,0) * 30%),calc(var(--approach,0) * -210px)) rotateX(calc(27deg * var(--approach,0)));
+    color:white;opacity:calc(1 - var(--approach,0) * .94);
+  }
+  #narrative .journey-index .sol::before,#narrative .journey-index .sol::after {
+    display:block;content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  }
+  #narrative .journey-index .sol::before {
+    background:var(--picture) center/cover;
+    scale:calc(1.04 + var(--approach,0) * .22 + var(--inspect,0));transition:scale .55s cubic-bezier(.2,.73,.24,1);
+  }
+  #narrative .journey-index .sol:nth-child(3)::before {
+    background-color:#b0d6f9;background-position:67% 50%;background-blend-mode:multiply;
+  }
+  #narrative .journey-index .sol::after {
+    background:linear-gradient(180deg,#00173066,transparent 32%,#07173233 46%,#031932ed 90%);
+  }
+  #narrative .journey-index .sol:is(:hover,:focus-visible) {--inspect:.07;color:white}
+  #narrative .journey-index .sol:is(:hover,:focus-visible) h3 {color:#aeeaff}
+  #narrative .journey-index .sol small {position:absolute;top:23px;color:#fff;font-size:15px;letter-spacing:.1em}
+  #narrative .journey-index .sol i {right:7%;top:22px;color:white}
+  #narrative .journey-index .sol h3 {color:#fff;font-size:clamp(19px,1.52vw,31px);line-height:1.36}
+  #narrative .journey-index .sol p {color:#d8e8fd;font-size:clamp(14px,1vw,18px)}
+  .field-tour[data-film] {position:relative;overflow:visible;background:transparent;pointer-events:none}
+  .field-tour[data-film] .on-site {
+    background-color:#06162c;translate:0 var(--pin,0px);pointer-events:auto;
+    visibility:var(--in-frame,hidden);
+  }
+  .field-tour[data-film] #scene-park .on-site {background-color:#e9f3fc}
+  .field-tour[data-film] .on-site[data-passive] {pointer-events:none}
+  .field-tour[data-film] .on-site__body {
+    opacity:var(--body-alpha);transform:translate3d(var(--copy-x),0,0);
+  }
+  #narrative .field-tour[data-film] .on-site .horizon {
+    padding-block:calc(var(--nav-height) + 3svh) 3svh;
+  }
+  .field-tour[data-film] .on-site__back {scale:var(--lens,1);translate:var(--pan,0) 0}
+  .field-tour[data-film] .on-site__display {transform:var(--pose);opacity:var(--screen-alpha);--lift:var(--detail)}
+  .field-tour[data-film] .on-site__display::after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 30%,#a3eaff29 44%,#cff6ff87 48%,transparent 59%)
+      var(--glass,0%) 0/300% 100% no-repeat;
+  }
+  /* The last station display lands on the first product. Its successor
+     opens as an aperture on the equipment line, at the same pixel bounds. */
+  #narrative #products[data-bridge] {background:transparent;pointer-events:none}
+  #products[data-bridge]>.horizon {
+    isolation:isolate;pointer-events:auto;translate:0 var(--settle,0px);
+  }
+  #products[data-bridge]>.horizon::before {
+    content:"";position:absolute;inset:0 calc(50% - 50vw - 2px);z-index:-1;
+    background:radial-gradient(ellipse 53% 64% at 72% 52%,rgb(11 48 70 / var(--dusk,0)),transparent 88%),
+      linear-gradient(rgb(4 17 30 / var(--dusk,0)),rgb(5 28 47 / var(--dusk,0))),white;
+    opacity:var(--paper,1);
+  }
+  #products[data-bridge] .equipment {overflow:visible;background:none}
+  #products[data-bridge] .equipment::before {
+    transform:none;opacity:calc(var(--paper,1) * (1 - var(--dusk,0)));border-radius:12px;
+    background:radial-gradient(ellipse at 50% 58%,#e5edf9,#f7f9fc 78%);
+  }
+  #products[data-bridge] .device-plane:first-child .device-art {
+    transform:var(--arrival,none);opacity:var(--device-alpha,1);
+  }
+  #products[data-bridge] .device-plane::before {opacity:calc(var(--weight) * var(--paper,1))}
+  #products[data-bridge] .product-stack, #products[data-bridge] .section-pair, #products[data-bridge] .overline {
+    opacity:var(--ink-in,1);translate:var(--swing-x,0) 0;
+  }
+  #products[data-bridge] .product-stack {translate:calc(1.45 * var(--swing-x,0px)) 0}
+  #products[data-bridge][data-away]>.horizon {pointer-events:none}
+  #power-path[data-bridge] {background:transparent;pointer-events:none}
+  #power-path[data-bridge] .path-stage {
+    translate:0 var(--pre-roll,0px);clip-path:var(--aperture,none);pointer-events:auto;opacity:var(--lens-alpha,1);
+  }
+  #power-path[data-bridge] .path-view {transform:scale(var(--approach,1));transform-origin:57% 53%}
+  #power-path[data-bridge] :is(.path-tools,.path-rail,.path-copy) {
+    opacity:calc(var(--path-ui,1) * var(--interface,1));
+  }
+  #power-path[data-bridge][data-away] .path-stage {pointer-events:none}
+}

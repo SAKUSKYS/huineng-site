@@ -63,15 +63,77 @@
     draw('feed',wires,.025,.35);
     draw('surge',wires,.07,.47);
     film.append(svg);
-    return (t,h) => {
+    return (t,h,scale,dy) => {
       alpha(svg, ramp(t,.018,.1)*(1-ramp(t,.33,.615)));
-      if(t<=0 || t>.62) return;
+      if(t<=0 || t>.70) return;
       const lift=ramp(t,.2,.65);
       svg.style.transformOrigin='79% 50%';
       svg.style.transform=translate(-lift*h*.08,-lift*h*.64)+' scale('+(1+lift*.65)+')';
       for(const [line,start,duration,pulse] of strokes) {
         const p=limit((t-start)/duration);
         line.style.strokeDashoffset = pulse ? .06-1.06*p : 1-p;
+      }
+      // Follow the insulator at the end of the lowest suspension arm.
+      // Reuse the film transform instead of reading layout after each write.
+      const width=Math.max(innerWidth,h*2.25), u=width/1881;
+      return {
+        x:(innerWidth-width)*.88+width*.5+((1352-940.5+(1352-1881*.79)*lift*.65)*u-lift*h*.08)*scale,
+        y:h*.5+dy+((458-418)*u*(1+lift*.65)-lift*h*.64)*scale
+      };
+    };
+  }
+
+  // The three phase paths pass behind the machines. The moving terminals
+  // come from the actual camera projection, including each assembly offset.
+  function energyTransfer(machine) {
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 1000 720');
+    svg.setAttribute('preserveAspectRatio','none');
+    svg.setAttribute('aria-hidden','true');
+    svg.style.cssText='overflow:visible;display:none;fill:none;stroke-linecap:round';
+    const cables=[-1,0,1].map(i=>{
+      const lanes=[];
+      for (const [width,opacity,dash] of [[9,.083,''],[1.25,.65,''],[5,.42,'.12 1'],[2.3,1,'.063 1']]) {
+        const path=document.createElementNS(ns,'path');
+        path.setAttribute('stroke',dash==='.063 1'?'#ecffff':'currentColor');
+        path.setAttribute('stroke-width',width);
+        path.setAttribute('opacity',opacity);
+        path.setAttribute('pathLength','1');
+        if(dash) path.setAttribute('stroke-dasharray',dash);
+        svg.append(path);
+        lanes.push(path);
+      }
+      return {i,lanes};
+    });
+    machine.prepend(svg);
+    return (t,h,socket,anchors,enabled)=>{
+      const pv=t<1;
+      const progress=pv?(t-.24)/.46:(t-1.21)/.56;
+      if(!enabled || progress<=0 || progress>=1) {
+        if(svg.style.display!=='none') svg.style.display='none';
+        return;
+      }
+      const w=innerWidth;
+      const planeWidth=Math.min(.55*w,1.11*h);
+      const axis=w/h<=1.25 ? .72 : .71;
+      const solar=anchors.solar || (pv?{x:.62,y:1.25}:{x:.61,y:-.34});
+      const a=pv?(socket?{x:(socket.x-w*axis)/planeWidth+.5,y:(socket.y-.09*h)/(.74*h)}:{x:.08,y:-.59}):solar;
+      const b=pv?solar:(anchors.storage||{x:.53,y:1.38});
+      svg.style.display='block';
+      svg.style.color=pv?'#59cbff':'#58ffdb';
+      alpha(svg,ramp(progress,0,.24)*(1-ramp(progress,.62,1)));
+      const x=a.x*1000,y=a.y*720,tx=b.x*1000,ty=b.y*720;
+      const bend=pv?-1:1;
+      for (const {i,lanes} of cables) {
+        const spread=i*51;
+        const path='M'+x+' '+y+' C'+(x+bend*169+spread)+' '+(y+214)+' '+
+          (tx+bend*196+spread)+' '+(ty-165)+' '+tx+' '+ty;
+        const phase=ramp(progress,.04+i*.07,.93+i*.07);
+        for(const [j,line] of lanes.entries()) {
+          line.setAttribute('d',path);
+          if(j>1) line.setAttribute('stroke-dashoffset',.11-1.15*phase);
+        }
       }
     };
   }
@@ -170,6 +232,7 @@
     const studio=scene.querySelector('.studio');
     const machine=studio.querySelector('.assembly');
     const canvas=machine.querySelector('canvas');
+    const transfer=energyTransfer(machine);
     const dial=studio.querySelector('.bearing');
     const letters=[...studio.querySelectorAll('.back-type span')];
     const fallback=[...machine.querySelectorAll('img')];
@@ -212,51 +275,77 @@
     if (!reduced.matches) idle(loadModels);
     reduced.addEventListener('change',()=>{ if(!reduced.matches) idle(loadModels); });
 
-    function draw(t,h,still) {
+    let machineX=0;
+    function draw(t,h,still,project) {
       const phone = HNStoryViewport.phone;
       if(still) t=Math.round(t);
       const drop=ramp(t,.04,.47);
       const firstExit=ramp(t,.03,.67);
       const seconds=ramp(t,1.13,1.86);
-      const leave=ramp(t,2.21,2.57);
+      const desktop=!phone && !still;
+      const leave=desktop?ramp(t,2.49,2.75):ramp(t,2.21,2.57);
+      const visible=ramp(t,.16,.58)*(1-leave);
+      // Read the canvas and cabinet before any CSS changes. The live rect
+      // includes last frame's translation, which we replace in the projection.
+      const rect=project && machine.getBoundingClientRect();
+      const oldX=machineX;
+      if (visible===0) posterPass=false;
+      if (phone && !engine && visible>.04 && !still) posterPass=true;
+      let displayUV;
+      if (visible>0 && engine && !still && !posterPass) {
+        try { displayUV=engine.render(t); }
+        catch { unavailable(); }
+      }
       // Pull the skyline back before the line drawing rises off the horizon.
       film.style.visibility=t>.62?'hidden':'visible';
       alpha(picture,1-drop);
       alpha(wires,1-ramp(t,.06,.21));
-      film.style.transform=translate(0,-firstExit*h*.08)+' scale('+(1.045+firstExit*.12)+')';
-      structure(t,h);
+      const scale=1.045+firstExit*.12, dy=-firstExit*h*.08;
+      film.style.transform=translate(0,dy)+' scale('+scale+')';
+      const socket=structure(t,h,scale,dy);
 
-      const visible=ramp(t,.16,.58)*(1-leave);
       alpha(studio,visible);
-      if (visible===0) posterPass=false;
+      if (visible>0 || project) {
+        machineX=-Math.min(innerWidth*.12,h*.21)*leave;
+        machine.style.transform=translate(machineX,0);
+      }
       if (visible>0) {
         // If the user has already started swiping, never swap the artwork
         // for a differently posed model in the middle of that gesture.
-        if(phone && !engine && visible>.04 && !still) posterPass=true;
         const useModel=!!engine && !still && !posterPass;
         const light=[80+seconds*14,174+seconds*74,255-seconds*46].map(Math.round);
         studio.style.setProperty('--light-rgb',light.join(' '));
-        if(!phone) studio.style.setProperty('--spin',(-19+t*26)+'deg');
-        dial.style.transform='rotateZ('+(t*132)+'deg) scale('+(.48+.52*ramp(t,.21,.83)+.6*leave)+')';
+        const arc=desktop?Math.sin(Math.PI*ramp(t,1.08,1.94)):0;
+        if(!phone) studio.style.setProperty('--spin',(-19+t*26+14*arc)+'deg');
+        dial.style.transform='rotateZ('+(t*132+46*arc)+'deg) scale('+(.48+.52*ramp(t,.21,.83)+.6*leave+.17*arc)+')';
         if(!phone) machine.style.setProperty('--edge',(2.5+17*ramp(t,2.1,2.35))+'%');
-        machine.style.transform=translate(-Math.min(innerWidth*.12,h*.21)*leave,0);
+        const projected={};
         for (let i=0;i<2;i++) {
           const age=t-i-1;
           const word=letters[i];
           alpha(word,ramp(age,-.72,-.12)*(1-ramp(age,.09,.53)));
           word.style.transform=translate(h*.09*age,-h*.135*age);
-          if (!useModel) {
+          if (!useModel && desktop && t<2) {
+            // The same camera path in poster mode. Keep the two silhouettes
+            // on opposite sides of the transfer even while scrolling back.
+            const approach=1-ramp(t,.28,.91);
+            const swap=ramp(t,1.22,1.78);
+            const off=i?1-swap:swap;
+            const slide=i?off*.65:approach*.6-off*.65;
+            const card=fallback[i];
+            alpha(card,1-ramp(off,.64,1));
+            card.style.transform='translate3d(0,'+(slide*100)+'%,0) perspective(1200px) rotateY('+
+              (i?-31*off:39*approach+27*off)+'deg) rotateZ('+(-10*approach+off*9)+
+              'deg) scale('+(1-.26*approach-.68*off)+')';
+            projected[i?'storage':'solar']={x:i ? .48 : .74,y:(i ? .34 : .48)+slide};
+          } else if (!useModel) {
             const mix=ramp(t,1.28,1.72), card=fallback[i];
             alpha(card,i?mix:1-mix);
             card.style.transform=translate(0,-age*h*.14)+' scale('+(1-.18*Math.abs(age))+')';
           }
         }
-        if (useModel) {
-          try {
-            engine.render(t);
-            machine.classList.add('is-3d');
-          } catch { unavailable(); }
-        } else machine.classList.remove('is-3d');
+        machine.classList.toggle('is-3d',useModel);
+        transfer(t,h,socket,useModel && engine ? engine.connectors : projected,desktop);
         trace(t,still);
       }
       // Move the title, lead, and actions in sequence. The current text remains real
@@ -268,7 +357,7 @@
         // A touch gesture can stop at any fraction. Keep one entire caption
         // and its matching controls readable, even on the exact boundary.
         const fade=phone || still ? +(index===Math.round(t)) :
-          ramp(d,-.58,-.51)*(1-ramp(d,.56,.64));
+          ramp(d,-.64,-.56)*(1-ramp(d,.56,.64));
         alpha(verse,fade);
         verse.style.visibility=fade?'visible':'hidden';
         chapters[index].style.setProperty('--fill',1-limit(Math.abs(d)));
@@ -283,14 +372,19 @@
             continue;
           }
           const lag=j*.024;
-          const k=still?0:entering?1-ramp(d,-.55+lag,-.2+lag):-ramp(d,.14+lag,.51+lag);
+          const k=still?0:entering?1-ramp(d,-.62+lag,-.25+lag):-ramp(d,.14+lag,.51+lag);
           const shift=index===2 && d>0 ? ramp(d,.01,.33) : 0;
           const dy=(j===1?74:51)*k - d*h*.046 - shift*h*.045;
           el.style.transform=translate(0,dy)+' rotateX('+(-k*(j===1?30:13))+'deg) scale('+(1-.052*Math.abs(k))+')';
-          const show=entering?ramp(d,-.55+lag,-.34+lag):(1-ramp(d,.28+lag,.465+lag));
+          // Clear the old actions before the next heading crosses their line.
+          const show=entering?ramp(d,-.5+lag,-.32+lag):(1-ramp(d,.235+lag,.408+lag));
           alpha(el,show*(1-shift));
         }
       }
+      if (rect) return {
+        x:rect.left+(machineX-oldX)+rect.width*(displayUV?.x ?? .5),
+        y:rect.top+rect.height*(displayUV?.y ?? .5)
+      };
     }
     return {draw,align};
   }

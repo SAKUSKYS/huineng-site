@@ -1,0 +1,46 @@
+/* The drawing is the same projected pylon and conductors used by depth.js.
+   Animate independent properties so the first scroll can take over instantly. */
+@media (prefers-reduced-motion:no-preference) {
+  [data-arrival] #opening .vista {
+    transform-origin:76% 42%;
+    animation:hn-settle-grid 2.08s cubic-bezier(.22,.64,.18,1) both;
+  }
+  [data-arrival] #opening .sky img {
+    animation:hn-first-light 1.24s cubic-bezier(.53,.04,.19,1) both;
+  }
+  [data-arrival] #opening .sky .lattice {animation:hn-linework 1.72s ease both}
+  [data-arrival] #opening .sky .lattice path {
+    animation:hn-energize .89s cubic-bezier(.33,.1,.14,1) both;
+  }
+  [data-arrival] #opening .sky .lattice .braces {animation-delay:.11s}
+  [data-arrival] #opening .sky .lattice .insulators {animation-delay:.27s}
+  [data-arrival] #opening .sky .lattice .surge {
+    animation:hn-conduct 1.14s .21s cubic-bezier(.32,0,.59,1) both;
+  }
+  [data-arrival] #opening .verse:first-child > *,
+  [data-arrival] #opening .scene-bar {
+    animation:hn-inscribe .72s var(--beat,.22s) cubic-bezier(.19,.72,.18,1) both;
+  }
+  [data-arrival] #opening .verse h1 {--beat:.39s}
+  [data-arrival] #opening .verse p {--beat:.56s}
+  [data-arrival] #opening .verse .actions {--beat:.71s}
+  [data-arrival] #opening .scene-bar {--beat:.84s}
+  @keyframes hn-settle-grid {from {scale:1.105}to {scale:1}}
+  @keyframes hn-first-light {
+    from {clip-path:polygon(91% 0,100% 0,100% 100%,73% 100%)}
+    to {clip-path:polygon(0 0,100% 0,100% 100%,-18% 100%)}
+  }
+  @keyframes hn-linework {0% {opacity:0} 16%,50% {opacity:1} 100% {opacity:0}}
+  @keyframes hn-energize {from {stroke-dashoffset:1}to {stroke-dashoffset:0}}
+  @keyframes hn-conduct {from {stroke-dashoffset:.06}to {stroke-dashoffset:-1}}
+  @keyframes hn-inscribe {
+    from {clip-path:inset(100% -10% 0 -10%);translate:0 24px}
+    to {clip-path:inset(-12% -10% -12% -10%);translate:0 0}
+  }
+}
+@media (max-width:740px) and (prefers-reduced-motion:no-preference) {
+  [data-arrival] #opening .vista {animation-duration:1.53s}
+  [data-arrival] #opening .sky img {animation-duration:.92s}
+  [data-arrival] #opening .sky .lattice {animation-duration:1.2s}
+  [data-arrival] #opening .verse:first-child > *,[data-arrival] #opening .scene-bar {animation-duration:.49s}
+}

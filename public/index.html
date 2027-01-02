@@ -15,7 +15,9 @@
 <link rel="apple-touch-icon" href="assets/img/mark-180.png">
 <link rel="stylesheet" href="assets/css/experience.css">
 <link rel="stylesheet" href="/assets/css/site-language.css">
+<link rel="stylesheet" href="/assets/story/navigation.css">
 <script src="/assets/js/site-page.js"></script>
+<script src="/assets/story/navigation.js"></script>
 <script src="/assets/js/site-base-words.js"></script>
 <script src="/assets/js/site-product-words.js"></script>
 <script src="/assets/story/words.js"></script>
@@ -29,16 +31,12 @@
 <link rel="stylesheet" href="/assets/story/scenarios.css">
 <link rel="stylesheet" href="/assets/story/mobile-app.css">
 <link rel="stylesheet" href="/assets/story/delivery.css">
-<style data-online-demo>
-@media (min-width:901px) and (max-width:1280px) {
-  .site-header .nav { gap:12px }
-  .nav__links { gap:clamp(3px, 3vw - 24px, 14px) }
-  .nav__links a { padding-inline:clamp(5px, 4vw - 31px, 19px) }
-  .nav__cta--bar { margin-left:0; padding-inline:16px }
-}
-.site-header:has(.nav__links.is-open) { z-index:121 }
-.nav__links.is-open .nav__cta--panel { margin-inline:0 }
-</style>
+<link rel="stylesheet" href="/assets/story/power-path.css">
+<link rel="stylesheet" href="/assets/story/journey.css">
+<link rel="stylesheet" href="/assets/story/closing.css">
+<link rel="stylesheet" href="/assets/story/entrance.css">
+<link rel="stylesheet" href="/assets/story/guide.css">
+<script src="/assets/story/entrance.js"></script>
 <link rel="stylesheet" href="assets/css/catalog-hardware.css">
 </head>
 <body class="landing">
@@ -59,7 +57,7 @@
         <a href="download.html">App 下载</a>
         <a href="contact.html">联系我们</a>
         <!-- 移动面板内的 CTA（桌面隐藏） -->
-        <a class="site-demo" href="https://demo.huinengkj.com/" target="_blank" rel="noopener noreferrer">在线体验</a>
+        <!-- customer-login -->
         <a class="nav__cta nav__cta--panel" href="contact.html">需求沟通</a>
       </div>
       <!-- 桌面顶栏 CTA（移动端隐藏） -->
@@ -119,7 +117,7 @@
           <h1>看见每一度电</h1>
           <p class="hero__lead">配电、光伏与储能，从现场到云端，尽在一屏。</p>
           <div class="actions">
-            <a class="explore" href="https://demo.huinengkj.com/" target="_blank" rel="noopener noreferrer">在线体验</a>
+            <!-- experience:home|explore|在线体验 -->
             <a class="tour-link" href="tour.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M13 10.5 22 16l-9 5.5Z" fill="currentColor"/></svg>走进数字园区</a>
           </div>
         </div>
@@ -127,13 +125,13 @@
           <div class="overline" lang="en">SOLAR POWER</div>
           <h2>从阳光到电量</h2>
           <p>查看每台逆变器的出力，沿着发电曲线找出异常时段。</p>
-          <div class="actions"><a class="explore" href="https://demo.huinengkj.com/solar/#/display" target="_blank" rel="noopener noreferrer">体验光伏电站</a><a class="text-link" href="solutions.html#pv">光伏解决方案</a></div>
+          <div class="actions"><!-- experience:pv|explore|体验光伏电站 --><a class="text-link" href="solutions.html#pv">光伏解决方案</a></div>
         </div>
         <div class="verse" inert>
           <div class="overline" lang="en">ENERGY STORAGE</div>
           <h2>掌握充放电节奏</h2>
           <p>对照电池余量、充放电功率与分时电价，安排用电计划。</p>
-          <div class="actions"><a class="explore" href="https://demo.huinengkj.com/storage/#/display" target="_blank" rel="noopener noreferrer">体验储能电站</a><a class="text-link" href="solutions.html#storage">储能解决方案</a></div>
+          <div class="actions"><!-- experience:storage|explore|体验储能电站 --><a class="text-link" href="solutions.html#storage">储能解决方案</a></div>
         </div>
       </div>
       <div class="scene-bar horizon">
@@ -210,37 +208,37 @@
         <a href="assets/img/screens/project.webp" data-view-screen="project" aria-haspopup="dialog" aria-label="放大查看项目总览">
           <img fetchpriority="low" width="1800" height="1125" src="assets/img/screens/project.webp" alt="项目总览操作界面">
         </a>
-        <div><p>从企业总览进入各个场站，查看装机规模、在线设备和当日告警。</p><a class="workflow-link" href="https://demo.huinengkj.com/enterprise/#/project-hub" target="_blank" rel="noopener noreferrer">体验项目总览 ↗</a></div>
+        <div><p>从企业总览进入各个场站，查看装机规模、在线设备和当日告警。</p><!-- experience:project|workflow-link|体验项目总览 ↗ --></div>
       </div>
       <div role="tabpanel" id="pane-devices" aria-labelledby="tab-devices" hidden>
         <a href="assets/img/screens/devices.webp" data-view-screen="devices" aria-haspopup="dialog" aria-label="放大查看设备台账">
           <img loading="lazy" width="1800" height="1125" src="assets/img/screens/devices.webp" alt="设备台账操作界面">
         </a>
-        <div><p>选中一台设备，核对开关状态、关键测点和三相电流，查看同类设备的负荷差异。</p><a class="workflow-link" href="https://demo.huinengkj.com/enterprise/#/devices" target="_blank" rel="noopener noreferrer">体验设备台账 ↗</a></div>
+        <div><p>选中一台设备，核对开关状态、关键测点和三相电流，查看同类设备的负荷差异。</p><!-- experience:devices|workflow-link|体验设备台账 ↗ --></div>
       </div>
       <div role="tabpanel" id="pane-history" aria-labelledby="tab-history" hidden>
         <a href="assets/img/screens/history.webp" data-view-screen="history" aria-haspopup="dialog" aria-label="放大查看历史趋势">
           <img loading="lazy" width="1800" height="1125" src="assets/img/screens/history.webp" alt="历史趋势操作界面">
         </a>
-        <div><p>沿时间轴查阅进线功率，按日、月或全年统计，把高峰负荷定位到具体时段。</p><a class="workflow-link" href="https://demo.huinengkj.com/enterprise/#/history?view=statistics&amp;point=in1.p&amp;days=365" target="_blank" rel="noopener noreferrer">体验历史趋势 ↗</a></div>
+        <div><p>沿时间轴查阅进线功率，按日、月或全年统计，把高峰负荷定位到具体时段。</p><!-- experience:history|workflow-link|体验历史趋势 ↗ --></div>
       </div>
       <div role="tabpanel" id="pane-orders" aria-labelledby="tab-orders" hidden>
         <a href="assets/img/screens/orders.webp" data-view-screen="orders" aria-haspopup="dialog" aria-label="放大查看工单中心">
           <img loading="lazy" width="1800" height="1125" src="assets/img/screens/orders.webp" alt="工单中心操作界面">
         </a>
-        <div><p>从告警追溯到工单，查看现场人员的处理记录、用时和复核结果。</p><a class="workflow-link" href="https://demo.huinengkj.com/enterprise/#/workorders" target="_blank" rel="noopener noreferrer">体验工单中心 ↗</a></div>
+        <div><p>从告警追溯到工单，查看现场人员的处理记录、用时和复核结果。</p><!-- experience:orders|workflow-link|体验工单中心 ↗ --></div>
       </div>
       <div role="tabpanel" id="pane-reports" aria-labelledby="tab-reports" hidden>
         <a href="assets/img/screens/reports.webp" data-view-screen="reports" aria-haspopup="dialog" aria-label="放大查看运行报表">
           <img loading="lazy" width="1800" height="1125" src="assets/img/screens/reports.webp" alt="运行报表操作界面">
         </a>
-        <div><p>调阅归档的站级日报，核对用电、需量和告警记录，导出交接班需要的数据。</p><a class="workflow-link" href="https://demo.huinengkj.com/enterprise/#/reports?view=station&amp;point=in1.p" target="_blank" rel="noopener noreferrer">体验运行报表 ↗</a></div>
+        <div><p>调阅归档的站级日报，核对用电、需量和告警记录，导出交接班需要的数据。</p><!-- experience:reports|workflow-link|体验运行报表 ↗ --></div>
       </div>
       <div role="tabpanel" id="pane-editor" aria-labelledby="tab-editor" hidden>
         <a href="assets/img/screens/editor.webp" data-view-screen="editor" aria-haspopup="dialog" aria-label="放大查看组态工作台">
           <img loading="lazy" width="1800" height="1125" src="assets/img/screens/editor.webp" alt="组态工作台操作界面">
         </a>
-        <div><p>在画布上布置设备和线路，为图元绑定测点，预览一次接线图。</p><a class="workflow-link" href="https://demo.huinengkj.com/enterprise/#/editor" target="_blank" rel="noopener noreferrer">体验组态工作台 ↗</a></div>
+        <div><p>在画布上布置设备和线路，为图元绑定测点，预览一次接线图。</p><!-- experience:editor|workflow-link|体验组态工作台 ↗ --></div>
       </div>
     </div>
   </div>
@@ -260,76 +258,84 @@
     </div>
   </section>
   <section class="field-tour" aria-label="解决方案">
-    <article class="on-site" id="scene-power" aria-labelledby="title-power">
-      <img class="on-site__back" src="assets/tour/station.webp" alt="" loading="lazy" decoding="async">
-      <div class="horizon">
-        <div class="on-site__body">
-          <div class="on-site__caption"><span>01</span><i></i><span>智能配电房监控</span></div>
-          <h3 id="title-power">从总进线到
+    <article class="field-stop" id="scene-power" aria-labelledby="title-power">
+      <div class="on-site">
+        <img class="on-site__back" src="assets/tour/station.webp" alt="" loading="lazy" decoding="async">
+        <div class="horizon">
+          <div class="on-site__body">
+            <div class="on-site__caption"><span>01</span><i></i><span>智能配电房监控</span></div>
+            <h3 id="title-power">从总进线到
 每条回路。</h3>
-          <p>在一次接线图上核对开关位置，对照三相电流和回路负荷，找到异常用电的设备。</p>
-          <div class="actions"><a class="explore" href="https://demo.huinengkj.com/power/#/display" target="_blank" rel="noopener noreferrer">在线体验</a><a class="text-link" href="solutions.html#power">查看方案</a></div>
+            <p>在一次接线图上核对开关位置，对照三相电流和回路负荷，找到异常用电的设备。</p>
+            <div class="actions"><!-- experience:power|explore|在线体验 --><a class="text-link" href="solutions.html#power">查看方案</a></div>
+          </div>
+          <a class="on-site__display" href="assets/img/screens/display.png" data-view-screen="scada" data-view-detail aria-haspopup="dialog" aria-label="放大查看配电监控大屏">
+            <img src="assets/img/screens/display.png" width="1440" height="900" loading="lazy" decoding="async" alt="">
+            <span class="on-site__detail" style="--left:1.029%;--top:60.000%;--w:22.941;--h:38.353">
+              <img src="assets/img/screens/display.png" loading="lazy" decoding="async" alt="">
+            </span>
+          </a>
         </div>
-        <a class="on-site__display" href="assets/img/screens/display.png" data-view-screen="scada" data-view-detail aria-haspopup="dialog" aria-label="放大查看配电监控大屏">
-          <img src="assets/img/screens/display.png" width="1440" height="900" loading="lazy" decoding="async" alt="">
-          <span class="on-site__detail" style="--left:1.029%;--top:60.000%;--w:22.941;--h:38.353">
-            <img src="assets/img/screens/display.png" loading="lazy" decoding="async" alt="">
-          </span>
-        </a>
       </div>
     </article>
-    <article class="on-site" id="scene-pv" aria-labelledby="title-pv">
-      <img class="on-site__back" src="assets/story/solar.webp" alt="" loading="lazy" decoding="async">
-      <div class="horizon">
-        <div class="on-site__body">
-          <div class="on-site__caption"><span>02</span><i></i><span>光伏电站监控</span></div>
-          <h3 id="title-pv">日出之后，
+    <article class="field-stop" id="scene-pv" aria-labelledby="title-pv">
+      <div class="on-site">
+        <img class="on-site__back" src="assets/story/solar.webp" alt="" loading="lazy" decoding="async">
+        <div class="horizon">
+          <div class="on-site__body">
+            <div class="on-site__caption"><span>02</span><i></i><span>光伏电站监控</span></div>
+            <h3 id="title-pv">日出之后，
 发了多少电？</h3>
-          <p>把直流输入和并网功率放在同一条时间轴上。沿着曲线找到出力变化，再对比每台逆变器的发电量。</p>
-          <div class="actions"><a class="explore" href="https://demo.huinengkj.com/solar/#/display" target="_blank" rel="noopener noreferrer">在线体验</a><a class="text-link" href="solutions.html#pv">查看方案</a></div>
+            <p>把直流输入和并网功率放在同一条时间轴上。沿着曲线找到出力变化，再对比每台逆变器的发电量。</p>
+            <div class="actions"><!-- experience:pv|explore|在线体验 --><a class="text-link" href="solutions.html#pv">查看方案</a></div>
+          </div>
+          <a class="on-site__display" href="assets/img/screens/solar-monitor.png" data-view-screen="pv" data-view-detail aria-haspopup="dialog" aria-label="放大查看光伏监控大屏">
+            <img src="assets/img/screens/solar-monitor.png" width="1440" height="900" loading="lazy" decoding="async" alt="">
+            <span class="on-site__detail" style="--left:23.382%;--top:60.235%;--w:53.382;--h:38.118">
+              <img src="assets/img/screens/solar-monitor.png" loading="lazy" decoding="async" alt="">
+            </span>
+          </a>
         </div>
-        <a class="on-site__display" href="assets/img/screens/solar-monitor.png" data-view-screen="pv" data-view-detail aria-haspopup="dialog" aria-label="放大查看光伏监控大屏">
-          <img src="assets/img/screens/solar-monitor.png" width="1440" height="900" loading="lazy" decoding="async" alt="">
-          <span class="on-site__detail" style="--left:23.382%;--top:60.235%;--w:53.382;--h:38.118">
-            <img src="assets/img/screens/solar-monitor.png" loading="lazy" decoding="async" alt="">
-          </span>
-        </a>
       </div>
     </article>
-    <article class="on-site" id="scene-park" aria-labelledby="title-park">
-      <img class="on-site__back" src="assets/img/company-linework.png" alt="" loading="lazy" decoding="async">
-      <div class="horizon">
-        <div class="on-site__body">
-          <div class="on-site__caption"><span>03</span><i></i><span>园区综合能源管理</span></div>
-          <h3 id="title-park">哪条支路，
+    <article class="field-stop" id="scene-park" aria-labelledby="title-park">
+      <div class="on-site">
+        <img class="on-site__back" src="assets/img/company-linework.png" alt="" loading="lazy" decoding="async">
+        <div class="horizon">
+          <div class="on-site__body">
+            <div class="on-site__caption"><span>03</span><i></i><span>园区综合能源管理</span></div>
+            <h3 id="title-park">哪条支路，
 用电最多？</h3>
-          <p>从园区三维全景进入生产车间或配电房，依次查看动力、照明和空调负荷，核对各支路的用电占比。</p>
-          <div class="actions"><a class="explore" href="https://demo.huinengkj.com/enterprise/#/twin" target="_blank" rel="noopener noreferrer">在线体验</a><a class="text-link" href="solutions.html#park">查看方案</a></div>
+            <p>从园区三维全景进入生产车间或配电房，依次查看动力、照明和空调负荷，核对各支路的用电占比。</p>
+            <div class="actions"><!-- experience:park|explore|在线体验 --><a class="text-link" href="solutions.html#park">查看方案</a></div>
+          </div>
+          <a class="on-site__display" href="assets/img/screens/park.png" data-view-screen="park" aria-haspopup="dialog" aria-label="放大查看园区三维看板">
+            <img src="assets/img/screens/park.png" width="1440" height="900" loading="lazy" decoding="async" alt="">
+            <span class="on-site__detail" style="--left:76.176%;--top:67.059%;--w:23.088;--h:16.941">
+              <img src="assets/img/screens/park.png" loading="lazy" decoding="async" alt="">
+            </span>
+          </a>
         </div>
-        <a class="on-site__display" href="assets/img/screens/park.png" data-view-screen="park" aria-haspopup="dialog" aria-label="放大查看园区三维看板">
-          <img src="assets/img/screens/park.png" width="1440" height="900" loading="lazy" decoding="async" alt="">
-          <span class="on-site__detail" style="--left:76.176%;--top:67.059%;--w:23.088;--h:16.941">
-            <img src="assets/img/screens/park.png" loading="lazy" decoding="async" alt="">
-          </span>
-        </a>
       </div>
     </article>
-    <article class="on-site" id="scene-storage" aria-labelledby="title-storage">
-      <img class="on-site__back" src="assets/story/storage.webp" alt="" loading="lazy" decoding="async">
-      <div class="horizon">
-        <div class="on-site__body">
-          <div class="on-site__caption"><span>04</span><i></i><span>储能电站监控</span></div>
-          <h3 id="title-storage">何时充电，
+    <article class="field-stop" id="scene-storage" aria-labelledby="title-storage">
+      <div class="on-site">
+        <img class="on-site__back" src="assets/story/storage.webp" alt="" loading="lazy" decoding="async">
+        <div class="horizon">
+          <div class="on-site__body">
+            <div class="on-site__caption"><span>04</span><i></i><span>储能电站监控</span></div>
+            <h3 id="title-storage">何时充电，
 何时放电？</h3>
-          <p>沿功率曲线回看充放电时段，核对电池余量、单体电压和温差，掌握电池组的运行状态。</p>
-          <div class="actions"><a class="explore" href="https://demo.huinengkj.com/storage/#/display" target="_blank" rel="noopener noreferrer">在线体验</a><a class="text-link" href="solutions.html#storage">查看方案</a></div>
+            <p>沿功率曲线回看充放电时段，核对电池余量、单体电压和温差，掌握电池组的运行状态。</p>
+            <div class="actions"><!-- experience:storage|explore|在线体验 --><a class="text-link" href="solutions.html#storage">查看方案</a></div>
+          </div>
+          <a class="on-site__display" href="assets/img/screens/storage-monitor.png" data-view-screen="storage" data-view-detail aria-haspopup="dialog" aria-label="放大查看储能监控大屏">
+            <img src="assets/img/screens/storage-monitor.png" width="1440" height="900" loading="lazy" decoding="async" alt="">
+            <span class="on-site__detail" style="--left:77.500%;--top:8.706%;--w:21.471;--h:50.353">
+              <img src="assets/img/screens/storage-monitor.png" loading="lazy" decoding="async" alt="">
+            </span>
+          </a>
         </div>
-        <a class="on-site__display" href="assets/img/screens/storage-monitor.png" data-view-screen="storage" data-view-detail aria-haspopup="dialog" aria-label="放大查看储能监控大屏">
-          <img src="assets/img/screens/storage-monitor.png" width="1440" height="900" loading="lazy" decoding="async" alt="">
-          <span class="on-site__detail" style="--left:77.500%;--top:8.706%;--w:21.471;--h:50.353">
-            <img src="assets/img/screens/storage-monitor.png" loading="lazy" decoding="async" alt="">
-          </span>
-        </a>
       </div>
     </article>
   </section>
@@ -369,6 +375,36 @@
             <a class="detail-jump text-link" href="products.html#detail/screen-overview">查看产品详情</a>
           </details>
         </div>
+      </div>
+    </div>
+  </section>
+  <section id="power-path" aria-label="从现场读数到手机告警">
+    <div class="path-stage">
+      <div class="path-view">
+        <canvas aria-hidden="true"></canvas>
+        <div class="path-tools">
+          <span>拖动旋转视角</span>
+          <button type="button" aria-label="暂停动画" class="path-pause">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M4 2h3v12H4zm5 0h3v12H9z"/><path d="M4 2l10 6-10 6z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="path-copy">
+        <div class="path-index"><i></i><b>01</b> / 04</div>
+        <div class="path-scenes">
+          <div><h2>从一块电表开始</h2><p>配电房里，进线功率升到 86.4 kW。电表记录下这次变化。</p></div>
+          <div><h2>网关汇集读数</h2><p>网关把功率、回路编号和采集时间一起传给平台。网络中断时先保存，恢复后再补传。</p></div>
+          <div><h2>定位越限时刻</h2><p>平台把读数连成负荷曲线。功率越过设定的 80 kW，曲线上标出告警发生的时刻。</p></div>
+          <div><h2>告警到达手机</h2><p>值班人员在手机上看到 1 号进线的告警，打开同一条功率曲线，核对异常前后的负荷。</p></div>
+        </div>
+      </div>
+      <div class="path-rail" role="group" aria-label="查看数据传递过程">
+        <button type="button" aria-pressed="true"><i></i><small>01</small><span>现场采集</span></button>
+        <button type="button" aria-pressed="false"><i></i><small>02</small><span>网关上报</span></button>
+        <button type="button" aria-pressed="false"><i></i><small>03</small><span>平台分析</span></button>
+        <button type="button" aria-pressed="false"><i></i><small>04</small><span>移动告警</span></button>
       </div>
     </div>
   </section>
@@ -554,6 +590,13 @@
 <script src="assets/story/scenarios.js"></script>
 <script src="assets/story/mobile-app.js"></script>
 <script src="assets/story/delivery.js"></script>
+<script src="assets/story/power-path.js"></script>
+<script src="assets/story/journey.js"></script>
+<script src="assets/story/closing.js"></script>
+<script src="assets/story/guide-route.js"></script>
+<script src="assets/story/guide-play.js"></script>
+<script src="assets/story/guide.js"></script>
+<script src="assets/story/wheel.js"></script>
 <script defer src="assets/js/knowledge.js"></script>
 <script defer src="assets/js/answer.js"></script>
 <script defer src="assets/js/fulltext.js"></script>
