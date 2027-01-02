@@ -19,6 +19,7 @@
 - `public/assets/story/machines.js` 使用 `tour/models.js` 的三维模型。浏览器不支持 WebGL 时自动使用同一设备的预览图。屏幕高度不足时简化大屏转场。系统启用“减少动态效果”时，停用视差、自动轮播和三维运镜。
 - `public/assets/story/collection.js` 控制产品展示。可用高度不足时保留手动切换。
 - `workflow-scroll.js`、`scenarios.js` 与 `mobile-app.js` 分别控制六个工作界面、四类方案和手机巡检的滚动展示。局部放大与整屏使用同一份产品截图。
+- `power-path.js` 在产品线与移动端之间分四段演示电表采集、网关上报、平台越限分析与手机告警。可拖动视角、点选阶段和暂停。短视口或减少动态效果时改用按钮切换。图中为流程示意，不读取现场数据。
 - `delivery.js` 负责五项工程服务的分层示意。减少动态效果或窗口高度不足时，直接列出五项服务。
 
 需要修改译文时请同时检查 `public/assets/story/words.js`。

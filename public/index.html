@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/assets/story/scenarios.css">
 <link rel="stylesheet" href="/assets/story/mobile-app.css">
 <link rel="stylesheet" href="/assets/story/delivery.css">
+<link rel="stylesheet" href="/assets/story/power-path.css">
 </head>
 <body class="landing">
 
@@ -361,6 +362,36 @@
       </div>
     </div>
   </section>
+  <section id="power-path" aria-label="从现场读数到手机告警">
+    <div class="path-stage">
+      <div class="path-view">
+        <canvas aria-hidden="true"></canvas>
+        <div class="path-tools">
+          <span>拖动旋转视角</span>
+          <button type="button" aria-label="暂停动画" class="path-pause">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M4 2h3v12H4zm5 0h3v12H9z"/><path d="M4 2l10 6-10 6z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="path-copy">
+        <div class="path-index"><i></i><b>01</b> / 04</div>
+        <div class="path-scenes">
+          <div><h2>从一块电表开始</h2><p>配电房里，进线功率升到 86.4 kW。电表记录下这次变化。</p></div>
+          <div><h2>网关汇集读数</h2><p>网关把功率、回路编号和采集时间一起传给平台。网络中断时先保存，恢复后再补传。</p></div>
+          <div><h2>定位越限时刻</h2><p>平台把读数连成负荷曲线。功率越过设定的 80 kW，曲线上标出告警发生的时刻。</p></div>
+          <div><h2>告警到达手机</h2><p>值班人员在手机上看到 1 号进线的告警，打开同一条功率曲线，核对异常前后的负荷。</p></div>
+        </div>
+      </div>
+      <div class="path-rail" role="group" aria-label="查看数据传递过程">
+        <button type="button" aria-pressed="true"><i></i><small>01</small><span>现场采集</span></button>
+        <button type="button" aria-pressed="false"><i></i><small>02</small><span>网关上报</span></button>
+        <button type="button" aria-pressed="false"><i></i><small>03</small><span>平台分析</span></button>
+        <button type="button" aria-pressed="false"><i></i><small>04</small><span>移动告警</span></button>
+      </div>
+    </div>
+  </section>
   <section class="mobile-story" id="mobile-app"></section>
   <section class="field-notes" id="cases">
     <div class="depth-photo" aria-hidden="true"><img loading="lazy" src="assets/story/solar.webp" alt=""></div>
@@ -542,6 +573,7 @@
 <script src="assets/story/scenarios.js"></script>
 <script src="assets/story/mobile-app.js"></script>
 <script src="assets/story/delivery.js"></script>
+<script src="assets/story/power-path.js"></script>
 <script defer src="assets/js/knowledge.js"></script>
 <script defer src="assets/js/answer.js"></script>
 <script defer src="assets/js/fulltext.js"></script>
