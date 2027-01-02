@@ -1,0 +1,35 @@
+/* The monitor hands its last frame to the first panel. Only this section
+   consumes the extra scroll distance; no document snapping or scroll lock. */
+#narrative .crossing[data-tour-steps]::after {content:"";display:block;height:calc(var(--story-h) * 3.7)}
+#narrative .crossing[data-tour-steps] #workflows {position:sticky;top:0;padding-block:calc(var(--nav-height) + 22px) 30px}
+#narrative #workflows[data-tour] .workflow-stage {display:grid;align-items:start}
+#narrative #workflows[data-tour] [role=tabpanel] {display:block;grid-area:1/1;min-width:0}
+#narrative #workflows[data-tour] [role=tabpanel][hidden] {visibility:hidden;pointer-events:none}
+#narrative #workflows[data-tour] [role=tabpanel][data-glide] {visibility:visible}
+#narrative #workflows[data-tour] [role=tabpanel] img {animation:none;box-shadow:none;border-radius:0}
+#workflows[data-tour] [role=tablist] {position:relative}
+#workflows[data-tour] [role=tablist]::before {
+  content:"";position:absolute;height:2px;top:0;left:0;background:var(--story-blue);
+  transform:translate3d(var(--mark-x),var(--mark-y),0) scaleX(var(--mark));transform-origin:left;width:100%;pointer-events:none
+}
+#narrative #workflows[data-tour] [role=tab] {transition:color .24s}
+#narrative #workflows[data-tour] [role=tab]::after {transition:opacity .22s,transform .32s;transform:rotate(45deg) translate(-4px,4px)}
+#narrative #workflows[data-tour] [role=tab][aria-selected=true]::after {transform:rotate(45deg)}
+#workflows[data-tour] [role=tabpanel][data-glide]>a {will-change:transform,clip-path}
+@media(min-width:961px) {
+  #narrative #workflows[data-tour] .horizon {width:min(var(--gutter),calc((var(--story-h) - 222px)*2.42))}
+  #narrative #workflows[data-tour] [role=tab] {padding-block:clamp(10px,min(1.25vw,2.3svh),23px)}
+}
+@media(max-width:960px) {
+  #narrative #workflows[data-tour] .horizon {width:min(var(--gutter),calc((var(--story-h) - 400px)*1.6));gap:20px}
+  #narrative #workflows[data-tour] [role=tab] {justify-content:center;box-shadow:none;border-top-color:#cfdae7;padding-block:11px}
+  #narrative #workflows[data-tour] .overline {margin-bottom:12px}
+  #narrative #workflows[data-tour] h2 {margin-bottom:19px}
+  #narrative #workflows[data-tour] [role=tabpanel]>div {padding-top:15px;gap:7px}
+}
+@media(max-width:740px) {
+  #narrative #workflows[data-tour] .horizon {width:min(var(--gutter),max(260px,calc((var(--story-h) - 415px)*1.6)))}
+  #narrative #workflows[data-tour] [role=tabpanel]>div {padding-right:38px}
+  #narrative #workflows[data-tour] [role=tabpanel] p {line-height:1.6;font-size:14px}
+  #narrative #workflows[data-tour] [role=tab] {font-size:clamp(12px,3.45vw,14px);min-width:0}
+}

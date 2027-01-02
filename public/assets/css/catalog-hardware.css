@@ -1,0 +1,121 @@
+.catalog-detail__image--photo {
+  display: block;
+  box-sizing: border-box;
+  background: #fff;
+  padding: 3%;
+  border-radius: 12px;
+}
+
+/* Keep the two model names together, including in the narrow matrix column. */
+[data-catalog-product="rack-pc"] .mx-item__model { white-space: nowrap; }
+#rack-pc .pdetail__table tr:first-child td,
+.catalog-detail:has(hn-rack-gallery) .catalog-detail__table tr:first-child td { text-wrap: balance; }
+.catalog-detail__hero-grid:has(hn-rack-gallery) h1:lang(zh) {
+  font-size: clamp(26px, 3.4vw, 58px);
+}
+@media (max-width: 800px) {
+  .catalog-detail__hero-grid:has(hn-rack-gallery) h1:lang(zh) {
+    font-size: clamp(25px, 8vw, 36px);
+  }
+}
+
+hn-rack-gallery {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: white;
+}
+
+.rack-stage {
+  position: relative;
+  aspect-ratio: 32/21;
+  touch-action: pan-y pinch-zoom;
+}
+
+.rack-stage img,
+#narrative #products .device-art .rack-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity .45s ease;
+  opacity: 1;
+}
+
+.rack-stage img[aria-hidden="true"],
+#narrative #products .device-art .rack-stage img[aria-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The homepage and product flow diagram already have their own navigation. */
+hn-rack-gallery.rack-inline {
+  background: transparent;
+  mix-blend-mode: multiply;
+}
+.product-flow__rack {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper, #f5f7fa);
+  border-radius: 8px;
+}
+.product-flow__rack .rack-inline,
+.product-flow__rack .rack-stage { height: 100%; width: 100%; }
+.product-flow__rack .rack-stage { transform: translateY(9%); }
+.product-flow__rack .rack-stage img { height: 100%; object-position: center; }
+
+.rack-controls {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: clamp(4px, .7vw, 10px);
+  padding: 0 6px 14px;
+}
+
+.rack-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 38px;
+  padding: 5px clamp(6px, .9vw, 18px);
+  font: 600 clamp(11px, 1vw, 14px)/1.3 var(--font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #415773;
+  background: #f5f7fa;
+  border: 1px solid #e0e6ef;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.rack-controls button:is(:hover,:focus-visible) { border-color: #0067cb; color: #0056ae; }
+.rack-controls button[aria-pressed="true"] { color: #fff; background: #0665c8; border-color: #0665c8; }
+.rack-controls .rack-toggle { padding: 0; flex: 0 0 38px; border-radius: 50%; }
+.rack-toggle::before {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border-block: 6px solid transparent;
+  border-left: 10px solid currentColor;
+}
+.rack-toggle.is-playing::before {
+  width: 10px;
+  height: 12px;
+  margin: 0;
+  border-block: none;
+  border-inline: 3px solid currentColor;
+}
+
+@media (max-width: 390px) {
+  .rack-controls button { font-size: 10px; padding-inline: 4px; }
+  .rack-controls .rack-toggle { flex-basis: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rack-stage img, #narrative #products .device-art .rack-stage img { transition: none; }
+}

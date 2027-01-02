@@ -85,7 +85,7 @@ for (const group of all(products,'.mx-fam')) {
     const summary = get(item,'.mx-item__meta');
     const { source, related, billing, ...entry } = definitions[key];
     let { lead, specs, features } = entry;
-    let title = name, context = [];
+    let title = name, context = entry.context ? [entry.context] : [];
     if (source) {
       const detail = one(products,'#'+source);
       title = get(detail,'h2');
@@ -112,7 +112,7 @@ add('contact','联系方式','contact#contact-details','',pairs(contact,'.contac
 const form = one(contact,'#contactForm');
 const demo = {
   title:txt(all(form,'option').find(option=>option.attr.value==='software-demo')),
-  href:one(index,'.screen__demo').attr.href
+  href:one(one(index,'#proposal'),'.explore').attr.href
 };
 assert(demo.title && demo.href === 'contact.html?subject=software-demo', 'Check the software demo link and form option');
 add('form',get(contact,'#inquiry-title'),'contact#software-demo',get(form,'.form__note'),[
@@ -121,24 +121,25 @@ add('form',get(contact,'#inquiry-title'),'contact#software-demo',get(form,'.form
   ['登记说明',get(contact,'.contact__intro')]
 ],[],{demo});
 add('profile','公司简介','about#profile',get(one(about,'.about__body'),'p'),[['团队协作',get(one(about,'.page-hero'),'p')],['线上沟通',get(one(about,'.cta-band'),'p')]]);
-add('home','关于汇能','index#about',get(one(index,'#about'),'p'),[['业务范围',get(index,'.hero__lead')],['值班告警',list(one(index,'#about'),'p')[1]],['业务特点',list(one(index,'.about__list'),'li').join('、')]]);
+add('home','关于汇能','index#about',get(one(index,'#about'),'p'),[['业务范围',get(index,'.hero__lead')],['现场实施',list(one(index,'#about'),'p')[1]],['业务特点',list(one(index,'#capability'),'h3').join('、')]]);
 add('intro','首页概览','index',get(index,'h1'),[['业务重点',get(index,'.hero__badge')],['主要业务',get(index,'.hero__lead')]]);
 add('consult','现场需求沟通','solutions#consult',get(one(solutions,'.cta-band'),'p'),[['场景分类',get(one(solutions,'.page-hero'),'p')],['方案与报价',get(one(contact,'.page-hero'),'p')]]);
 add('team','团队构成','about#team',get(one(about,'#team'),'p'));
 add('milestones','发展历程','about#milestones',get(one(about,'#milestones'),'p'),pairs(about,'.milestone-carousel__tab','.milestone-carousel__title','.milestone-carousel__copy'));
 add('principles','六条原则','about#principles','',pairs(about,'.value','h4','p').map(([k,v])=>[k.replace(/^\d+\s*/,'').trim(),v]));
 add('capability','核心能力','index#capability',get(one(index,'#capability'),'p')||docs.matrix.lead,all(index,'.cap').map(n=>[get(n,'h3'),get(n,'p')+list(n,'li').join('、')]));
+assert.equal(one(index,'#screen-overview').attr.href,docs['screen-overview'].href);
 add('advantages','选择汇能','index#advantages','',pairs(index,'.edge','h4','p'));
 add('stats','项目数据','index#stats','',[...pairs(one(index,'.hero__metrics'),'div','span','b'),...pairs(index,'.stats__item','span','b')]);
 const legal = get(index,'.footer-legal');
 assert(legal && Object.values(pages).every(page=>get(page,'.footer-legal')===legal), 'Inconsistent footer registration details');
 add('filing','网站备案','index#footer',legal);
 add('proposal','初步方案','index#proposal',get(one(index,'.cta-band'),'p'));
-add('delivery','交付流程','index#delivery','',pairs(index,'.flow__step','h4','p'));
+add('delivery','交付流程','index#delivery','',pairs(one(index,'#delivery'),'.flow__step','h4','p'));
 add('process','实施步骤','solutions#process','',pairs(solutions,'.flow__step','h4','p'));
 add('cases','项目案例','index#cases',get(one(index,'#cases'),'p'),all(index,'.case__body').map(n=>[get(n,'h3'),get(n,'p')+' '+pairs(one(n,'.case__kpi'),'div','span','b').map(r=>r.join(' ')).join('、')+'。']));
 add('architecture','四层架构','index#about','',pairs(one(index,'.home-about-card__caption'),'div','dt','dd').map(([k,v])=>[k.replace(/^\d+/,''),v]));
-add('overview',all(one(index,'#products'),'.product__body').length===3?'三条产品线':'产品与服务','index#products',get(one(index,'#products'),'p'),all(one(index,'#products'),'.product__body').map(n=>[get(n,'h3'),get(n,'p')+list(n,'li').join('。')]));
+add('overview',get(one(index,'.product-section-title'),'span').replace(/，$/,''),'index#products',get(one(index,'#products'),'p'),all(one(index,'#products'),'.product__body').map(n=>[get(n,'h3'),get(n,'p')+list(n,'li').join('。')]));
 add('scenes',all(index,'.sol').length===4?'四类解决方案':'解决方案',one(index,'#solutions')?'index#solutions':'solutions',get(one(index,'#solutions'),'p')||get(one(solutions,'.page-hero'),'p'),all(index,'.sol').map(n=>[get(n,'h3'),get(n,'p')+list(one(n,'.sol__pills'),'span').join('、')]));
 // Use the actual gallery images and descriptive text instead of indexing sample readings.
 const screens = new Map();
@@ -170,7 +171,8 @@ for (const [key,d] of Object.entries(docs)) {
 }
 assert.equal(Object.keys(definitions).length,Object.values(docs).filter(d=>d.family).length,'Missing catalog entry');
 assert(docs.faq.features.length >= 4);
-assert.equal(docs.overview.features.length,['scada','gateway','system'].filter(key=>docs[key]).length);
+assert.deepEqual(all(one(index,'#products'),'.product__body').map(n=>one(n,'.detail-jump').attr.href),
+  ['scada','gateway','rack-pc','screen-overview'].map(key=>docs[key].href));
 assert.equal(docs.architecture.features.length,4);
 assert.equal(docs.cases.features.length,3);
 assert.equal(screenRows.length,screens.size);
@@ -203,7 +205,8 @@ function collect(page, root) {
     const {tag,attr={},children} = node;
     const id = attr.id || '';
     if (['header','script','style','template','noscript'].includes(tag) || ['mxEmpty','mxClear','toTop'].includes(id)) return;
-    const key = attr['data-catalog-product'] || (page === 'products' && sources.get(id));
+    const key = attr['data-catalog-product'] || (page === 'products' && sources.get(id)) ||
+      (page === 'index' && id === 'screen-overview' && id);
     const boundary = key || tag === 'section' || tag === 'footer' ||
       (id && (tag === 'article' || /^(?:software-demo|team|contact-details|faq-\d+)$/.test(id)));
     if (boundary) group = {words:[], headings:[], samples:[]};
@@ -250,13 +253,18 @@ for (const [key,definition] of Object.entries(park?{...definitions,park}:definit
   const service = d.family === 'sv';
   const featureHeading = definition.featureHeading || (!definition.source && (service ? '服务内容' : '用途与功能'));
   const specHeading = definition.specHeading || (!definition.source && (service ? '服务范围与交付' : '产品数据'));
-  const caption = definition.caption ?? (service ? '服务场景示意' : '产品绘描示意');
+  const caption = definition.caption ?? (service ? '服务场景示意' : '产品示意图');
   const headings = [specHeading,featureHeading,...d.specs.map(r=>r[0]),...d.features.map(r=>r[0])].filter(Boolean);
   const {text,art} = detailText.get(key) || {text:[],art:[]};
   const fields = [d.name || d.title,d.model || definition.model,d.summary,d.name && d.name !== d.title && d.title,d.lead,
     ...(d.context || []).flat(),specHeading,...d.specs.flat(),featureHeading,...d.features.flat(),
     ...text,caption,definition.imageAlt];
-  const illustration = definition.screen ? (screens.get(definition.screen) || definition.imageAlt)
+  if (definition.photo) assert(fs.existsSync(file('assets/img/catalog/'+definition.photo)), 'Missing photo for '+key);
+  if (definition.workspace) assert(fs.existsSync(file('assets/img/screens/'+definition.workspace+'.webp')), 'Missing screenshot for '+key);
+  const illustration = key === 'rack-pc' ? d.name+' '+d.specs[0][1]
+    : definition.photo || definition.workspace ? definition.imageAlt
+    : definition.gallery ? all(products,'.screen__panel').map(panel=>one(panel,'img').attr.alt).join(' ')
+    : definition.screen ? (screens.get(definition.screen) || definition.imageAlt)
     : clean([...art,svgText('assets/img/catalog/'+key+'.svg')].join(' '));
   corpus.push({title,href:d.href,names,headings,body:clean(fields.filter(Boolean).join(' ')),illustration:illustration || undefined});
 }

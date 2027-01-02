@@ -10,8 +10,9 @@
       related: ['scada', 'system', 'protocol-converter']
     },
     'switch': {
-      imageAlt: '站内组网示意，采集网关和监控主机通过 HN-JH 交换机互联',
-      caption: '站内组网示意',
+      photo: 'tp-switch.jpg',
+      imageAlt: 'TP-Link TL-SG1024 交换机前面板',
+      caption: '选型示例 · TP-Link TL-SG1024 24 口千兆交换机',
       lead: '将分散在不同屏柜的采集网关和监控主机接入站内网络。新建项目可按设备清单规划端口，改造时先核对现有链路和可用端口。',
       specHeading: '选型要点',
       featureHeading: '项目应用',
@@ -28,8 +29,9 @@
       related: ['gateway', 'protocol-converter', 'system']
     },
     'protocol-converter': {
-      imageAlt: 'HN-GZ 规约转换装置示意，现场设备的数据经点表映射后接入后台',
-      caption: '规约转换与点表映射示意',
+      photo: 'hn-gz.webp',
+      imageAlt: '汇能智能 HN-GZ 规约转换装置前面板',
+      caption: 'HN-GZ 规约转换装置外观示意',
       lead: '现场设备与后台使用不同通信规约时，按双方的点表对应测点地址、数据类型和单位，让原有设备接入新后台。',
       specHeading: '选型要点',
       featureHeading: '项目应用',
@@ -46,12 +48,14 @@
       related: ['gateway', 'switch', 'retrofit']
     },
     'vertical-encryption': {
-      imageAlt: 'HN-ZJ 纵向加密装置示意，连接场站与上级中心',
-      caption: '场站与上级中心通信示意',
-      lead: '用于场站与上级中心之间的纵向通信。选型时结合现有网络拓扑、对端设备和项目接入要求，明确需要加密的业务通道。',
+      photo: 'hn-7400.webp',
+      imageAlt: '汇能智能 HN-7400 纵向加密装置前面板',
+      caption: 'HN-7400 纵向加密装置外观示意',
+      lead: 'HN-7400 用于场站与上级中心之间的纵向通信。选型时结合现有网络拓扑、对端设备和项目接入要求，明确需要加密的业务通道。',
       specHeading: '选型要点',
       featureHeading: '项目应用',
       specs: [
+        ['产品型号', 'HN-7400'],
         ['通信两端', '场站侧系统与上级中心'],
         ['业务范围', '按项目接入清单核对通信业务与通道数量'],
         ['对端适配', '确认对端设备型号及互联要求'],
@@ -63,8 +67,38 @@
       ],
       related: ['switch', 'system', 'commissioning']
     },
+    'rack-pc': {
+      imageAlt: '汇能智能 HN-GK9800 机架工控一体机，前面板带双侧把手、门锁和通风格栅',
+      caption: '',
+      source: 'rack-pc',
+      related: ['system', 'scada', 'desktop-pc']
+    },
+    'desktop-pc': {
+      photo: 'hn-5400.webp',
+      imageAlt: '汇能智能 HN-5400 台式工控主机',
+      caption: 'HN-5400 台式工控主机外观示意',
+      lead: 'HN-5400 台式工控机可作为值班室或中控室的工作站。值班人员可通过监控软件查看一次系统图、核对告警并查询运行报表。',
+      specHeading: '选型要点',
+      featureHeading: '项目应用',
+      specs: [
+        ['产品型号', 'HN-5400'],
+        ['工位布置', '核对桌面或桌下的机箱空间、散热间距与线缆走向'],
+        ['显示与外设', '按显示器数量、分辨率和现有外设确认接口需求'],
+        ['主机配置', '结合监控画面数量、并行任务和软件运行环境确定配置']
+      ],
+      features: [
+        ['值班监视', '通过站内网络连接监控后台，在值班工位查看设备状态，对照告警时间回看历史曲线。'],
+        ['交接班核对', '在监控软件中调出当班运行报表和事件记录，核对尚未处理的告警，方便下一班继续跟进。']
+      ],
+      related: ['scada', 'rack-pc', 'switch']
+    },
     scada: { source: 'scada', screen: 'distribution', caption: '配电房三维看板',
-      imageAlt: '配电房三维全景、开关柜测点与进线负荷趋势', related: ['gateway', 'configuration', 'system'] },
+      imageAlt: '配电房三维全景、开关柜测点与进线负荷趋势', related: ['gateway', 'screen-overview', 'configuration', 'system'] },
+    'screen-overview': {
+      source: 'screen-overview', gallery: true,
+      caption: '点击画面放大查看，也可切换至三维看板',
+      related: ['scada', 'rack-pc', 'configuration']
+    },
     pv: {
       screen: 'solar', caption: '光伏电站监控',
       imageAlt: '屋顶光伏阵列、逆变器测点和出力趋势',
@@ -80,6 +114,7 @@
       related: ['storage', 'gateway', 'cloud']
     },
     cloud: {
+      workspace: 'project', caption: '项目总览', imageAlt: '项目总览操作界面',
       lead: '面向需要统一值守的多站点场景，集中查看站点运行，将告警推送给负责人员。',
       specs: [['管理范围', '多站集中'], ['计费依据', '按点位计费'], ['告警方式', '移动端告警推送']],
       features: [['多站值守', '把多站运行信息汇集到同一平台，减少在不同站点系统间切换。'], ['远程响应', '通过移动端推送获知告警，按站点安排后续处置。']],
@@ -100,10 +135,11 @@
       related: ['pv', 'gateway', 'cloud']
     },
     configuration: {
+      workspace: 'editor', caption: '组态工作台', imageAlt: '组态工作台操作界面',
       lead: '用于配置配电监控画面，将电气图元、现场测点与一次系统图组合成可发布的操作界面。',
       specs: [['编辑方式', '拖拽图元'], ['典型画面', '一次系统图'], ['发布方式', 'Web 端发布'], ['配套场景', '移动巡检']],
-      features: [['一次图组态', '用现场母线、开关、变压器对应的图元绘制并组织监控画面。'], ['一屏总览', '把重点回路、负荷趋势和当前告警放在同一屏，用颜色标出异常状态。'], ['画面发布', '按值班大屏、桌面和手机的显示尺寸调整布局，通过 Web 端发布，供值守和移动巡检使用。']],
-      related: ['scada', 'custom']
+      features: [['一次图组态', '用现场母线、开关、变压器对应的图元绘制并组织监控画面。'], ['画面布局', '按值班习惯安排重点回路、负荷趋势和告警的位置，用颜色标出异常状态。'], ['画面发布', '按值班大屏、桌面和手机的显示尺寸调整布局，通过 Web 端发布，供值守和移动巡检使用。']],
+      related: ['scada', 'screen-overview', 'custom']
     },
     survey: {
       lead: '面向新建与改造项目，在设备选型和联调前梳理现场现状、测点需求、通信拓扑及交付边界。',
@@ -119,6 +155,7 @@
       related: ['system', 'survey']
     },
     operations: {
+      workspace: 'orders', caption: '工单中心', imageAlt: '工单中心操作界面',
       lead: '面向已投运的站点及监控系统，按所选服务级别安排运行维护、例行报告和版本升级。',
       specs: [['服务级别', 'A / B / C 级'], ['计费方式', '按点位·年计费'], ['服务交付', '月度运行报告、版本升级']],
       features: [['远程值守', '值班人员远程查看告警和历史曲线，核对设备状态，协助现场人员定位故障。'], ['运行跟踪', '将月度运行情况整理成报告，便于核对站点状态与待处理事项。'], ['版本维护', '依据服务级别安排系统版本升级和后续运维。']],
@@ -130,7 +167,32 @@
       features: [['存量设备复用', '核对仍可运行的设备和规约，将可复用的硬件纳入新方案。'], ['平稳切换', '通过并行运行及逐点比对核验数据，再按施工安排分段切换。']],
       related: ['custom', 'gateway', 'survey']
     },
-    system: { source: 'ems', caption: '', imageAlt: 'HN-ZC 智能电气监控系统总成，五联屏柜正面实物', related: ['gateway', 'scada', 'commissioning'] }
+    system: {
+      imageAlt: 'HN-ZC 智能电气监控系统总成，五联屏柜正面实物',
+      caption: '',
+      lead: '面向需要“整套交付”的项目：屏柜、通信管理机、监控主机、交换与 UPS、上位机软件在厂内装配并预调试完成，现场只做外部接线与联调。对业主来说是一个责任方，对施工方来说是一批到场即装的柜子。',
+      context: ['适用场景', '不想自己攒柜子、担心多家供货互相推诿、现场工期紧没时间逐台调试的项目。一套总成，柜内所有连接在出厂前就做完了。'],
+      specHeading: '技术参数',
+      featureHeading: '系统配套',
+      specs: [
+        ['柜体规格', '2200×800×600（H×W×D）标准屏柜，可按间隔数定制'],
+        ['防护等级', 'IP54（室内），可选 IP65'],
+        ['供电', 'AC 220V 双路输入，含 UPS 后备 ≥30 min'],
+        ['单柜配置', '通信管理机 1 台 + 监控主机 1–2 台 + 交换机 1–2 台'],
+        ['接入规模', '单柜可接 200–600 台现场设备，按点位规模扩容'],
+        ['交付内容', '柜体、硬件、软件、点表、接线图、调试记录、操作手册'],
+        ['交付周期', '标准配置 3–4 周；含柜型定制 5–6 周']
+      ],
+      features: [
+        ['柜体定制', '标准 2200×800×600 屏柜，按间隔数量、进出线方式与安装空间调整尺寸与开孔。'],
+        ['硬件成套', '通信管理机、监控主机、交换机、UPS、配线架统一选型，接口数量按点表核算。'],
+        ['出厂预调试', '点表配置、规约联调、画面预置在厂内完成，出厂附调试记录。'],
+        ['现场快装', '柜内线缆已预接并套标号管，到场只做外部电源与通信接入。'],
+        ['软件预装', 'HN-SCADA 预装并完成授权，通电即可打开一次系统图。'],
+        ['交付资料', '柜体图、接线图、点表、调试记录与操作手册成册交付。']
+      ],
+      related: ['gateway', 'scada', 'commissioning']
+    }
   };
 
   const familyNames = { hw: '硬件', sw: '软件', sv: '服务' };
@@ -138,7 +200,7 @@
   const titles = new WeakMap();
   const catalogs = new WeakMap();
   const isSingle = Boolean(document.querySelector('.page[data-page="products"]'));
-  const filterKey = 'huineng-product-filter:' + location.pathname;
+  const filterKey = 'huineng-product-filter:' + window.HNPage.url().pathname;
 
   function node(tag, className, text) {
     const element = document.createElement(tag);
@@ -173,7 +235,7 @@
 
   function searchFields(entry) {
     const painPoints = Array.from(entry.painList?.children || [], point => point.textContent.trim());
-    const lines = [entry.name, entry.title, entry.code, entry.model, entry.summary, entry.lead, ...entry.context, ...painPoints,
+    const lines = [entry.name, entry.title, entry.code, entry.model, entry.summary, entry.lead, entry.caption, ...entry.context, ...painPoints,
       ...(entry.features || []).map(parts => parts.join('：'))];
     for (const product of entry.variants || [entry]) {
       const prefix = entry.variants ? product.name + ' · ' : '';
@@ -184,6 +246,9 @@
   }
 
   function matchingField(fields, keyword, pieces) {
+    if (window.HNI18n && window.HNI18n.getLanguage() !== 'zh-CN') {
+      fields = fields.map(field => ({ ...field, key:field.key + ' ' + normalize(window.HNI18n.t(field.text)) }));
+    }
     const direct = fields.find(field => field.key.includes(keyword));
     if (direct) return direct;
     if (pieces.length < 2 || !pieces.every(piece => fields.some(field => field.key.includes(piece)))) return null;
@@ -223,8 +288,8 @@
       slug: 'park', screen: 'park', family: 'sw', model: '园区管理', context: [],
       name: '园区综合能源管理', title: '园区综合能源管理',
       lead: '将园区的电表、水表和充电桩关联到楼栋与租户。每期账单分列租户用量和公共分摊，物业可以从账单追溯到计量点和原始读数。',
-      imageAlt: '园区用能分析与能耗统计',
-      caption: '园区用能分析',
+      imageAlt: '园区三维总览与设备实时功率',
+      caption: '园区三维看板',
       specHeading: '管理范围', featureHeading: '核心功能',
       specs: [
         ['计量对象', '分户电表、水表、公共空调和充电桩'],
@@ -240,7 +305,10 @@
       ],
       related: ['gateway', 'pv', 'storage']
     });
-    const catalog = { matrix, entries, entriesBySlug, view: scope.querySelector('[data-catalog-detail]'), active: null };
+    const view = scope.querySelector('[data-catalog-detail]');
+    // 切换详情时复用同一个轮播节点，保留选中的场景和播放状态。
+    const gallery = view.querySelector('[data-screen-carousel]');
+    const catalog = { matrix, entries, entriesBySlug, view, gallery, active: null };
     catalogs.set(scope, catalog);
     setupSearch(catalog);
     return catalog;
@@ -315,6 +383,7 @@
       apply();
     }
 
+    window.addEventListener('hn-language-change', apply);
     input.addEventListener('input', apply);
     input.addEventListener('keydown', event => {
       if (event.key === 'Escape' && input.value) {
@@ -381,6 +450,32 @@
     return features;
   }
 
+  function productImage(entry) {
+    const image = node('img', 'catalog-detail__image');
+    const screen = entry.workspace || entry.screen;
+    if (screen) {
+      image.classList.add('catalog-detail__image--screen');
+      image.src = 'assets/img/screens/' + screen + (entry.workspace ? '.webp' : '.png');
+    } else {
+      if (entry.photo) image.classList.add('catalog-detail__image--photo');
+      image.src = window.huinengCatalogImages?.[entry.slug] || 'assets/img/catalog/' + (entry.photo || entry.slug + '.svg');
+    }
+    image.alt = entry.imageAlt || entry.title + '示意图';
+    image.width = screen ? 1440 : 640;
+    image.height = screen ? 900 : 420;
+    image.decoding = 'async';
+    if (entry.slug === 'rack-pc') return window.HNRackGallery.create(image);
+    if (!screen) return image;
+
+    const open = node('a', 'catalog-screen');
+    open.href = image.src;
+    open.dataset.viewScreen = entry.workspace || entry.slug;
+    open.setAttribute('aria-label', '放大查看' + entry.caption);
+    open.setAttribute('aria-haspopup', 'dialog');
+    open.append(image);
+    return open;
+  }
+
   function renderDetail(catalog, entry) {
     const { view, entriesBySlug } = catalog;
     const hero = node('section', 'catalog-detail__hero');
@@ -408,26 +503,21 @@
     const contact = node('a', 'btn btn--primary', entry.family === 'sv' ? '咨询这项服务' : '咨询这款产品');
     contact.href = isSingle ? '#/contact' : 'contact.html';
     headline.append(contact);
+    const demo = document.querySelector('a.site-demo');
+    const route = { scada: 'power/#/twin', pv: 'solar/#/twin', storage: 'storage/#/twin',
+      park: 'enterprise/#/twin', configuration: 'enterprise/#/editor', 'screen-overview': 'power/#/display',
+      cloud: 'enterprise/#/project-hub', operations: 'enterprise/#/workorders' };
+    if (demo && Object.hasOwn(route, entry.slug)) {
+      const open = node('a', 'btn btn--ghost', '在线体验 ↗');
+      open.href = new URL(route[entry.slug], demo.href).href;
+      open.target = '_blank';
+      open.rel = 'noopener noreferrer';
+      headline.append(open);
+    }
 
     const figure = node('figure', 'catalog-detail__figure');
-    const image = node('img', 'catalog-detail__image');
-    if (entry.screen) image.classList.add('catalog-detail__image--screen');
-    image.src = entry.screen ? 'assets/img/screens/' + entry.screen + '.png'
-      : window.huinengCatalogImages?.[entry.slug] || 'assets/img/catalog/' + entry.slug + '.svg';
-    image.alt = entry.imageAlt || entry.title + '绘描';
-    image.width = entry.screen ? 1440 : 640;
-    image.height = entry.screen ? 900 : 420;
-    image.decoding = 'async';
-    if (entry.screen) {
-      const open = node('a', 'catalog-screen');
-      open.href = image.src;
-      open.dataset.viewScreen = entry.slug;
-      open.setAttribute('aria-label', '放大查看' + entry.caption);
-      open.setAttribute('aria-haspopup', 'dialog');
-      open.append(image);
-      figure.append(open);
-    } else figure.append(image);
-    const caption = entry.caption ?? (entry.family === 'sv' ? '服务场景示意' : '产品绘描示意');
+    figure.append(entry.gallery ? catalog.gallery : productImage(entry));
+    const caption = entry.caption ?? (entry.family === 'sv' ? '服务场景示意' : '产品示意图');
     if (caption) figure.append(node('figcaption', '', caption));
 
     const overview = node('div', 'catalog-detail__hero-grid');
@@ -492,7 +582,11 @@
   getCatalog(scope);
   let activeSlug = null;
   let lastHash = null;
-  const slugFromLocation = () => location.hash.startsWith('#detail/') ? location.hash.slice('#detail/'.length) || 'unknown' : null;
+  function slugFromLocation() {
+    // 旧的第三栏书签仍然对应系统总成。
+    if (/^#ems(?:-title|-specs)?$/.test(window.HNPage.url().hash)) return 'system';
+    return window.HNPage.url().hash.startsWith('#detail/') ? window.HNPage.url().hash.slice('#detail/'.length) || 'unknown' : null;
+  }
 
   function catalogLinks() {
     return Array.from(scope.querySelectorAll('[data-catalog-link]'));
@@ -505,8 +599,8 @@
   }
 
   function synchronize(focusHeading) {
-    if (location.hash === lastHash) return;
-    lastHash = location.hash;
+    if (window.HNPage.url().hash === lastHash) return;
+    lastHash = window.HNPage.url().hash;
     const slug = slugFromLocation();
     const wasShowing = Boolean(activeSlug);
     const detail = show(scope, slug);
@@ -520,7 +614,7 @@
       const { y, origin, slug: previous } = history.state.catalogList;
       window.scrollTo({ top: y, behavior: 'instant' });
       focusOrigin(origin, previous);
-    } else if (wasShowing && location.hash === '#matrix') {
+    } else if (wasShowing && window.HNPage.url().hash === '#matrix') {
       scope.querySelector('.product-matrix').scrollIntoView({ behavior: 'instant' });
     }
   }
@@ -538,9 +632,9 @@
         history.go(-depth);
       } else {
         if (!back) scope.querySelector('.nav__toggle.is-open')?.click();
-        history.pushState(null, '', back ? 'products.html#matrix' : 'products.html');
+        window.HNPage.push({}, back ? 'products.html#matrix' : 'products.html');
         synchronize(false);
-        if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+        if (!window.HNPage.url().hash) window.scrollTo({ top: 0, behavior: 'instant' });
       }
       return;
     }
@@ -552,7 +646,7 @@
     }
     const previousDepth = history.state?.catalogDepth;
     const depth = activeSlug ? (previousDepth ? previousDepth + 1 : 0) : 1;
-    history.pushState({ catalogDepth: depth }, '', link.href);
+    window.HNPage.push({ catalogDepth: depth }, link.href);
     synchronize(true);
   }, true);
   window.addEventListener('popstate', () => synchronize(true));

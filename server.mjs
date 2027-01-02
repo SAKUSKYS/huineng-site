@@ -11,7 +11,7 @@ const pages = ['index.html', 'products.html', 'solutions.html', 'about.html', 'c
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.webp': 'image/webp'
+  '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg'
 }
 const headers = {
   'X-Content-Type-Options': 'nosniff',
@@ -109,6 +109,11 @@ export function createWebsite({
   const inbox = createInbox(resolve(dataDir, 'inquiries.sqlite3'))
   const server = createServer({ headersTimeout: 10000, requestTimeout: 20000 }, (req, res) => {
     const path = req.url.split('?')[0]
+    // This branch serves the public site without an analytics database.
+    if (req.method === 'POST' && path === '/api/visit') {
+      req.resume()
+      return res.writeHead(204, headers).end()
+    }
     if (req.method === 'POST' && req.url === '/api/inquiries') {
       handleForm(req, res, inbox, publicOrigin).catch(() => {
         if (!res.headersSent && !res.destroyed) reply(res, 503, { error: '留言暂时无法保存，请稍后重试。' })

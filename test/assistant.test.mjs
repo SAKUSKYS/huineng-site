@@ -43,6 +43,26 @@ test('普通留言保留默认类型，软件演示带入预约类型，产品�
   }
 })
 
+test('产品矩阵、型号检索和小汇引用同一组详情', () => {
+  const window = {}
+  for (const name of ['knowledge', 'answer', 'fulltext']) {
+    runInNewContext(read('assets/js/' + name + '.js'), { window })
+  }
+  const { HNKnowledge: db, HNAnswer, HNFullText } = window
+  assert.deepEqual(Object.keys(db).filter(key => db[key].family === 'sw'),
+    ['scada', 'pv', 'storage', 'cloud', 'screen-overview', 'configuration'])
+  assert.equal(db.scada.specs.find(([key]) => key === '测点规模')[1],
+    '单站通常 5,000–50,000 点，根据现场需求定制，多站可通过级联扩展')
+  for (const [query, key] of [
+    ['HN-GK6800', 'rack-pc'], ['HN-GK9800', 'rack-pc'], ['2U', 'rack-pc'], ['4U', 'rack-pc'],
+    ['HN-5400', 'desktop-pc'], ['HN-7400', 'vertical-encryption'], ['TL-SG1024', 'switch'],
+    ['项目总览', 'cloud'], ['组态工作台', 'configuration'], ['工单中心', 'operations']
+  ]) {
+    assert.equal(HNFullText.search(query)[0].href, db[key].href, query)
+    assert.equal(HNAnswer.ask(query).links[0].href, db[key].href, query)
+  }
+})
+
 test('首页、产品详情与小汇使用同一组站点截图', () => {
   const noop = () => {}
   const window = { addEventListener: noop, requestIdleCallback: noop }

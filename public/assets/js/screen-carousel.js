@@ -1,9 +1,6 @@
-/* 首页大屏轮播。多页版直接加载，单文件版使用同一脚本。 */
-(function () {
+/* 首页与一屏总览共用轮播，各自维护播放状态。 */
+document.querySelectorAll('[data-screen-carousel]').forEach(function (carousel) {
   'use strict';
-
-  var carousel = document.querySelector('[data-screen-carousel]');
-  if (!carousel) return;
 
   var viewport = carousel.querySelector('.hero__screen');
   var controls = carousel.querySelector('.screen__controls');
@@ -37,7 +34,8 @@
   }
 
   function canPlay() {
-    return !document.querySelector('.hn-viewer[open]') && playing && visible && !hovered && !document.hidden &&
+    return playing && visible && !carousel.hasAttribute('data-scroll-hold') && !hovered && !document.hidden && carousel.isConnected &&
+      !carousel.closest('[hidden]') && !document.querySelector('.hn-viewer[open]') &&
       !carousel.contains(document.activeElement) &&
       !carousel.closest('.page:not(.is-active)');
   }
@@ -95,6 +93,7 @@
     hovered = false;
     schedule();
   });
+  carousel.addEventListener('hn-scroll-hold', schedule);
   carousel.addEventListener('focusin', schedule);
   carousel.addEventListener('focusout', function (event) {
     if (!carousel.contains(event.relatedTarget)) window.setTimeout(schedule, 0);
@@ -113,6 +112,12 @@
     if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
     touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
   });
+  // 横滑由轮播处理，阻止浏览器的惯性滚动吞掉紧接着的放大点击。
+  viewport.addEventListener('touchmove', function (event) {
+    if (!touch || !event.cancelable || event.touches.length !== 1) return;
+    var point = event.touches[0];
+    if (Math.abs(point.clientX - touch.x) > Math.abs(point.clientY - touch.y) * 1.25) event.preventDefault();
+  }, { passive: false });
   viewport.addEventListener('pointercancel', function () { touch = null; });
   viewport.addEventListener('pointerup', function (event) {
     if (!touch || touch.id !== event.pointerId) return;
@@ -135,4 +140,4 @@
 
   controls.hidden = false;
   updatePlayback();
-})();
+});

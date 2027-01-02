@@ -19,6 +19,8 @@ const url = 'http://127.0.0.1:' + server.address().port
 
 async function check(browser, width, height, webgl) {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: webgl ? 'no-preference' : 'reduce' })
+  // Opt out of site analytics to verify that the tour works with no API calls.
+  await page.addInitScript(() => localStorage.setItem('hn.site.noAnalytics', '1'))
   const errors = []
   page.setDefaultTimeout(5000)
   page.on('pageerror', error => errors.push(error.message))

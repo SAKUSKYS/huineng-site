@@ -24,7 +24,7 @@ async function fixture(t, publicOrigin = '') {
   return { base, post }
 }
 
-test('五页官网和全部资产使用独立的文件目录，首页、查询参数和 HEAD 可用', async t => {
+test('七页官网和全部资产使用独立的文件目录，首页、查询参数和 HEAD 可用', async t => {
   const { base } = await fixture(t)
   const root = join(import.meta.dirname, '../public')
   for (const file of await readdir(root, { recursive: true, withFileTypes: true })) {
@@ -35,6 +35,7 @@ test('五页官网和全部资产使用独立的文件目录，首页、查询�
     assert.equal(response.status, 200, path)
     assert.ok(Buffer.from(await response.arrayBuffer()).equals(await readFile(full)), path)
     assert.equal(response.headers.get('x-content-type-options'), 'nosniff')
+    if (path.endsWith('.jpg')) assert.equal(response.headers.get('content-type'), 'image/jpeg')
   }
   const home = await (await fetch(base + '/')).text()
   assert.equal(home, await readFile(join(root, 'index.html'), 'utf8'))
